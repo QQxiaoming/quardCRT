@@ -24,17 +24,14 @@
 #include <QStringList>
 #include <QFile>
 #include <QTextStream>
-#include <QMessageBox>
-#include <QInputDialog>
-#include <QSystemTrayIcon>
 #include <QDebug>
 
 #include "mainwindow.h"
-#include "filedialog.h"
 #include "pyrun.h"
 
 PyRun::PyRun(QObject *parent)
-    : QThread{parent} {
+    : QThread{parent},
+      scriptBridge(static_cast<CentralWidget *>(parent)) {
     QString pythonHome;
     if(PyRun::overridePythonLibPath.isEmpty()) {
     #if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
@@ -54,9 +51,6 @@ PyRun::PyRun(QObject *parent)
     }
     Py_Initialize();
 
-    // Register the trace function
-    PyEval_SetProfile(reinterpret_cast<Py_tracefunc>(PyCore::stop_script), NULL);
-
     PyObject* quardCRTModule = PyCore::PyInit_quardCRT(this);
     if (quardCRTModule == nullptr) {
         qDebug() << "Failed to import quadCRT module";
@@ -71,276 +65,7 @@ PyRun::PyRun(QObject *parent)
     const char * copyright = Py_GetCopyright();
     pyVersion.append("\n\n" + QString::fromUtf8(copyright));
 
-    connect(this, &PyRun::requestCmd, this, [&](const QStringList &cmdList, QStringList *resultList) {
-        CentralWidget *centralWidget = static_cast<CentralWidget*>(this->parent());
-        QString cmd = cmdList.at(0);
-        if (cmd == "messageBox") {
-            QString messageStr = cmdList.at(1);
-            QString titleStr = cmdList.at(2);
-            QMessageBox::information(centralWidget, titleStr, messageStr);
-        } else if (cmd == "messageNotifications") {
-            QString messageStr = cmdList.at(1);
-            centralWidget->se_messageNotifications(messageStr);
-        } else if (cmd == "prompt") {
-            QString promptStr = cmdList.at(1);
-            QString nameStr = cmdList.at(2);
-            QString inputStr = cmdList.at(3);
-            bool password = cmdList.at(4) == "True";
-            if (password) {
-                QString resultStr = QInputDialog::getText(centralWidget, promptStr, nameStr, QLineEdit::Password, inputStr);
-                if(resultList != nullptr)
-                    resultList->append(resultStr);
-            } else {
-                QString resultStr = QInputDialog::getText(centralWidget, promptStr, nameStr, QLineEdit::Normal, inputStr);
-                if(resultList != nullptr)
-                    resultList->append(resultStr);
-            }
-        } else if(cmd == "fileOpenDialog") {
-            QString titleStr = cmdList.at(1);
-            //QString buttonLabelStr = cmdList.at(2);
-            QString directoryStr = cmdList.at(3);
-            QString filterStr = cmdList.at(4);
-            QString resultStr = FileDialog::getOpenFileName(centralWidget, titleStr, directoryStr, filterStr);
-            if(resultList != nullptr)
-                resultList->append(resultStr);
-        } else if(cmd == "fileSaveDialog") {
-            QString titleStr = cmdList.at(1);
-            //QString buttonLabelStr = cmdList.at(2);
-            QString directoryStr = cmdList.at(3);
-            QString filterStr = cmdList.at(4);
-            QString resultStr = FileDialog::getSaveFileName(centralWidget, titleStr, directoryStr, filterStr);
-            if(resultList != nullptr)
-                resultList->append(resultStr);
-        } else if (cmd == "windowActivate") {
-            centralWidget->se_activateWindow();
-        } else if (cmd == "windowShow") {
-            int type = cmdList.at(1).toInt();
-            centralWidget->se_windowShow(type);
-        } else if (cmd == "getWindowShowType") {
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_getWindowShowType()));
-        } else if (cmd == "getWindowActive") {
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_getWindowActive()));
-        } else if (cmd == "getCommandWindowText") {
-            if(resultList != nullptr)
-                resultList->append(centralWidget->se_getCommandWindowText());
-        } else if (cmd == "setCommandWindowText") {
-            QString text = cmdList.at(1);
-            centralWidget->se_setCommandWindowText(text);
-        } else if (cmd == "commandWindowSend") {
-            centralWidget->se_commandWindowSend();
-        } else if (cmd == "getCommandWindowVisibled") {
-            if(resultList != nullptr)
-                resultList->append(centralWidget->se_getCommandWindowVisibled()? "True" : "False");
-        } else if (cmd == "setCommandWindowVisibled") {
-            bool enable = cmdList.at(1) == "True";
-            centralWidget->se_getCommandWindowVisibled(enable);
-        } else if (cmd == "getDownloadFolder") {
-            if(resultList != nullptr)
-                resultList->append(centralWidget->se_getDownloadFolder());
-        } else if (cmd == "addToUploadList") {
-            QString file = cmdList.at(1);
-            centralWidget->se_addToUploadList(file);
-        } else if (cmd == "clearUploadList") {
-            centralWidget->se_clearUploadList();
-        } else if (cmd == "receiveKermit") {
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_receiveKermit()));
-        } else if (cmd == "sendKermit") {
-            QStringList files = {cmdList.at(1)};
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sendKermit(files)));
-        } else if (cmd == "receiveXmodem") {
-            QString file = cmdList.at(1);
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_receiveXmodem(file)));
-        } else if (cmd == "sendXmodem") {
-            QString file = cmdList.at(1);
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sendXmodem(file)));
-        } else if (cmd == "receiveYmodem") {
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_receiveYmodem()));
-        } else if (cmd == "sendYmodem") {
-            QStringList files = {cmdList.at(1)};
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sendYmodem(files)));
-        } else if (cmd == "sendZmodem") {
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sendZmodem()));
-        } else if (cmd == "screenSend") {
-            int id = cmdList.at(1).toInt();
-            QString str = cmdList.at(2);
-            bool synchronous = cmdList.at(3) == "True";
-            centralWidget->se_screenSend(str,synchronous,id);
-        } else if (cmd == "installWaitString") {
-            int id = cmdList.at(1).toInt();
-            QString timeout = cmdList.at(2);
-            bool bcaseInsensitive = cmdList.at(3) == "True";
-            int mode = cmdList.at(4) == "Wait string" ? 0 : 1;
-            int size = cmdList.at(5).toInt();
-            QStringList strList;
-            for (int i = 0; i < size; i++) {
-                strList.append(cmdList.at(6 + i));
-            }
-            centralWidget->se_installWaitString(strList,timeout.toInt(),bcaseInsensitive,mode,id);
-        } else if (cmd == "screenGetCurrentRow") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_screenGetCurrentRow(id)));
-        } else if (cmd == "screenGetCurrentColumn") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_screenGetCurrentColumn(id)));
-        } else if (cmd == "screenGetRows") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_screenGetRows(id)));
-        } else if (cmd == "screenGetColumns") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_screenGetColumns(id)));
-        } else if (cmd == "screenGetSelection") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(centralWidget->se_screenGetSelection(id));
-        } else if (cmd == "screenClear") {
-            int id = cmdList.at(1).toInt();
-            centralWidget->se_screenClear(id);
-        } else if (cmd == "screenGet") {
-            int id = cmdList.at(1).toInt();
-            int row1 = cmdList.at(2).toInt();
-            int col1 = cmdList.at(3).toInt();
-            int row2 = cmdList.at(4).toInt();
-            int col2 = cmdList.at(5).toInt();
-            if(resultList != nullptr)
-                resultList->append(centralWidget->se_screenGet(row1,col1,row2,col2,id));
-        } else if (cmd == "screenGet2") {
-            int id = cmdList.at(1).toInt();
-            int row1 = cmdList.at(2).toInt();
-            int col1 = cmdList.at(3).toInt();
-            int row2 = cmdList.at(4).toInt();
-            int col2 = cmdList.at(5).toInt();
-            if(resultList != nullptr)
-                resultList->append(centralWidget->se_screenGet2(row1,col1,row2,col2,id));
-        } else if (cmd == "screenPrint") {
-            int id = cmdList.at(1).toInt();
-            centralWidget->se_screenPrint(id);
-        } else if (cmd == "screenShortcut") {
-            int id = cmdList.at(1).toInt();
-            QString path = cmdList.at(2);
-            centralWidget->se_screenShortcut(path,id);
-        }  else if (cmd == "screenSendKeys") {
-            QStringList keys;
-            int id = cmdList.at(1).toInt();
-            int size = cmdList.at(2).toInt();
-            for (int i = 0; i < size; i++) {
-                keys.append(cmdList.at(3 + i));
-            }
-            QList<Qt::Key> keyList;
-            for (int i = 0; i < keys.size(); i++) {
-                keyList.append(keyMap.value(keys.at(i), Qt::Key_unknown));
-            }
-            centralWidget->se_screenSendKeys(keyList,id);
-        } else if (cmd == "sessionGetLocked") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sessionGetLocked(id)));
-        } else if (cmd == "sessionGetConnected") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sessionGetConnected(id)));
-        } else if (cmd == "sessionGetLogging") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sessionGetLogging(id)));
-        } else if (cmd == "sessionConnect") {
-            int id = cmdList.at(1).toInt();
-            QString ccmd = cmdList.at(2);
-            centralWidget->se_sessionConnect(ccmd,id);
-        } else if (cmd == "sessionDisconnect") {
-            int id = cmdList.at(1).toInt();
-            centralWidget->se_sessionDisconnect(id);
-        } else if (cmd == "sessionLog") {
-            int id = cmdList.at(1).toInt();
-            int enable = cmdList.at(2).toInt();
-            centralWidget->se_sessionLog(enable,id);
-        } else if (cmd == "sessionLock") {
-            int id = cmdList.at(1).toInt();
-            QString password = cmdList.at(3);
-            int lockallsessions = cmdList.at(4).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sessionLock(password,lockallsessions,id)));
-        } else if (cmd == "sessionUnlock") {
-            int id = cmdList.at(1).toInt();
-            QString password = cmdList.at(3);
-            int lockallsessions = cmdList.at(4).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_sessionUnlock(password,lockallsessions,id)));
-        } else if (cmd == "tabGetnumber") {
-            int id = cmdList.at(1).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_tabGetnumber(id)));
-        } else if(cmd == "tabCheckScreenId") {
-            int tabid = cmdList.at(1).toInt();
-            int id = cmdList.at(2).toInt();
-            if(resultList != nullptr)
-                resultList->append(QString::number(centralWidget->se_tabCheckScreenId(tabid,id)));
-        } else if(cmd == "tabActivate") {
-            int tabid = cmdList.at(1).toInt();
-            int id = cmdList.at(2).toInt();
-            centralWidget->se_tabActivate(tabid,id);
-        } else if (cmd == "specialCmd") {
-            int ret = -1;
-            QString specialCmd = cmdList.at(1);
-            if(specialCmd == "AskQuardShow") {
-                specialCmdResult = "Thank you use QuardCRT, Have a nice day!";
-                QMessageBox::information(centralWidget, "QuardCRT", specialCmdResult);
-                ret = 0;
-            } else if(specialCmd == "QuardSOnly") {
-                class MyDialog : public QDialog {
-                public:
-                    MyDialog(QWidget *parent = nullptr) : QDialog(parent) {
-                        setAttribute(Qt::WA_StyledBackground, true);
-                        setStyleSheet("QWidget#MyDialog {background-color: transparent;}");
-                    #if defined(Q_OS_MACOS) || defined(Q_OS_IOS)
-                        setWindowFlags(Qt::CustomizeWindowHint | Qt::WindowTitleHint | Qt::FramelessWindowHint);
-                    #else
-                        setWindowFlags(Qt::SubWindow | Qt::FramelessWindowHint);
-                    #endif
-                        QPixmap pix;
-                        pix.load(":/icons/icons/about2.png",0,Qt::AvoidDither|Qt::ThresholdDither|Qt::ThresholdAlphaDither);
-                        resize(pix.size());
-                        setMask(QBitmap(pix.mask()));
-                        QVBoxLayout *layout = new QVBoxLayout(this);
-                        QLabel *label = new QLabel("<html><head/><body><p align=\"center\">I love Tangtang!</p></body></html>", this);
-                        layout->addWidget(label);
-                    }
-                
-                protected:
-                    void paintEvent(QPaintEvent *event) {
-                        QString paths = ":/icons/icons/about2.png";
-                        QPainter painter(this);
-                        painter.drawPixmap(0, 0, width(), height(), QPixmap(paths));
-                        event->accept();
-                    }
-                    void mouseReleaseEvent(QMouseEvent *event) {
-                        if( event->button() == Qt::LeftButton) {
-                            accept();
-                        }
-                    }
-                };
-                MyDialog show;
-                show.setObjectName("MyDialog");
-                show.exec();
-                ret = 0;
-            }
-            if(resultList != nullptr)
-                resultList->append(QString::number(ret));
-        }
-    }, Qt::BlockingQueuedConnection);
-
+    mainPythonThreadState = PyEval_SaveThread();
     start();
 }
 
@@ -357,6 +82,8 @@ PyRun::~PyRun() {
     }
     condition.wakeOne();
     wait();
+    PyEval_RestoreThread(mainPythonThreadState);
+    mainPythonThreadState = nullptr;
     Py_Finalize();
 }
 
@@ -425,6 +152,8 @@ void PyRun::run() {
         mutex.unlock();
         m_running = true;
         emit runScriptStarted();
+        const PyGILState_STATE gilState = PyGILState_Ensure();
+        PyEval_SetProfile(reinterpret_cast<Py_tracefunc>(PyCore::stop_script), nullptr);
         QString *result = scriptInfo.result;
         if(scriptInfo.type == 0) {
             if(result != nullptr)
@@ -437,6 +166,8 @@ void PyRun::run() {
             else
                 runScriptStrInternal(scriptInfo.script,nullptr);
         }
+        PyEval_SetProfile(nullptr, nullptr);
+        PyGILState_Release(gilState);
         if(scriptInfo.finished != nullptr)
             *scriptInfo.finished = true;
         m_running = false;
@@ -516,18 +247,15 @@ QString PyRun::runScriptStrInternal(const QString &scriptStr, int *sret) {
 }
 
 QString PyRun::getActivePrinter(void) {
-    CentralWidget *centralWidget = static_cast<CentralWidget*>(parent());
-    return centralWidget->se_getActivePrinter();
+    return scriptBridge.activePrinter();
 }
 
 void PyRun::setActivePrinter(const QString &name) {
-    CentralWidget *centralWidget = static_cast<CentralWidget*>(parent());
-    centralWidget->se_setActivePrinter(name);
+    scriptBridge.setActivePrinter(name);
 }
 
 QString PyRun::getScriptFullName(void) {
-    CentralWidget *centralWidget = static_cast<CentralWidget*>(parent());
-    return centralWidget->se_getScriptFullName();
+    return scriptBridge.scriptFullName();
 }
 
 QString PyRun::getVersion(void) {
@@ -535,504 +263,247 @@ QString PyRun::getVersion(void) {
 }
 
 int PyRun::getActiveTabId(void) {
-    CentralWidget *centralWidget = static_cast<CentralWidget*>(parent());
-    return centralWidget->se_getActiveTabId();
+    return scriptBridge.activeTabId();
 }
 
 int PyRun::getActiveSessionId(void) {
-    CentralWidget *centralWidget = static_cast<CentralWidget*>(parent());
-    return centralWidget->se_getActiveSessionId();
+    return scriptBridge.activeSessionId();
 }
 
 void PyRun::messageBox(const QString &messageStr, const QString &titleStr, int buttons) {
-    QStringList cmdList;
-    cmdList.append("messageBox");
-    cmdList.append(messageStr);
-    cmdList.append(titleStr);
-    cmdList.append(QString::number(buttons));
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.messageBox(messageStr, titleStr, buttons);
 }
 
 void PyRun::messageNotifications(const QString &messageStr) {
-    QStringList cmdList;
-    cmdList.append("messageNotifications");
-    cmdList.append(messageStr);
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.messageNotifications(messageStr);
 }
 
-QString PyRun::prompt(const QString &promptStr, const QString &nameStr, const QString &inputStr, bool password) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("prompt");
-    cmdList.append(promptStr);
-    cmdList.append(nameStr);
-    cmdList.append(inputStr);
-    cmdList.append(password ? "True" : "False");
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
+QString PyRun::prompt(const QString &promptStr, const QString &nameStr,
+                      const QString &inputStr, bool password) {
+    return scriptBridge.prompt(promptStr, nameStr, inputStr, password);
 }
 
-QString PyRun::fileOpenDialog(const QString &titleStr, const QString &buttonLabelStr, const QString &directoryStr, const QString &filterStr) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("fileOpenDialog");
-    cmdList.append(titleStr);
-    cmdList.append(buttonLabelStr);
-    cmdList.append(directoryStr);
-    cmdList.append(filterStr);
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
+QString PyRun::fileOpenDialog(const QString &titleStr, const QString &buttonLabelStr,
+                              const QString &directoryStr, const QString &filterStr) {
+    return scriptBridge.fileOpenDialog(titleStr, buttonLabelStr, directoryStr, filterStr);
 }
 
-QString PyRun::fileSaveDialog(const QString &titleStr, const QString &buttonLabelStr, const QString &directoryStr, const QString &filterStr) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("fileSaveDialog");
-    cmdList.append(titleStr);
-    cmdList.append(buttonLabelStr);
-    cmdList.append(directoryStr);
-    cmdList.append(filterStr);
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
+QString PyRun::fileSaveDialog(const QString &titleStr, const QString &buttonLabelStr,
+                              const QString &directoryStr, const QString &filterStr) {
+    return scriptBridge.fileSaveDialog(titleStr, buttonLabelStr, directoryStr, filterStr);
 }
 
 void PyRun::windowActivate(void) {
-    QStringList cmdList;
-    cmdList.append("windowActivate");
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.windowActivate();
 }
 
 void PyRun::windowShow(int type) {
-    QStringList cmdList;
-    cmdList.append("windowShow");
-    cmdList.append(QString::number(type));
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.windowShow(type);
 }
 
 int PyRun::getWindowShowType(void) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("getWindowShowType");
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.windowShowType();
 }
 
 bool PyRun::getWindowActive(void) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("getWindowActive");
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.windowActive();
 }
 
 QStringList PyRun::getArguments(void) {
-    // get qApp arguments count
     return qApp->arguments();
 }
 
 QString PyRun::getCommandWindowText(void) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("getCommandWindowText");
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
+    return scriptBridge.commandWindowText();
 }
 
 void PyRun::setCommandWindowText(const QString &text) {
-    QStringList cmdList;
-    cmdList.append("setCommandWindowText");
-    cmdList.append(text);
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.setCommandWindowText(text);
 }
 
 void PyRun::commandWindowSend(void) {
-    QStringList cmdList;
-    cmdList.append("commandWindowSend");
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.commandWindowSend();
 }
 
 bool PyRun::getCommandWindowVisibled(void) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("getCommandWindowVisibled");
-    emit requestCmd(cmdList,&result);
-    return result.at(0) == "True";
+    return scriptBridge.commandWindowVisible();
 }
 
 void PyRun::setCommandWindowVisibled(bool enable) {
-    QStringList cmdList;
-    cmdList.append("setCommandWindowVisibled");
-    cmdList.append(enable ? "True" : "False");
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.setCommandWindowVisible(enable);
 }
 
 QString PyRun::getDownloadFolder(void) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("getDownloadFolder");
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
+    return scriptBridge.downloadFolder();
 }
 
-void PyRun::addToUploadList(const QString &file){
-    QStringList cmdList;
-    cmdList.append("addToUploadList");
-    cmdList.append(file);
-    emit requestCmd(cmdList,nullptr);
+void PyRun::addToUploadList(const QString &file) {
+    scriptBridge.addToUploadList(file);
 }
 
-void PyRun::clearUploadList(void){
-    QStringList cmdList;
-    cmdList.append("clearUploadList");
-    emit requestCmd(cmdList,nullptr);
+void PyRun::clearUploadList(void) {
+    scriptBridge.clearUploadList();
 }
 
-int PyRun::receiveKermit(void){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("receiveKermit");
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::receiveKermit(void) {
+    return scriptBridge.receiveKermit();
 }
 
-int PyRun::sendKermit(const QString &file){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sendKermit");
-    cmdList.append(file);
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::sendKermit(const QString &file) {
+    return scriptBridge.sendKermit(file);
 }
 
-int PyRun::receiveXmodem(const QString &file){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("receiveXmodem");
-    cmdList.append(file);
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::receiveXmodem(const QString &file) {
+    return scriptBridge.receiveXmodem(file);
 }
 
-int PyRun::sendXmodem(const QString &file){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sendXmodem");
-    cmdList.append(file);
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::sendXmodem(const QString &file) {
+    return scriptBridge.sendXmodem(file);
 }
 
-int PyRun::receiveYmodem(void){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("receiveYmodem");
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::receiveYmodem(void) {
+    return scriptBridge.receiveYmodem();
 }
 
-int PyRun::sendYmodem(const QString &file){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sendYmodem");
-    cmdList.append(file);
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::sendYmodem(const QString &file) {
+    return scriptBridge.sendYmodem(file);
 }
 
-int PyRun::sendZmodem(void){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sendZmodem");
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
-}
-
-int PyRun::screenGetCurrentRow(int id){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGetCurrentRow");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
-}
-
-int PyRun::screenGetCurrentColumn(int id){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGetCurrentColumn");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
-}
-
-int PyRun::screenGetRows(int id){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGetRows");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
-}
-
-int PyRun::screenGetColumns(int id){
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGetColumns");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
-}
-
-QString PyRun::screenGetSelection(int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGetSelection");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
-}
-
-void PyRun::screenClear(int id) {
-    QStringList cmdList;
-    cmdList.append("screenClear");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,nullptr);
-}
-
-QString PyRun::screenGet(int row1, int col1, int row2, int col2, int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGet");
-    cmdList.append(QString::number(id));
-    cmdList.append(QString::number(row1));
-    cmdList.append(QString::number(col1));
-    cmdList.append(QString::number(row2));
-    cmdList.append(QString::number(col2));
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
-}
-
-QString PyRun::screenGet2(int row1, int col1, int row2, int col2, int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("screenGet2");
-    cmdList.append(QString::number(id));
-    cmdList.append(QString::number(row1));
-    cmdList.append(QString::number(col1));
-    cmdList.append(QString::number(row2));
-    cmdList.append(QString::number(col2));
-    emit requestCmd(cmdList,&result);
-    return result.at(0);
-}
-
-void PyRun::screenPrint(int id) {
-    QStringList cmdList;
-    cmdList.append("screenPrint");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,nullptr);
-}
-
-void PyRun::screenShortcut(const QString &path, int id) {
-    QStringList cmdList;
-    cmdList.append("screenShortcut");
-    cmdList.append(QString::number(id));
-    cmdList.append(path);
-    emit requestCmd(cmdList,nullptr);
+int PyRun::sendZmodem(void) {
+    return scriptBridge.sendZmodem();
 }
 
 int PyRun::screenSend(const QString &str, bool synchronous, int id) {
-    QStringList cmdList;
-    cmdList.append("screenSend");
-    cmdList.append(QString::number(id));
-    cmdList.append(str);
-    cmdList.append(synchronous ? "True" : "False");
-    emit requestCmd(cmdList,nullptr);
-    return 0;
+    return scriptBridge.screenSend(str, synchronous, id);
 }
 
-QString PyRun::screenWaitForString(const QStringList &strList, int timeout, bool bcaseInsensitive, int &matchIndex, int id) {
-    QStringList cmdList;
-    cmdList.append("installWaitString");
-    cmdList.append(QString::number(id));
-    cmdList.append(QString::number(timeout));
-    cmdList.append(bcaseInsensitive ? "True" : "False");
-    cmdList.append("Wait string");
-    cmdList.append(QString::number(strList.size()));
-    for (int i = 0; i < strList.size(); i++) {
-        cmdList.append(strList.at(i));
-    }
-    emit requestCmd(cmdList,nullptr);
+QString PyRun::screenWaitForString(const QStringList &strList, int timeout,
+                                   bool bcaseInsensitive, int &matchIndex, int id) {
+    scriptBridge.screenInstallWaitString(strList, timeout, bcaseInsensitive, 0, id);
 
     QMutexLocker locker(&waitForStringMutex);
     waitForStringCondition.wait(&waitForStringMutex);
-    if(m_userStop) {
+    if (m_userStop) {
         matchIndex = -1;
-        return "";
+        return QString();
     }
     matchIndex = waitForStringMatchIndex;
     return waitForStringStrResult;
 }
 
-QString PyRun::screenReadString(const QStringList &strList, int timeout, bool bcaseInsensitive, int &matchIndex, int id) {
-    QStringList cmdList;
-    cmdList.append("installWaitString");
-    cmdList.append(QString::number(id));
-    cmdList.append(QString::number(timeout));
-    cmdList.append(bcaseInsensitive ? "True" : "False");
-    cmdList.append("Read string");
-    cmdList.append(QString::number(strList.size()));
-    for (int i = 0; i < strList.size(); i++) {
-        cmdList.append(strList.at(i));
-    }
-    emit requestCmd(cmdList,nullptr);
+QString PyRun::screenReadString(const QStringList &strList, int timeout,
+                                bool bcaseInsensitive, int &matchIndex, int id) {
+    scriptBridge.screenInstallWaitString(strList, timeout, bcaseInsensitive, 1, id);
 
     QMutexLocker locker(&waitForStringMutex);
     waitForStringCondition.wait(&waitForStringMutex);
-    if(m_userStop) {
+    if (m_userStop) {
         matchIndex = -1;
-        return "";
+        return QString();
     }
     matchIndex = waitForStringMatchIndex;
     return waitForStringStrResult;
+}
+
+int PyRun::screenGetCurrentRow(int id) {
+    return scriptBridge.screenGetCurrentRow(id);
+}
+
+int PyRun::screenGetCurrentColumn(int id) {
+    return scriptBridge.screenGetCurrentColumn(id);
+}
+
+int PyRun::screenGetRows(int id) {
+    return scriptBridge.screenGetRows(id);
+}
+
+int PyRun::screenGetColumns(int id) {
+    return scriptBridge.screenGetColumns(id);
+}
+
+QString PyRun::screenGetSelection(int id) {
+    return scriptBridge.screenGetSelection(id);
+}
+
+void PyRun::screenClear(int id) {
+    scriptBridge.screenClear(id);
+}
+
+QString PyRun::screenGet(int row1, int col1, int row2, int col2, int id) {
+    return scriptBridge.screenGet(row1, col1, row2, col2, id);
+}
+
+QString PyRun::screenGet2(int row1, int col1, int row2, int col2, int id) {
+    return scriptBridge.screenGet2(row1, col1, row2, col2, id);
+}
+
+void PyRun::screenPrint(int id) {
+    scriptBridge.screenPrint(id);
+}
+
+void PyRun::screenShortcut(const QString &path, int id) {
+    scriptBridge.screenShortcut(path, id);
 }
 
 void PyRun::screenSendKeys(const QStringList &keys, int id) {
-    QStringList cmdList;
-    cmdList.append("screenSend");
-    cmdList.append(QString::number(id));
-    cmdList.append(QString::number(keys.size()));
-    for (int i = 0; i < keys.size(); i++) {
-        cmdList.append(keys.at(i));
-    }
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.screenSendKeys(keys, id);
 }
 
-int PyRun::sessionLock(const QString &prompt, const QString &password, int lockallsessions, int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sessionLock");
-    cmdList.append(QString::number(id));
-    cmdList.append(prompt);
-    cmdList.append(password);
-    cmdList.append(QString::number(lockallsessions));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::sessionLock(const QString &prompt, const QString &password,
+                       int lockallsessions, int id) {
+    Q_UNUSED(prompt);
+    return scriptBridge.sessionLock(password, lockallsessions, id);
 }
 
-int PyRun::sessionUnlock(const QString &prompt, const QString &password, int lockallsessions, int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sessionUnlock");
-    cmdList.append(QString::number(id));
-    cmdList.append(prompt);
-    cmdList.append(password);
-    cmdList.append(QString::number(lockallsessions));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+int PyRun::sessionUnlock(const QString &prompt, const QString &password,
+                         int lockallsessions, int id) {
+    Q_UNUSED(prompt);
+    return scriptBridge.sessionUnlock(password, lockallsessions, id);
 }
 
 int PyRun::sessionConnect(const QString &cmd, int id) {
-    QStringList cmdList;
-    cmdList.append("sessionConnect");
-    cmdList.append(QString::number(id));
-    cmdList.append(cmd);
-    emit requestCmd(cmdList,nullptr);
-    return 0;
+    return scriptBridge.sessionConnect(cmd, id);
 }
 
 void PyRun::sessionDisconnect(int id) {
-    QStringList cmdList;
-    cmdList.append("sessionDisconnect");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.sessionDisconnect(id);
 }
 
 void PyRun::sessionLog(int enable, int id) {
-    QStringList cmdList;
-    cmdList.append("sessionLog");
-    cmdList.append(QString::number(id));
-    cmdList.append(QString::number(enable));
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.sessionLog(enable, id);
 }
 
 bool PyRun::sessionGetLocked(int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sessionGetLocked");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.sessionGetLocked(id);
 }
 
 bool PyRun::sessionGetConnected(int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sessionGetConnected");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.sessionGetConnected(id);
 }
 
 bool PyRun::sessionGetLogging(int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("sessionGetLogging");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.sessionGetLogging(id);
 }
 
 int PyRun::tabGetnumber(int id) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("tabGetnumber");
-    cmdList.append(QString::number(id));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.tabGetNumber(id);
 }
 
 int PyRun::tabCheckScreenId(int tabId, int screenId) {
-    QStringList result;
-    QStringList cmdList;
-    cmdList.append("tabCheckScreenId");
-    cmdList.append(QString::number(tabId));
-    cmdList.append(QString::number(screenId));
-    emit requestCmd(cmdList,&result);
-    return result.at(0).toInt();
+    return scriptBridge.tabCheckScreenId(tabId, screenId);
 }
 
 void PyRun::tabActivate(int tabId, int screenId) {
-    QStringList cmdList;
-    cmdList.append("tabActivate");
-    cmdList.append(QString::number(tabId));
-    cmdList.append(QString::number(screenId));
-    emit requestCmd(cmdList,nullptr);
+    scriptBridge.tabActivate(tabId, screenId);
 }
 
 int PyRun::runSpecialCmd(const QString &cmd, const QStringList &arg) {
-    if(specialSyncCmd.contains(cmd)) {
-        QStringList result;
-        QStringList cmdList;
-        cmdList.append("specialCmd");
-        cmdList.append(cmd);
-        cmdList.append(QString::number(arg.size()));
-        for (int i = 0; i < arg.size(); i++) {
-            cmdList.append(arg.at(i));
-        }
-        emit requestCmd(cmdList,&result);
-        return result.at(0).toInt();
-    } else if(specialASyncCmd.contains(cmd)) {
-        if(cmd == "AskQuard") {
-            specialCmdResult = "Thank you use QuardCRT, Have a nice day!";
-            return 0;
-        }
-        return -1;
-    }
-    return -1;
+    Q_UNUSED(arg);
+    return scriptBridge.runSpecialCommand(cmd);
 }
 
 QString PyRun::getSpecialCmdResult(void) {
-    return specialCmdResult;
+    return scriptBridge.specialCommandResult();
 }
 
 QString PyRun::overridePythonLibPath = QString();

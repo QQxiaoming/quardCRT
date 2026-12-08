@@ -27,6 +27,10 @@
 #include <QWaitCondition>
 #include <QDebug>
 
+#include "scriptbridge.h"
+
+struct _ts;
+
 class PyRun : public QThread
 {
     Q_OBJECT
@@ -115,7 +119,6 @@ public:
 signals:
     void runScriptStarted(void);
     void runScriptFinished(void);
-    void requestCmd(const QStringList &cmdList, QStringList *resultList);
     void waitForStringFinished(const QString &str);
 
 private:
@@ -150,88 +153,9 @@ private:
 
     QString pyVersion;
     static QString overridePythonLibPath;
+    struct _ts *mainPythonThreadState = nullptr;
 
-    QString specialCmdResult;
-    const QStringList specialSyncCmd = {
-        "AskQuardShow",
-        "QuardSOnly",
-    };
-    const QStringList specialASyncCmd = {
-        "AskQuard",
-    };
-    const QMap<QString, Qt::Key> keyMap = {
-        {"F1", Qt::Key_F1},
-        {"F2", Qt::Key_F2},
-        {"F3", Qt::Key_F3},
-        {"F4", Qt::Key_F4},
-        {"F5", Qt::Key_F5},
-        {"F6", Qt::Key_F6},
-        {"F7", Qt::Key_F7},
-        {"F8", Qt::Key_F8},
-        {"F9", Qt::Key_F9},
-        {"F10", Qt::Key_F10},
-        {"F11", Qt::Key_F11},
-        {"F12", Qt::Key_F12},
-        {"Space", Qt::Key_Space},
-        {"Return", Qt::Key_Return},
-        {"Enter", Qt::Key_Enter},
-        {"Tab", Qt::Key_Tab},
-        {"Backtab", Qt::Key_Backtab},
-        {"Backspace", Qt::Key_Backspace},
-        {"Delete", Qt::Key_Delete},
-        {"Del", Qt::Key_Delete},
-        {"Insert", Qt::Key_Insert},
-        {"Escape", Qt::Key_Escape},
-        {"Up", Qt::Key_Up},
-        {"Down", Qt::Key_Down},
-        {"Left", Qt::Key_Left},
-        {"Right", Qt::Key_Right},
-        {"Home", Qt::Key_Home},
-        {"End", Qt::Key_End},
-        {"PageUp", Qt::Key_PageUp},
-        {"PageDown", Qt::Key_PageDown},
-        {"Shift", Qt::Key_Shift},
-        {"Control", Qt::Key_Control},
-        {"Ctrl", Qt::Key_Control},
-        {"Alt", Qt::Key_Alt},
-        {"Meta", Qt::Key_Meta},
-        {"0", Qt::Key_0},
-        {"1", Qt::Key_1},
-        {"2", Qt::Key_2},
-        {"3", Qt::Key_3},
-        {"4", Qt::Key_4},
-        {"5", Qt::Key_5},
-        {"6", Qt::Key_6},
-        {"7", Qt::Key_7},
-        {"8", Qt::Key_8},
-        {"9", Qt::Key_9},
-        {"A", Qt::Key_A},
-        {"B", Qt::Key_B},
-        {"C", Qt::Key_C},
-        {"D", Qt::Key_D},
-        {"E", Qt::Key_E},
-        {"F", Qt::Key_F},
-        {"G", Qt::Key_G},
-        {"H", Qt::Key_H},
-        {"I", Qt::Key_I},
-        {"J", Qt::Key_J},
-        {"K", Qt::Key_K},
-        {"L", Qt::Key_L},
-        {"M", Qt::Key_M},
-        {"N", Qt::Key_N},
-        {"O", Qt::Key_O},
-        {"P", Qt::Key_P},
-        {"Q", Qt::Key_Q},
-        {"R", Qt::Key_R},
-        {"S", Qt::Key_S},
-        {"T", Qt::Key_T},
-        {"U", Qt::Key_U},
-        {"V", Qt::Key_V},
-        {"W", Qt::Key_W},
-        {"X", Qt::Key_X},
-        {"Y", Qt::Key_Y},
-        {"Z", Qt::Key_Z},
-    };
+    ScriptBridge scriptBridge;
 };
 
 #endif // PYRUN_H

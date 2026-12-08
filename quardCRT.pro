@@ -244,6 +244,8 @@ contains(DEFINES, ENABLE_PYTHON) {
         src/scriptengine/pycore.cpp \
         src/scriptengine/pydialog.cpp \
         src/scriptengine/pyfiletransfer.cpp \
+        src/scriptengine/scriptbridge.cpp \
+        src/scriptengine/scriptkeymap.cpp \
         src/scriptengine/pyrun.cpp \
         src/scriptengine/pyscreen.cpp \
         src/scriptengine/pysession.cpp \
@@ -257,6 +259,8 @@ contains(DEFINES, ENABLE_PYTHON) {
         src/scriptengine/pycore.h \
         src/scriptengine/pydialog.h \
         src/scriptengine/pyfiletransfer.h \
+        src/scriptengine/scriptbridge.h \
+        src/scriptengine/scriptkeymap.h \
         src/scriptengine/pyrun.h \    
         src/scriptengine/pyscreen.h \
         src/scriptengine/pysession.h \
