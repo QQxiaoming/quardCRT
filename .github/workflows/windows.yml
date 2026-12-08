@@ -89,14 +89,14 @@ jobs:
         shell: msys2 {0}
         run: |
           pacman --noconfirm -S make cmake autoconf automake bison diffutils libtool texinfo xmlto
-          pacman --noconfirm -S base-devel msys2-devel mingw-w64-{x86_64,i686}-toolchain 
+          pacman --noconfirm -S base-devel msys2-devel mingw-w64-{x86_64,i686}-toolchain mingw-w64-ucrt-x86_64-tools
           gcc --version
           mkdir mingw-w64-libpython
           cp -r ${Python3_ROOT_DIR}/include ./mingw-w64-libpython/
           mkdir mingw-w64-libpython/lib
           cp ${Python3_ROOT_DIR}/python311.dll  ./mingw-w64-libpython/lib/python311.dll
           cd mingw-w64-libpython/lib
-          gendef python311.dll
+          /ucrt64/bin/gendef.exe python311.dll
           dlltool -D python311.dll -d python311.def -l libpython311.a
 
       - name: build libssh2
