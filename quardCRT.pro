@@ -22,6 +22,11 @@ include(./lib/Qtftp/Qtftp.pri)
 contains(DEFINES, ENABLE_SSH) {
     include(./lib/qtssh/qtssh.pri)
 }
+isEmpty(LIBSSH2_DIR): LIBSSH2_DIR = /libssh2
+INCLUDEPATH += $${LIBSSH2_DIR}/include
+win32-msvc*: LIBS += $${LIBSSH2_DIR}/lib/libcrypto.lib
+else: LIBS += -L$${LIBSSH2_DIR}/lib -lcrypto
+win32: LIBS += -ladvapi32
 include(./lib/qcustomfilesystemmodel/qcustomfilesystemmodel.pri)
 include(./lib/qtkeychain/qtkeychain.pri)
 include(./lib/QVNCClient/QVNCClient.pri)
@@ -50,6 +55,7 @@ INCLUDEPATH += \
     src/notifictionwidget \
     src/commandwidget \
     src/keymapmanager \
+    src/publickeymanager \
     src/locksessionwindow \
     src/quickconnectwindow \
     src/starttftpseverwindow \
@@ -63,6 +69,7 @@ INCLUDEPATH += \
 
 SOURCES += \
     src/createpublickeywindow/createpublickey.cpp \
+    src/createpublickeywindow/rsakeygenerator.cpp \
     src/globaloptions/globaloptionstransferwidget.cpp \
     src/globaloptions/globaloptionslogfilewidget.cpp \
     src/internalcommandwindow/internalcommandprocess.cpp \
@@ -102,6 +109,7 @@ SOURCES += \
     src/sessionoptions/sessionoptionswindow.cpp \
     src/commandwidget/commandwidget.cpp \
     src/keymapmanager/keymapmanager.cpp \
+    src/publickeymanager/publickeymanager.cpp \
     src/locksessionwindow/locksessionwindow.cpp \
     src/quickconnectwindow/quickconnectwindow.cpp \
     src/starttftpseverwindow/starttftpseverwindow.cpp \
@@ -123,6 +131,7 @@ SOURCES += \
 
 HEADERS += \
     src/createpublickeywindow/createpublickey.h \
+    src/createpublickeywindow/rsakeygenerator.h \
     src/globaloptions/globaloptionstransferwidget.h \
     src/globaloptions/globaloptionslogfilewidget.h \
     src/internalcommandwindow/internalcommandprocess.h \
@@ -164,6 +173,7 @@ HEADERS += \
     src/sessionoptions/sessionoptionswindow.h \
     src/commandwidget/commandwidget.h \
     src/keymapmanager/keymapmanager.h \
+    src/publickeymanager/publickeymanager.h \
     src/locksessionwindow/locksessionwindow.h \
     src/quickconnectwindow/quickconnectwindow.h \
     src/hexviewwindow/hexviewwindow.h \
@@ -207,6 +217,7 @@ FORMS += \
     src/sessionoptions/sessionoptionswindow.ui \
     src/commandwidget/commandwidget.ui \
     src/keymapmanager/keymapmanager.ui \
+    src/publickeymanager/publickeymanager.ui \
     src/locksessionwindow/locksessionwindow.ui \
     src/quickconnectwindow/quickconnectwindow.ui \
     src/hexviewwindow/hexviewwindow.ui \

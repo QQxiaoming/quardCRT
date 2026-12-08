@@ -88,7 +88,18 @@
       </widget>
      </item>
      <item row="8" column="0" colspan="2">
-      <widget class="QLineEdit" name="lineEditPrivateKeyPath"/>
+      <layout class="QHBoxLayout" name="horizontalLayoutPrivateKeyPath">
+       <item>
+        <widget class="QLineEdit" name="lineEditPrivateKeyPath"/>
+       </item>
+       <item>
+        <widget class="QToolButton" name="toolButtonBrowsePrivateKey">
+         <property name="text">
+          <string>Browse...</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item row="9" column="0" colspan="2">
       <widget class="QLabel" name="label_7">
@@ -98,9 +109,30 @@
       </widget>
      </item>
      <item row="10" column="0" colspan="2">
-      <widget class="QLineEdit" name="lineEditPublicKeyPath"/>
+      <layout class="QHBoxLayout" name="horizontalLayoutPublicKeyPath">
+       <item>
+        <widget class="QLineEdit" name="lineEditPublicKeyPath"/>
+       </item>
+       <item>
+        <widget class="QToolButton" name="toolButtonBrowsePublicKey">
+         <property name="text">
+          <string>Browse...</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
     </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelPrivateKeyFormat">
+     <property name="text">
+      <string>Encrypted private keys use the legacy PEM format for compatibility. Use a strong passphrase.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
    </item>
    <item>
     <widget class="QDialogButtonBox" name="buttonBox">
@@ -118,7 +150,9 @@
   <tabstop>lineEditConfirmPassphrase</tabstop>
   <tabstop>lineEditComment</tabstop>
   <tabstop>lineEditPrivateKeyPath</tabstop>
+  <tabstop>toolButtonBrowsePrivateKey</tabstop>
   <tabstop>lineEditPublicKeyPath</tabstop>
+  <tabstop>toolButtonBrowsePublicKey</tabstop>
  </tabstops>
  <resources/>
  <connections/>

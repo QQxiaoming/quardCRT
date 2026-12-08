@@ -307,11 +307,16 @@ Scripting support is documented in the [scripts guide](./scripts.md). In release
 
 - Create Public Key...
 
-    Create a public key.
+    Create an RSA key pair without installing an external SSH client. Select the key length,
+    passphrase, comment and output paths; existing files are not overwritten. The traditional
+    PEM private-key format supports all bundled SSH backends, but its encrypted form uses a
+    legacy password derivation scheme. Use a strong passphrase and keep the private key secure.
+    Configure the generated private and public key paths in the SSH session settings.
 
 - Publickey Manager
 
-    Open the public key manager.
+    Browse `.pub` files in the home directory's `.ssh` folder, copy their contents, open the
+    folder or delete a public key file. Deleting a public key does not delete its private key.
 
 ### Window
 

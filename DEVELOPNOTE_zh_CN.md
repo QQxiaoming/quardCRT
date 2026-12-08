@@ -16,7 +16,9 @@
 
 - openssl-3.1.4.tar.gz和libssh2-1.11.0.tar.gz
 
-    用于支持ssh协议的会话，linux通过`build_libssh2.sh`脚本编译，windows mingw通过`build_libssh2_mingw.sh`脚本编译，windows msvc通过`build_libssh2_msvc.bat`脚本编译，编译后需要将安装目录配置到lib/qtssh/qtssh.pri的LIBSSH2_DIR变量中，再编译本项目。
+    用于支持 SSH 会话和进程内生成 RSA 密钥。Linux 和 macOS 通过 `build_libssh2.sh` 编译，Windows MinGW 通过 `build_libssh2_mingw.sh` 编译，Windows MSVC 通过 `build_libssh2_msvc.bat` 编译（需要 Perl 和 MSVC 编译工具）。编译后将安装目录配置到 lib/qtssh/qtssh.pri 的 LIBSSH2_DIR 变量，并将相应的 OpenSSL 加密库打包到应用中。
+
+    为兼容 libssh2 WinCNG 后端，RSA 私钥使用传统 PEM 格式，其加密使用旧式 PEM 密钥派生方案；请使用强密码短语并保护私钥文件。
 
 - winpty-0.4.3.tar.gz
 

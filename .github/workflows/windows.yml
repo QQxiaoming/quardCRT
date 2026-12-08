@@ -113,6 +113,24 @@ jobs:
           cp -r ./output/lib/* /d/libssh2/lib/
           cp -r ./output/bin/* /d/libssh2/bin/
 
+      - name: Test public key tools
+        shell: pwsh
+        run: |
+          $env:PATH = "D:\libssh2\bin;$env:PATH"
+          $env:QT_QPA_PLATFORM = "offscreen"
+          foreach ($suite in @("createpublickey", "publickeymanager")) {
+            $build = "build/unit_tests/$suite"
+            New-Item -ItemType Directory -Force $build | Out-Null
+            Push-Location $build
+            qmake "../../../unit_tests/createpublickey/${suite}_test.pro" "LIBSSH2_DIR=D:/libssh2"
+            if ($LASTEXITCODE -ne 0) { throw "qmake failed for $suite" }
+            mingw32-make -j2
+            if ($LASTEXITCODE -ne 0) { throw "build failed for $suite" }
+            & "./release/tst_$suite.exe"
+            if ($LASTEXITCODE -ne 0) { throw "tests failed for $suite" }
+            Pop-Location
+          }
+
       #- name: Build winpty
       #  shell: msys2 {0}
       #  run: |

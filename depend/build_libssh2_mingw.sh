@@ -6,7 +6,7 @@ SHELL_FOLDER=$(cd "$(dirname "$0")";pwd)
 cd $SHELL_FOLDER
 tar -xzvf openssl-3.1.4.tar.gz
 cd $SHELL_FOLDER/openssl-3.1.4
-./configure --prefix=$SHELL_FOLDER/output --openssldir=$SHELL_FOLDER/output no-threads mingw64
+./configure --prefix=$SHELL_FOLDER/output --openssldir=$SHELL_FOLDER/output --libdir=lib no-threads mingw64
 make -j16
 make install
 rm -rf $SHELL_FOLDER/openssl-3.1.4

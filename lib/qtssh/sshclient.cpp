@@ -721,6 +721,42 @@ void SshClient::_ssh_processEvent()
                     if(!m_privateKeyFile.isEmpty())
                     {
                         QByteArray username = m_username.toLocal8Bit();
+#ifdef Q_OS_WIN
+                        QFile privateFile(m_privateKeyFile);
+                        QFile publicFile(m_publicKeyFile);
+                        QByteArray privateKey;
+                        QByteArray publicKey;
+                        bool keysRead = privateFile.open(QIODevice::ReadOnly);
+                        if(keysRead) {
+                            privateKey = privateFile.readAll();
+                            keysRead = privateFile.error() == QFileDevice::NoError;
+                        }
+                        if(!keysRead) {
+                            qCWarning(sshclient) << m_name << ": Unable to read private key file:"
+                                                 << privateFile.errorString();
+                        }
+                        if(keysRead && !m_publicKeyFile.isEmpty()) {
+                            keysRead = publicFile.open(QIODevice::ReadOnly);
+                            if(keysRead) {
+                                publicKey = publicFile.readAll();
+                                keysRead = publicFile.error() == QFileDevice::NoError;
+                            }
+                            if(!keysRead) {
+                                qCWarning(sshclient) << m_name << ": Unable to read public key file:"
+                                                     << publicFile.errorString();
+                            }
+                        }
+                        QByteArray passphrase = m_passphrase.toLocal8Bit();
+                        ret = keysRead
+                            ? libssh2_userauth_publickey_frommemory(
+                                  m_session, username.constData(), static_cast<size_t>(username.size()),
+                                  m_publicKeyFile.isEmpty() ? nullptr : publicKey.constData(),
+                                  static_cast<size_t>(publicKey.size()), privateKey.constData(),
+                                  static_cast<size_t>(privateKey.size()), passphrase.constData())
+                            : LIBSSH2_ERROR_FILE;
+                        privateKey.fill('\0');
+                        passphrase.fill('\0');
+#else
                         QByteArray publicKey = m_publicKeyFile.toLocal8Bit();
                         QByteArray privateKey = m_privateKeyFile.toLocal8Bit();
                         QByteArray passphrase = m_passphrase.toLocal8Bit();
@@ -733,6 +769,7 @@ void SshClient::_ssh_processEvent()
                                     publicKeyPtr,
                                     privateKey.constData(),
                                     passphrasePtr);
+#endif
                     }
                     else
                     {

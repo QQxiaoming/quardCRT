@@ -76,6 +76,18 @@ jobs:
           ./build_libssh2.sh
           sudo cp -R ./output /usr/local/
 
+      - name: Test public key tools
+        run: |
+          export QT_QPA_PLATFORM=offscreen
+          for suite in createpublickey publickeymanager; do
+            mkdir -p "build/unit_tests/$suite"
+            cd "build/unit_tests/$suite"
+            qmake "../../../unit_tests/createpublickey/${suite}_test.pro" "LIBSSH2_DIR=/usr/local/output"
+            make -j2
+            "./tst_$suite"
+            cd ../../..
+          done
+
       - name: Build all
         run: |
           git fetch --tags --force

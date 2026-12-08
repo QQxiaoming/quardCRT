@@ -16,6 +16,10 @@ public:
     ~CreatePublicKey();
 
 private:
+    void choosePrivateKeyPath();
+    void choosePublicKeyPath();
+    void generateKey();
+
     Ui::CreatePublicKey *ui;
 };
 

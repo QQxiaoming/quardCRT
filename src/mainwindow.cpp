@@ -58,6 +58,8 @@
 #include "sessionswindow.h"
 #include "quickconnectwindow.h"
 #include "keymapmanager.h"
+#include "createpublickey.h"
+#include "publickeymanager.h"
 #include "globaloptionswindow.h"
 #include "commandwidget.h"
 #include "mainwindow.h"
@@ -1149,9 +1151,6 @@ CentralWidget::CentralWidget(QString dir, StartupUIMode mode, QLocale lang, bool
         }
     });
 
-    // TODO:Unimplemented functions are temporarily closed
-    createPublicKeyAction->setEnabled(false);
-    publickeyManagerAction->setEnabled(false);
     tileAction->setEnabled(false);
     cascadeAction->setEnabled(false);
 }
@@ -3649,6 +3648,14 @@ void CentralWidget::menuAndToolBarConnectSignals(void) {
     });
     connect(keymapManagerAction,&QAction::triggered,this,[=](){
         keyMapManagerWindow->show();
+    });
+    connect(createPublicKeyAction,&QAction::triggered,this,[=](){
+        CreatePublicKey dialog(this);
+        dialog.exec();
+    });
+    connect(publickeyManagerAction,&QAction::triggered,this,[=](){
+        PublicKeyManager dialog(this);
+        dialog.exec();
     });
     connect(internalCommandAction,&QAction::triggered,this,[=](){
         internalCommandWindow->show();

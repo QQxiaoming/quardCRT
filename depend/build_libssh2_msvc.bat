@@ -6,9 +6,21 @@ set "ROOT=%CD%"
 
 if exist output rmdir /s /q output
 if exist libssh2-1.11.0 rmdir /s /q libssh2-1.11.0
+if exist openssl-3.1.4 rmdir /s /q openssl-3.1.4
 
+tar -xzvf openssl-3.1.4.tar.gz
+if errorlevel 1 exit /b 1
+cd /d "%ROOT%\openssl-3.1.4"
+perl Configure VC-WIN64A no-asm shared --prefix="%ROOT%\output" --openssldir="%ROOT%\output" --libdir=lib
+if errorlevel 1 exit /b 1
+nmake
+if errorlevel 1 exit /b 1
+nmake install_sw
+if errorlevel 1 exit /b 1
+
+cd /d "%ROOT%"
 tar -xzvf libssh2-1.11.0.tar.gz
-mkdir output
+if errorlevel 1 exit /b 1
 cd /d "%ROOT%\libssh2-1.11.0"
 
 cmake -S . -B build-release -G "NMake Makefiles" ^
