@@ -30,10 +30,11 @@ void SshTunnelDataConnector::setChannel(LIBSSH2_CHANNEL *channel)
 void SshTunnelDataConnector::setSock(QTcpSocket *sock)
 {
     m_sock = sock;
+    m_sock->setReadBufferSize(2 * BUFFER_SIZE);
     QObject::connect(m_sock, &QTcpSocket::disconnected,
                      this,   &SshTunnelDataConnector::_socketDisconnected);
 
-    QObject::connect(m_sock, &QTcpSocket::destroyed, [this](){m_sock = nullptr;});
+    QObject::connect(m_sock, &QTcpSocket::destroyed, this, [this](){m_sock = nullptr;});
 
     QObject::connect(m_sock, &QTcpSocket::readyRead,
                      this,   &SshTunnelDataConnector::_socketDataRecived);
@@ -47,7 +48,11 @@ void SshTunnelDataConnector::setSock(QTcpSocket *sock)
                      this,   &SshTunnelDataConnector::_socketError);
 #endif
 
-    QObject::connect(m_sock, &QTcpSocket::bytesWritten, this, [this](qint64 len){ m_total_RxToSock += len; });
+    QObject::connect(m_sock, &QTcpSocket::bytesWritten, this, [this](qint64 len){
+        m_total_RxToSock += len;
+        if(m_rx_data_on_ssh)
+            emit sendEvent();
+    });
 }
 
 void SshTunnelDataConnector::_socketDisconnected()
@@ -306,9 +311,11 @@ void SshTunnelDataConnector::sshDataReceived()
 
 bool SshTunnelDataConnector::process()
 {
+    if(!m_sock || !m_sshChannel)
+        return false;
     if(!m_rx_closed)
     {
-        if(m_rx_data_on_ssh)
+        if(m_rx_data_on_ssh && m_sock->bytesToWrite() < 2 * BUFFER_SIZE)
             _transferSshToRx();
 
         if(_rxBufferLen() || m_rx_eof)
@@ -367,6 +374,7 @@ void SshTunnelDataConnector::close()
     else
     {
         m_rx_closed = true;
+        m_tx_eof = true;
     }
 }
 

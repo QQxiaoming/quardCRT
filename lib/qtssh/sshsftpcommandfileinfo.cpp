@@ -26,10 +26,12 @@ void SshSftpCommandFileInfo::process()
     switch(m_state)
     {
     case Openning:
+    {
+        const QByteArray path = m_path.toUtf8();
         res = libssh2_sftp_stat_ex(
                     sftp().getSftpSession(),
-                    qPrintable(m_path),
-                    static_cast<unsigned int>(m_path.size()),
+                    path.constData(),
+                    static_cast<unsigned int>(path.size()),
                     LIBSSH2_SFTP_STAT,
                     &m_fileinfo
                     );
@@ -67,6 +69,7 @@ void SshSftpCommandFileInfo::process()
             setState(CommandState::Terminate);
             SSH2FALLTHROUGH();
         }
+    }
     case Terminate:
         break;
 

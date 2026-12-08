@@ -84,7 +84,8 @@ void SshProcess::sshDataReceived()
                 return;
             }
             qCDebug(logsshprocess) << "runCommand(" << m_cmd << ")";
-            int ret = libssh2_channel_process_startup(m_sshChannel, "exec", sizeof("exec") - 1, m_cmd.toStdString().c_str(), static_cast<unsigned int>(m_cmd.size()));
+            const QByteArray command = m_cmd.toUtf8();
+            int ret = libssh2_channel_process_startup(m_sshChannel, "exec", sizeof("exec") - 1, command.constData(), static_cast<unsigned int>(command.size()));
             if (ret == LIBSSH2_ERROR_EAGAIN)
             {
                 return;
@@ -108,62 +109,43 @@ void SshProcess::sshDataReceived()
 
         SSH2FALLTHROUGH(); case Ready:
         {
-            ssize_t retsz;
             char buffer[16*1024];
-
-            retsz = libssh2_channel_read_ex(m_sshChannel, 0, buffer, 16 * 1024);
-            if(retsz == LIBSSH2_ERROR_EAGAIN)
+            for(int stream = 0; stream <= 1; ++stream)
             {
-                return;
-            }
-
-            if(retsz < 0)
-            {
-                if(!m_error)
+                while(true)
                 {
-                    QString errStr(sshErrorToString(static_cast<int>(retsz)));
-                    sshClient()->setSSHErrorString(errStr);
-                    m_error = true;
-                    m_errMsg << QString("Can't read result (%1)").arg(errStr);
-                    emit failed();
-                    qCWarning(logsshprocess) << "Can't read result (" << errStr << ")";
+                    const ssize_t retsz = libssh2_channel_read_ex(m_sshChannel, stream, buffer, sizeof(buffer));
+                    if(retsz == LIBSSH2_ERROR_EAGAIN || retsz == 0)
+                        break;
+                    if(retsz < 0)
+                    {
+                        if(!m_error)
+                        {
+                            QString errStr(sshErrorToString(static_cast<int>(retsz)));
+                            sshClient()->setSSHErrorString(errStr);
+                            m_error = true;
+                            m_errMsg << QString("Can't read result (%1)").arg(errStr);
+                            emit failed();
+                            qCWarning(logsshprocess) << "Can't read result (" << errStr << ")";
+                        }
+                        setChannelState(ChannelState::Close);
+                        sshDataReceived();
+                        return;
+                    }
+                    if(stream == 0)
+                        m_result.append(buffer, static_cast<int>(retsz));
+                    else
+                    {
+                        m_errMsg << QString("Run command error: (%1)").arg(QString::fromUtf8(buffer, retsz));
+                        if(!m_error)
+                        {
+                            m_error = true;
+                            emit failed();
+                        }
+                        if(channelState() != ChannelState::Ready)
+                            return;
+                    }
                 }
-                setChannelState(ChannelState::Close);
-                sshDataReceived();
-                return;
-            }
-
-            m_result.append(buffer, static_cast<int>(retsz));
-
-            retsz = libssh2_channel_read_stderr(m_sshChannel, buffer, 16 * 1024);
-            if(retsz == LIBSSH2_ERROR_EAGAIN)
-            {
-                return;
-            }
-            if (retsz < 0)
-            {
-                if(!m_error)
-                {
-                    QString errStr(sshErrorToString(static_cast<int>(retsz)));
-                    sshClient()->setSSHErrorString(errStr);
-                    m_error = true;
-                    m_errMsg << QString("Can't read stderr msg (%1)").arg(errStr);
-                    emit failed();
-                    qCWarning(logsshprocess) << "Can't read stderr msg (" << errStr << ")";
-                }
-                setChannelState(ChannelState::Close);
-                sshDataReceived();
-                return;
-            }
-            else if (retsz > 0)
-            {
-                if (!m_error)
-                {
-                    m_error = true;
-                    emit failed();
-                }
-                qCWarning(logsshprocess) << "Run command error";
-                m_errMsg << QString("Run command error: (%1)").arg(buffer);
             }
 
             if (libssh2_channel_eof(m_sshChannel) == 1)
@@ -171,6 +153,10 @@ void SshProcess::sshDataReceived()
                 qCDebug(logsshprocess) << "runCommand(" << m_cmd << ") RESULT: " << m_result;
                 setChannelState(ChannelState::Close);
                 emit finished();
+            }
+            else
+            {
+                return;
             }
         }
 

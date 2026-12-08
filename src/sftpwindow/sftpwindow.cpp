@@ -166,8 +166,8 @@ SftpWindow::SftpWindow(QWidget *parent) :
         });
     }
 
-    transferThread = new SftpTransferThread();
-    connect(transferThread, &SftpTransferThread::taskFinished,this,[=](uint64_t id, bool ok){
+    transferQueue = new SftpTransferQueue();
+    connect(transferQueue, &SftpTransferQueue::taskFinished,this,[=](uint64_t id, bool ok){
         taskDone++;
         foreach (QListWidgetItem *item, ui->listWidgetTransfer->findItems(QString::number(id) + " : ", Qt::MatchStartsWith)) {
             if (ok) {
@@ -177,7 +177,6 @@ SftpWindow::SftpWindow(QWidget *parent) :
             } 
         }
     });
-    transferThread->start();
 
     QTimer *timerRefreshProgressBar = new QTimer(this);
     connect(timerRefreshProgressBar, &QTimer::timeout, [=](){
@@ -281,11 +280,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                                     if (fileInfo.isDir()) {
                                         uploadDir(srcPath, dstPath);
                                     } else {
-                                        SftpTransferThread::task_t task;
+                                        SftpTransferQueue::task_t task;
                                         task.srcPath = srcPath;
                                         task.dstPath = dstPath + "/" + file;
-                                        task.type = SftpTransferThread::Upload;
-                                        transferThread->addTask(task);
+                                        task.type = SftpTransferQueue::Upload;
+                                        transferQueue->addTask(task);
                                         needDataSize += fileInfo.size();
                                         ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                                         ui->listWidgetTransfer->scrollToBottom();
@@ -296,11 +295,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                             uploadDir(path, ui->lineEditPathRemote->text());
                         } else {
                             QString dstPath = ui->lineEditPathRemote->text() + "/" + fileInfo.fileName();
-                            SftpTransferThread::task_t task;
+                            SftpTransferQueue::task_t task;
                             task.srcPath = path;
                             task.dstPath = dstPath;
-                            task.type = SftpTransferThread::Upload;
-                            transferThread->addTask(task);
+                            task.type = SftpTransferQueue::Upload;
+                            transferQueue->addTask(task);
                             needDataSize += fileInfo.size();
                             ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                             ui->listWidgetTransfer->scrollToBottom();
@@ -339,11 +338,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                         if (fileInfo.isDir()) {
                             uploadDir(pathList, dstPathR + "/" + dirName);
                         } else {
-                            SftpTransferThread::task_t task;
+                            SftpTransferQueue::task_t task;
                             task.srcPath = path;
                             task.dstPath = dstPathR + "/" + dirName + "/" + fileInfo.fileName();
-                            task.type = SftpTransferThread::Upload;
-                            transferThread->addTask(task);
+                            task.type = SftpTransferQueue::Upload;
+                            transferQueue->addTask(task);
                             needDataSize += fileInfo.size();
                             ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                             ui->listWidgetTransfer->scrollToBottom();
@@ -358,11 +357,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                         break;
                     } else {
                         QString dstPath = ui->lineEditPathRemote->text() + "/" + fileInfo.fileName();
-                        SftpTransferThread::task_t task;
+                        SftpTransferQueue::task_t task;
                         task.srcPath = path;
                         task.dstPath = dstPath;
-                        task.type = SftpTransferThread::Upload;
-                        transferThread->addTask(task);
+                        task.type = SftpTransferQueue::Upload;
+                        transferQueue->addTask(task);
                         needDataSize += fileInfo.size();
                         ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                         ui->listWidgetTransfer->scrollToBottom();
@@ -465,11 +464,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                                             if (fileinfo.permissions & LIBSSH2_SFTP_S_IFDIR) {
                                                 downloadDir(srcPath, dstPath);
                                             } else {
-                                                SftpTransferThread::task_t task;
+                                                SftpTransferQueue::task_t task;
                                                 task.srcPath = srcPath;
                                                 task.dstPath = dstPath + "/" + file;
-                                                task.type = SftpTransferThread::Download;
-                                                transferThread->addTask(task);
+                                                task.type = SftpTransferQueue::Download;
+                                                transferQueue->addTask(task);
                                                 needDataSize += fileinfo.filesize;
                                                 ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                                                 ui->listWidgetTransfer->scrollToBottom();
@@ -488,11 +487,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                                         return;
                                     }
                                 }
-                                SftpTransferThread::task_t task;
+                                SftpTransferQueue::task_t task;
                                 task.srcPath = path;
                                 task.dstPath = dstPath;
-                                task.type = SftpTransferThread::Download;
-                                transferThread->addTask(task);
+                                task.type = SftpTransferQueue::Download;
+                                transferQueue->addTask(task);
                                 needDataSize += sshFileSystemModel->filesize(index);
                                 ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                                 ui->listWidgetTransfer->scrollToBottom();
@@ -528,11 +527,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                                 if (fileinfo.permissions & LIBSSH2_SFTP_S_IFDIR) {
                                     downloadDir(pathList, dstPathR + "/" + dirName);
                                 } else {
-                                    SftpTransferThread::task_t task;
+                                    SftpTransferQueue::task_t task;
                                     task.srcPath = path;
                                     task.dstPath = dstPathR + "/" + dirName + "/" + QFileInfo(path).fileName();
-                                    task.type = SftpTransferThread::Download;
-                                    transferThread->addTask(task);
+                                    task.type = SftpTransferQueue::Download;
+                                    transferQueue->addTask(task);
                                     needDataSize += fileinfo.filesize;
                                     ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                                     ui->listWidgetTransfer->scrollToBottom();
@@ -549,11 +548,11 @@ SftpWindow::SftpWindow(QWidget *parent) :
                                 break;
                             } else {
                                 QString dstPath = ui->lineEditPathLocal->text() + QDir::separator() + QFileInfo(path).fileName();
-                                SftpTransferThread::task_t task;
+                                SftpTransferQueue::task_t task;
                                 task.srcPath = path;
                                 task.dstPath = dstPath;
-                                task.type = SftpTransferThread::Download;
-                                transferThread->addTask(task);
+                                task.type = SftpTransferQueue::Download;
+                                transferQueue->addTask(task);
                                 needDataSize += fileinfo.filesize;
                                 ui->listWidgetTransfer->addItem(QString::number(task.id) + " : " + task.srcPath + " -> " + task.dstPath + " " + QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss") + " transfering...");
                                 ui->listWidgetTransfer->scrollToBottom();
@@ -587,15 +586,15 @@ SftpWindow::SftpWindow(QWidget *parent) :
 
 SftpWindow::~SftpWindow()
 {
-    delete transferThread;
+    delete transferQueue;
     delete ui;
 }
 
 void SftpWindow::setSftpChannel(SshSFtp *sftp)
 {
-    while(transferThread->isBusy()) {
-        QThread::msleep(100);
-        QApplication::processEvents();
+    if(transferQueue->isBusy()) {
+        QMessageBox::warning(this, tr("Warning"), tr("Wait for the current transfers to finish before changing the SFTP session."));
+        return;
     }
     if(this->sftp) {
         disconnect(this->sftp, &SshSFtp::progress, this, &SftpWindow::progress);
@@ -608,7 +607,7 @@ void SftpWindow::setSftpChannel(SshSFtp *sftp)
     ui->listWidgetTransfer->clear();
     this->sftp = sftp;
     connect(this->sftp, &SshSFtp::progress, this, &SftpWindow::progress);
-    transferThread->setSftpChannel(sftp);
+    transferQueue->setSftpChannel(sftp);
     sshFileSystemModel->setSftpChannel(sftp);
     ui->lineEditPathRemote->setText("/");
     ui->treeViewRemote->setRootIndex(sshFileSystemModel->setRootPath("/"));

@@ -3,6 +3,8 @@
 
 #include <QFile>
 #include <QFileInfo>
+#include <QDir>
+#include <QPointer>
 #include <QCryptographicHash>
 #include "sshsftpcommandsend.h"
 #include "sshsftpcommandget.h"
@@ -47,16 +49,21 @@ QString SshSFtp::send(const QString &source, QString dest)
     {
         if(!isDir(dest))
         {
-            mkpath(dest);
+            if(!mkpath(dest))
+                return QString();
         }
         dest += src.fileName();
     }
 
     SshSftpCommandSend cmd(source,dest,*this);
+    QPointer<SshSFtp> guard(this);
     connect(&cmd, &SshSftpCommandSend::progress, this, &SshSFtp::progress);
     bool ret = processCmd(&cmd);
+    if(!guard)
+        return QString();
     disconnect(&cmd, &SshSftpCommandSend::progress, this, &SshSFtp::progress);
     if(ret) {
+        m_fileinfo.remove(dest);
         return dest;
     }
     return QString();
@@ -90,8 +97,11 @@ bool SshSFtp::get(const QString &source, QString dest, bool override)
     }
 
     SshSftpCommandGet cmd(fout, source, *this);
+    QPointer<SshSFtp> guard(this);
     connect(&cmd, &SshSftpCommandGet::progress, this, &SshSFtp::progress);
     bool ret = processCmd(&cmd);
+    if(!guard)
+        return false;
     disconnect(&cmd, &SshSftpCommandGet::progress, this, &SshSFtp::progress);
     if(!ret)
         return false;
@@ -102,17 +112,12 @@ bool SshSFtp::get(const QString &source, QString dest, bool override)
         QCryptographicHash hash1( QCryptographicHash::Md5 );
         QCryptographicHash hash2( QCryptographicHash::Md5 );
         QFile f1( original );
-        if ( f1.open( QIODevice::ReadOnly ) ) {
-            hash1.addData( f1.readAll() );
-        }
-        QByteArray sig1 = hash1.result();
         QFile f2( dest );
-        if ( f2.open( QIODevice::ReadOnly ) ) {
-            hash2.addData( f2.readAll() );
-        }
-        QByteArray sig2 = hash2.result();
-        if(sig1 == sig2)
+        if(f1.open(QIODevice::ReadOnly) && f2.open(QIODevice::ReadOnly)
+                && hash1.addData(&f1) && hash2.addData(&f2)
+                && hash1.result() == hash2.result())
         {
+            f2.close();
             f2.remove();
         }
     }
@@ -122,10 +127,12 @@ bool SshSFtp::get(const QString &source, QString dest, bool override)
 int SshSFtp::mkdir(const QString &dest, int mode)
 {
     SshSftpCommandMkdir cmd(dest, mode, *this);
+    QPointer<SshSFtp> guard(this);
     DEBUGCH << "mkdir(" << dest << "," << mode << ")";
-    processCmd(&cmd);
+    const bool ok = processCmd(&cmd);
     DEBUGCH << "mkdir(" << dest << ") = " << ((cmd.error())?("FAIL"):("OK"));
-    if(cmd.error()) return -1;
+    if(!guard || !ok || cmd.error()) return -1;
+    m_fileinfo.remove(dest);
     return 0;
 }
 
@@ -157,24 +164,24 @@ bool SshSFtp::isFile(const QString &d)
 bool SshSFtp::mkpath(const QString &dest)
 {
     DEBUGCH << "mkpath(" << dest << ")";
-    if(isDir(dest)) return true;
-    QStringList d = dest.split("/");
-    d.pop_back();
-    if(mkpath(d.join("/")))
-    {
-        mkdir(dest);
-    }
-    if(isDir(dest)) return true;
-    return false;
+    const QString path = QDir::cleanPath(dest);
+    if(isDir(path)) return true;
+    if(path == "." || path == "/" || path.isEmpty()) return false;
+    const int separator = path.lastIndexOf('/');
+    const QString parent = separator < 0 ? "." : (separator == 0 ? "/" : path.left(separator));
+    if(!mkpath(parent)) return false;
+    return mkdir(path) == 0 || isDir(path);
 }
 
 bool SshSFtp::unlink(const QString &d)
 {
     SshSftpCommandUnlink cmd(d, *this);
+    QPointer<SshSFtp> guard(this);
     DEBUGCH << "unlink(" << d << "," << d << ")";
-    processCmd(&cmd);
+    const bool ok = processCmd(&cmd);
     DEBUGCH << "unlink(" << d << ") = " << ((cmd.error())?("FAIL"):("OK"));
-    if(cmd.error()) return false;
+    if(!guard || !ok || cmd.error()) return false;
+    m_fileinfo.remove(d);
     return true;
 }
 
@@ -242,6 +249,7 @@ void SshSFtp::_eventLoop()
             if(m_currentCmd)
             {
                 DEBUGCH << "Continue process current command:" << m_currentCmd->name();
+                const auto previousState = m_currentCmd->state();
                 m_currentCmd->process();
                 if(m_currentCmd->state() == SshSftpCommand::CommandState::Terminate || m_currentCmd->state() == SshSftpCommand::CommandState::Error)
                 {
@@ -254,6 +262,10 @@ void SshSFtp::_eventLoop()
                     }
                     m_currentCmd = nullptr;
                     emit cmdEvent();
+                    emit sendEvent();
+                }
+                else if(m_currentCmd->state() != previousState)
+                {
                     emit sendEvent();
                 }
             }
@@ -306,15 +318,22 @@ LIBSSH2_SFTP *SshSFtp::getSftpSession() const
 bool SshSFtp::processCmd(SshSftpCommand *cmd)
 {
     QEventLoop wait;
+    QPointer<SshSFtp> guard(this);
     QObject::connect(this, &SshSFtp::stateChanged, &wait, &QEventLoop::quit);
     QObject::connect(this, &SshSFtp::cmdEvent, &wait, &QEventLoop::quit);
+    QObject::connect(this, &QObject::destroyed, &wait, &QEventLoop::quit);
 
     m_cmd.push_back(cmd);
     emit sendEvent();
-    while(channelState() <= ChannelState::Ready && cmd->state() != SshSftpCommand::CommandState::Terminate && cmd->state() != SshSftpCommand::CommandState::Error)
+    while(guard && channelState() <= ChannelState::Ready && cmd->state() != SshSftpCommand::CommandState::Terminate && cmd->state() != SshSftpCommand::CommandState::Error)
     {
         wait.exec();
     }
+    if(!guard)
+        return false;
+    m_cmd.removeAll(cmd);
+    if(m_currentCmd == cmd)
+        m_currentCmd = nullptr;
     return (cmd->state() == SshSftpCommand::CommandState::Terminate);
 }
 
@@ -333,10 +352,11 @@ LIBSSH2_SFTP_ATTRIBUTES SshSFtp::getFileInfo(const QString &path)
     if(!m_fileinfo.contains(path))
     {
         SshSftpCommandFileInfo cmd(path, *this);
+        QPointer<SshSFtp> guard(this);
         DEBUGCH << "fileinfo(" << path << ")";
         const bool ok = processCmd(&cmd);
         DEBUGCH << "fileinfo(" << path << ") = " << ((ok && !cmd.error())?("OK"):("FAIL"));
-        if (!ok || cmd.error())
+        if (!guard || !ok || cmd.error())
             return {};
         m_fileinfo[path] = cmd.fileinfo();
     }

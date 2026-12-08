@@ -18,10 +18,12 @@ void SshSftpCommandReadDir::process()
     switch(m_state)
     {
     case Openning:
+    {
+        const QByteArray path = m_dir.toUtf8();
         m_sftpdir = libssh2_sftp_open_ex(
                     sftp().getSftpSession(),
-                    qPrintable(m_dir),
-                    static_cast<unsigned int>(m_dir.size()),
+                    path.constData(),
+                    static_cast<unsigned int>(path.size()),
                     0,
                     0,
                     LIBSSH2_SFTP_OPENDIR
@@ -47,6 +49,7 @@ void SshSftpCommandReadDir::process()
             setState(CommandState::Exec);
             SSH2FALLTHROUGH();
         }
+    }
     case Exec:
         while(1)
         {
@@ -59,6 +62,9 @@ void SshSftpCommandReadDir::process()
                 }
                 qCWarning(logsshsftp) << "SFTP readdir error " << rc;
                 m_errMsg << QString("SFTP readdir error: %1").arg(rc);
+                m_error = true;
+                setState(Closing);
+                break;
             }
             else if(rc == 0)
             {
@@ -68,7 +74,7 @@ void SshSftpCommandReadDir::process()
             }
             else
             {
-                m_result.append(QString(m_buffer));
+                m_result.append(QString::fromUtf8(m_buffer, rc));
             }
         }
 
@@ -83,7 +89,7 @@ void SshSftpCommandReadDir::process()
             }
             qCWarning(logsshsftp) << "SFTP close error " << rc;
             m_errMsg << QString("SFTP close error: %1").arg(rc);
-            setState(CommandState::Error);
+            m_error = true;
         }
         if(m_error)
         {

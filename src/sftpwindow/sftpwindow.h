@@ -22,12 +22,10 @@
 
 #include <QDialog>
 #include <QAbstractItemModel>
-#include <QThread>
-#include <QMutex>
 #include <QMenuBar>
 #include <QQueue>
-#include <QMutexLocker>
-#include <QWaitCondition>
+#include <QPointer>
+#include <QTimer>
 
 #include "qcustomfilesystemmodel.h"
 #include "sshsftp.h"
@@ -38,7 +36,7 @@ namespace Ui {
 class SftpWindow;
 }
 
-class SftpTransferThread : public QThread
+class SftpTransferQueue : public QObject
 {
     Q_OBJECT
 public:
@@ -47,72 +45,63 @@ public:
         Download
     };
     struct task_t {
-        uint64_t id;
+        uint64_t id = 0;
         QString srcPath;
         QString dstPath;
         TaskType type;
     };
-    SftpTransferThread(QObject *parent = nullptr) :
-        QThread(parent), sftp(nullptr) {
-        exit = false;
-    }
-    ~SftpTransferThread() {
-        exit = true;
-        condition.wakeOne();
-        wait();
-    }
+    SftpTransferQueue(QObject *parent = nullptr) :
+        QObject(parent) {}
 
     void setSftpChannel(SshSFtp *sftp) {
-        QMutexLocker locker(&mutex);
         this->sftp = sftp;
-        condition.wakeOne();
     }
-    void addTask(const task_t& task) {
-        QMutexLocker locker(&mutex);
+    void addTask(task_t& task) {
+        task.id = ++nextId;
         taskList.enqueue(task);
-        condition.wakeOne();
+        scheduleNext();
     }
     bool isBusy() {
-        QMutexLocker locker(&mutex);
-        return !taskList.isEmpty();
+        return active || !taskList.isEmpty();
     }
 
 signals:
     void taskProgress(uint64_t id, uint64_t done, uint64_t total);
     void taskFinished(uint64_t id, bool ok);
 
-protected:
-    void run() override {
-        while (!exit) {
-            mutex.lock();
-            while((!sftp) || taskList.isEmpty()) {
-                condition.wait(&mutex);
-                if(exit) {
-                    mutex.unlock();
-                    return;
-                }
-            }
-            if(exit) {
-                mutex.unlock();
-                break;
-            }
-            task_t task = taskList.dequeue();
-            SshSFtp *curr_sftp = sftp;
-            mutex.unlock();
-            if (task.type == Upload) {
-                curr_sftp->send(task.srcPath, task.dstPath);
-            } else if (task.type == Download) {
-                curr_sftp->get(task.srcPath, task.dstPath, true);
-            }
-            emit taskFinished(task.id, true);
-        }
-    }
 private:
-    SshSFtp *sftp;
-    bool exit;
-    QMutex mutex;
+    void scheduleNext() {
+        if(active || scheduled || taskList.isEmpty())
+            return;
+        scheduled = true;
+        QTimer::singleShot(0, this, [this]() {
+            scheduled = false;
+            if(active || taskList.isEmpty())
+                return;
+            active = true;
+            const task_t task = taskList.dequeue();
+            QPointer<SftpTransferQueue> guard(this);
+            QPointer<SshSFtp> channel = sftp;
+            bool ok = false;
+            if(channel) {
+                if(task.type == Upload)
+                    ok = !channel->send(task.srcPath, task.dstPath).isEmpty();
+                else
+                    ok = channel->get(task.srcPath, task.dstPath, true);
+            }
+            if(!guard)
+                return;
+            active = false;
+            emit taskFinished(task.id, ok);
+            scheduleNext();
+        });
+    }
+
+    QPointer<SshSFtp> sftp;
     QQueue<task_t> taskList;
-    QWaitCondition condition;
+    uint64_t nextId = 0;
+    bool active = false;
+    bool scheduled = false;
 };
 
 class QSshFileSystemModel : public QCustomFileSystemModel
@@ -192,7 +181,7 @@ public:
     bool hideFiles() const { return m_hideFiles; }
 
 private:
-    SshSFtp *sftp = nullptr;
+    QPointer<SshSFtp> sftp;
     bool m_hideFiles = false;
 };
 
@@ -217,8 +206,8 @@ private:
     QAction *actionEditBookmark;
     QAction *actionRemoveBookmark;
     QList<SFTPmenuBookmarkWidget::Config> bookmarkList;
-    SshSFtp *sftp = nullptr;
-    SftpTransferThread *transferThread = nullptr;
+    QPointer<SshSFtp> sftp;
+    SftpTransferQueue *transferQueue = nullptr;
     QSshFileSystemModel *sshFileSystemModel;
     QNativeFileSystemModel *fileSystemModel;
     uint64_t taskNum = 0;

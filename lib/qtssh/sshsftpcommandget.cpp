@@ -14,10 +14,12 @@ void SshSftpCommandGet::process()
     switch(m_state)
     {
     case Openning:
+    {
+        const QByteArray path = m_src.toUtf8();
         m_sftpfile = libssh2_sftp_open_ex(
                     sftp().getSftpSession(),
-                    qPrintable(m_src),
-                    static_cast<unsigned int>(m_src.size()),
+                    path.constData(),
+                    static_cast<unsigned int>(path.size()),
                     LIBSSH2_FXF_READ,
                     0,
                     LIBSSH2_SFTP_OPENFILE
@@ -42,10 +44,13 @@ void SshSftpCommandGet::process()
         if(!m_fout.open(QIODevice::WriteOnly))
         {
             m_error = true;
+            m_errMsg << "Can't open local file " + m_fout.fileName() + ": " + m_fout.errorString();
             setState(CommandState::Closing);
+            break;
         }
         setState(CommandState::Exec);
         SSH2FALLTHROUGH();
+    }
     case Exec:
         while(1)
         {
@@ -59,7 +64,7 @@ void SshSftpCommandGet::process()
                 qCWarning(logsshsftp) << "SFTP read error " << rc;
                 m_error = true;
                 m_errMsg << QString("SFTP read error: %1").arg(rc);
-                setState(CommandState::Error);
+                setState(CommandState::Closing);
                 break;
             }
             else if(rc == 0)
@@ -74,10 +79,19 @@ void SshSftpCommandGet::process()
                 while(rc)
                 {
                     ssize_t wrc = m_fout.write(begin, rc);
+                    if(wrc <= 0)
+                    {
+                        m_error = true;
+                        m_errMsg << "Can't write local file " + m_fout.fileName() + ": " + m_fout.errorString();
+                        setState(CommandState::Closing);
+                        break;
+                    }
                     rc -= wrc;
                     begin += wrc;
                     emit progress(wrc);
                 }
+                if(m_error)
+                    break;
             }
         }
 
@@ -96,7 +110,7 @@ void SshSftpCommandGet::process()
             }
             qCWarning(logsshsftp) << "SFTP close error " << rc;
             m_errMsg << QString("SFTP close error: %1").arg(rc);
-            setState(CommandState::Error);
+            m_error = true;
         }
         if(m_error)
         {

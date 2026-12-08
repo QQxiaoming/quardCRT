@@ -3,6 +3,7 @@
 #include "sshchannel.h"
 #include <QSemaphore>
 #include <QLoggingCategory>
+#include <QQueue>
 
 Q_DECLARE_LOGGING_CATEGORY(logsshprocess)
 
@@ -36,6 +37,9 @@ private:
     bool m_pty {false};
     int m_cols = 80;
     int m_rows = 24;
+    QQueue<QByteArray> m_pendingData;
+    qsizetype m_pendingOffset = 0;
+    bool flushPendingData();
 
 signals:
     void readyRead(const char *data, int size); 

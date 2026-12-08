@@ -28,27 +28,43 @@ int SshShell::sendData(const char *data, int size) {
     if(m_sshChannel == nullptr) {
         return 0;
     }
-    ssize_t retsz = libssh2_channel_write_ex(m_sshChannel, 0, data, size);
-    if(retsz == LIBSSH2_ERROR_EAGAIN)
-    {
+    if(size <= 0)
         return 0;
-    }
-    if(retsz < 0)
+    m_pendingData.enqueue(QByteArray(data, size));
+    return flushPendingData() ? size : 0;
+}
+
+bool SshShell::flushPendingData()
+{
+    while(!m_pendingData.isEmpty())
     {
-        if(!m_error)
-        {                        
-            QString errStr(sshErrorToString(static_cast<int>(retsz)));
-            sshClient()->setSSHErrorString(errStr);
-            m_error = true;
-            m_errMsg << QString("Can't write data (%1)").arg(errStr);
-            emit failed();
-            qCWarning(logsshprocess) << "Can't write data (" << errStr << ")";
+        const QByteArray &data = m_pendingData.head();
+        const ssize_t retsz = libssh2_channel_write_ex(m_sshChannel, 0, data.constData() + m_pendingOffset, data.size() - m_pendingOffset);
+        if(retsz == LIBSSH2_ERROR_EAGAIN || retsz == 0)
+            return true;
+        if(retsz < 0)
+        {
+            if(!m_error)
+            {
+                QString errStr(sshErrorToString(static_cast<int>(retsz)));
+                sshClient()->setSSHErrorString(errStr);
+                m_error = true;
+                m_errMsg << QString("Can't write data (%1)").arg(errStr);
+                emit failed();
+                qCWarning(logsshprocess) << "Can't write data (" << errStr << ")";
+            }
+            setChannelState(ChannelState::Close);
+            sshDataReceived();
+            return false;
         }
-        setChannelState(ChannelState::Close);
-        sshDataReceived();
-        return 0;
+        m_pendingOffset += retsz;
+        if(m_pendingOffset == data.size())
+        {
+            m_pendingData.dequeue();
+            m_pendingOffset = 0;
+        }
     }
-    return retsz;
+    return true;
 }
 
 void SshShell::resize(int cols, int rows)
@@ -172,26 +188,30 @@ void SshShell::sshDataReceived()
         }
         case Ready:
         {
-            ssize_t retsz;
+            if(!flushPendingData())
+                return;
             char buffer[16*1024];
-
-            retsz = libssh2_channel_read_ex(m_sshChannel, 0, buffer, 16 * 1024);
-            if(retsz == LIBSSH2_ERROR_EAGAIN)
+            for(int stream = 0; stream <= 1; ++stream)
             {
-                return;
+                while(true)
+                {
+                    const ssize_t retsz = libssh2_channel_read_ex(m_sshChannel, stream, buffer, sizeof(buffer));
+                    if(retsz == LIBSSH2_ERROR_EAGAIN || retsz == 0)
+                        break;
+                    if(retsz < 0)
+                    {
+                        m_error = true;
+                        m_errMsg << QString("Can't read data (%1)").arg(sshErrorToString(static_cast<int>(retsz)));
+                        emit failed();
+                        setChannelState(ChannelState::Close);
+                        sshDataReceived();
+                        return;
+                    }
+                    emit readyRead(buffer, static_cast<int>(retsz));
+                    if(channelState() != ChannelState::Ready)
+                        return;
+                }
             }
-
-            if(retsz)
-                emit readyRead(buffer, static_cast<int>(retsz));
-
-            retsz = libssh2_channel_read_stderr(m_sshChannel, buffer, 16 * 1024);
-            if(retsz == LIBSSH2_ERROR_EAGAIN)
-            {
-                return;
-            }
-
-            if(retsz)
-                emit readyRead(buffer, static_cast<int>(retsz));
 
             if (libssh2_channel_eof(m_sshChannel) == 1)
             {

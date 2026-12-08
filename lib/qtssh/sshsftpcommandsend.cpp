@@ -14,10 +14,20 @@ void SshSftpCommandSend::process()
     switch(m_state)
     {
     case Openning:
+    {
+        if(!m_localfile.isOpen() && !m_localfile.open(QIODevice::ReadOnly))
+        {
+            qCWarning(logsshsftp) << "Can't open local file " << m_localfile.fileName();
+            m_error = true;
+            m_errMsg << "Can't open local file " + m_localfile.fileName();
+            setState(CommandState::Error);
+            return;
+        }
+        const QByteArray path = m_dest.toUtf8();
         m_sftpfile = libssh2_sftp_open_ex(
                     sftp().getSftpSession(),
-                    qPrintable(m_dest),
-                    static_cast<unsigned int>(m_dest.size()),
+                    path.constData(),
+                    static_cast<unsigned int>(path.size()),
                     LIBSSH2_FXF_WRITE|LIBSSH2_FXF_CREAT|LIBSSH2_FXF_TRUNC,
                     LIBSSH2_SFTP_S_IRUSR|LIBSSH2_SFTP_S_IWUSR| LIBSSH2_SFTP_S_IRGRP|LIBSSH2_SFTP_S_IROTH,
                     LIBSSH2_SFTP_OPENFILE
@@ -39,27 +49,25 @@ void SshSftpCommandSend::process()
             return;
         }
 
-        if(!m_localfile.open(QIODevice::ReadOnly))
-        {
-            qCWarning(logsshsftp) << "Can't open local file " << m_localfile.fileName();
-            m_error = true;
-            m_errMsg << "Can't open local file " + m_localfile.fileName();
-            setState(CommandState::Closing);
-            break;
-        }
         setState(CommandState::Exec);
         SSH2FALLTHROUGH();
+    }
     case Exec:
         while(1)
         {
             if(m_nread == 0 && m_localfile.isOpen())
             {
-                m_nread = m_localfile.read(m_buffer, SFTP_BUFFER_SIZE);
-                if (m_nread <= 0) {
-                    /* end of file */
+                const qint64 nread = m_localfile.read(m_buffer, SFTP_BUFFER_SIZE);
+                if (nread <= 0) {
+                    if(nread < 0)
+                    {
+                        m_error = true;
+                        m_errMsg << "Can't read local file " + m_localfile.fileName() + ": " + m_localfile.errorString();
+                    }
                     setState(CommandState::Closing);
                     break;
                 }
+                m_nread = static_cast<size_t>(nread);
                 m_begin = m_buffer;
             }
             while(m_nread != 0)
@@ -72,11 +80,19 @@ void SshSftpCommandSend::process()
                         return;
                     }
                     qCWarning(logsshsftp) << "SFTP Write error " << rc;
+                    m_error = true;
+                    m_errMsg << QString("SFTP write error: %1").arg(rc);
+                    setState(CommandState::Closing);
+                    break;
                 }
+                if(rc == 0)
+                    return;
                 m_nread -= rc;
                 m_begin += rc;
                 emit progress(rc);
             }
+            if(m_error)
+                break;
         }
         break;
 
@@ -95,7 +111,7 @@ void SshSftpCommandSend::process()
             }
             qCWarning(logsshsftp) << "SFTP close error " << rc;
             m_errMsg << QString("SFTP close error: %1").arg(rc);
-            setState(CommandState::Error);
+            m_error = true;
         }
         if(m_error)
         {

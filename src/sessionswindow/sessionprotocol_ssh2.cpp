@@ -6,6 +6,8 @@
 #include "sessionprotocol.h"
 #include <QMessageBox>
 #include <QFileInfo>
+#include <QDir>
+#include <QStandardPaths>
 
 #include "sessionswindow.h"
 
@@ -52,6 +54,24 @@ public:
     void initialize(SessionsWindow *session) override {
 #ifdef ENABLE_SSH
         ssh2Client = new SshClient("ssh2", session);
+        const QString knownHostsDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        if(!knownHostsDir.isEmpty() && QDir().mkpath(knownHostsDir))
+            ssh2Client->setKownHostFile(knownHostsDir + "/known_hosts");
+        QObject::connect(ssh2Client, &SshClient::hostKeyVerificationRequired, session,
+                         [=](const QString &host, quint16 port, const QString &fingerprint, bool changed, bool *accepted) {
+            const QString title = SessionsWindow::tr("SSH host key");
+            if(changed) {
+                const QString message = SessionsWindow::tr("WARNING: The host key for %1:%2 has changed. This could indicate an attack.\nNew fingerprint: %3\n\nVerify the fingerprint independently before replacing the saved key. Replace it?")
+                        .arg(host).arg(port).arg(fingerprint);
+                *accepted = QMessageBox::warning(session->messageParentWidget, title, message,
+                                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
+            } else {
+                const QString message = SessionsWindow::tr("Trust the host key for %1:%2?\nFingerprint: %3")
+                        .arg(host).arg(port).arg(fingerprint);
+                *accepted = QMessageBox::question(session->messageParentWidget, title, message,
+                                                   QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
+            }
+        });
         session->realtimespeed_timer = new QTimer(session);
 
         QObject::connect(ssh2Client, &SshClient::sshReady, session, [=](){

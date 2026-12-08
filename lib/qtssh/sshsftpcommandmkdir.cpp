@@ -21,10 +21,12 @@ void SshSftpCommandMkdir::process()
     switch(m_state)
     {
     case Openning:
+    {
+        const QByteArray path = m_dir.toUtf8();
         res = libssh2_sftp_mkdir_ex(
                     sftp().getSftpSession(),
-                    qPrintable(m_dir),
-                    static_cast<unsigned int>(m_dir.size()),
+                    path.constData(),
+                    static_cast<unsigned int>(path.size()),
                     m_mode
                     );
 
@@ -42,6 +44,7 @@ void SshSftpCommandMkdir::process()
         }
         setState(CommandState::Terminate);
         SSH2FALLTHROUGH();
+    }
     case Terminate:
         break;
 

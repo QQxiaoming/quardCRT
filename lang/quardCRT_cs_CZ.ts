@@ -4830,22 +4830,41 @@ Pokud potřebujete použít jiný shell, vytvořte prosím relaci prostřednictv
         <translation>Sériový port %1 byl odstraněn.</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="60"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="94"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="180"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="62"/>
+        <source>SSH host key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="64"/>
+        <source>WARNING: The host key for %1:%2 has changed. This could indicate an attack.
+New fingerprint: %3
+
+Verify the fingerprint independently before replacing the saved key. Replace it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="69"/>
+        <source>Trust the host key for %1:%2?
+Fingerprint: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="80"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="114"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="200"/>
         <source>SSH2 Error</source>
         <translation>Chyba SSH2</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="60"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="94"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="80"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="114"/>
         <source>SSH2 error:
 %1.</source>
         <translation>Chyba SSH2:
 %1.</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="180"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="200"/>
         <source>Private key is required for public key authentication.</source>
         <translation>Soukromý klíč je vyžadován pro ověřování pomocí veřejného klíče.</translation>
     </message>
@@ -4909,9 +4928,10 @@ Pokud potřebujete použít jiný shell, vytvořte prosím relaci prostřednictv
     </message>
     <message>
         <location filename="../src/sftpwindow/sftpwindow.cpp" line="111"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="228"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="417"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="420"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="596"/>
         <source>Warning</source>
         <translation>Varování</translation>
     </message>
@@ -4921,94 +4941,99 @@ Pokud potřebujete použít jiný shell, vytvořte prosím relaci prostřednictv
         <translation>Název záložky nesmí být prázdný!</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="198"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="197"/>
         <source>No task!</source>
         <translation>Žádný úkol!</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="202"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="201"/>
         <source>All tasks finished!</source>
         <translation>Všechny úkoly dokončeny!</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="207"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="206"/>
         <source>task %1/%2</source>
         <translation>úkol %1/%2</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="228"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="417"/>
         <source>The path is not a directory!</source>
         <translation type="unfinished">Cesta není adresářem!</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="237"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="236"/>
         <source>Open Directory</source>
         <translation>Otevřít adresář</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="260"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="442"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="259"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="441"/>
         <source>Show/Hide Files</source>
         <translation>Zobrazit/Skrýt soubory</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="264"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="263"/>
         <source>Upload</source>
         <translation>Nahrát</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="315"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="506"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="314"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="505"/>
         <source>Open</source>
         <translation>Otevřít</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="319"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="318"/>
         <source>Open in System File Manager</source>
         <translation>Otevřít v systémovém správci souborů</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="324"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="512"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="323"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="511"/>
         <source>refresh</source>
         <translation>obnovit</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="329"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="328"/>
         <source>Upload All</source>
         <translation>Nahrát vše</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="373"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="565"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="372"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="564"/>
         <source>Cancel Selection</source>
         <translation>Zrušit výběr</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="420"/>
         <source>No SFTP channel!</source>
         <translation type="unfinished">Žádný SFTP kanál!</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="446"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="445"/>
         <source>Download</source>
         <translation>Stáhnout</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="485"/>
         <source>File exists</source>
         <translation>Soubor existuje</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="485"/>
         <source>File %1 already exists. Do you want to overwrite it?</source>
         <translation>Soubor %1 již existuje. Chcete jej přepsat?</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="517"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="516"/>
         <source>Download All</source>
         <translation>Stáhnout vše</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="596"/>
+        <source>Wait for the current transfers to finish before changing the SFTP session.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

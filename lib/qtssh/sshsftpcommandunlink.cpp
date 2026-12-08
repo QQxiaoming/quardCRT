@@ -19,10 +19,12 @@ void SshSftpCommandUnlink::process()
     switch(m_state)
     {
     case Openning:
+    {
+        const QByteArray path = m_path.toUtf8();
         res = libssh2_sftp_unlink_ex(
                     sftp().getSftpSession(),
-                    qPrintable(m_path),
-                    static_cast<unsigned int>(m_path.size())
+                    path.constData(),
+                    static_cast<unsigned int>(path.size())
                     );
 
         if(res < 0)
@@ -39,6 +41,7 @@ void SshSftpCommandUnlink::process()
         }
         setState(CommandState::Terminate);
         SSH2FALLTHROUGH();
+    }
     case Terminate:
         break;
 

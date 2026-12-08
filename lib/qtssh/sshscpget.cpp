@@ -120,8 +120,25 @@ void SshScpGet::sshDataReceived()
                     sshDataReceived();
                     return;
                 }
+                if(retsz == 0)
+                {
+                    if(libssh2_channel_eof(m_sshChannel))
+                    {
+                        m_error = true;
+                        setChannelState(ChannelState::Close);
+                        sshDataReceived();
+                    }
+                    return;
+                }
 
-                m_file.write(mem, retsz);
+                if(m_file.write(mem, retsz) != retsz)
+                {
+                    m_error = true;
+                    qCWarning(logscpget) << "Can't write destination file" << m_file.errorString();
+                    setChannelState(ChannelState::Close);
+                    sshDataReceived();
+                    return;
+                }
                 m_got += retsz;
                 emit progress(m_got, m_fileinfo.st_size);
             }

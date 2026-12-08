@@ -38,7 +38,14 @@ void SshScpSend::sshDataReceived()
     {
         case Openning:
         {
-            stat(m_source.toStdString().c_str(), &m_fileinfo);
+            if(stat(m_source.toStdString().c_str(), &m_fileinfo) != 0)
+            {
+                m_error = true;
+                emit failed();
+                setChannelState(ChannelState::Error);
+                qCWarning(logscpsend) << "Can't stat source file" << m_source;
+                return;
+            }
             if ( ! m_sshClient->takeChannelCreationMutex(this) )
             {
                 return;
@@ -87,11 +94,20 @@ void SshScpSend::sshDataReceived()
 
         SSH2FALLTHROUGH(); case Ready:
         {
-            while(!m_file.atEnd())
+            while(m_dataInBuf != 0 || !m_file.atEnd())
             {
                 if(m_dataInBuf == 0)
                 {
                     m_dataInBuf = m_file.read(m_buffer, PAGE_SIZE);
+                    if(m_dataInBuf <= 0)
+                    {
+                        m_error = true;
+                        emit failed();
+                        qCWarning(logscpsend) << "Can't read source file" << m_file.errorString();
+                        setChannelState(ChannelState::Close);
+                        sshDataReceived();
+                        return;
+                    }
                 }
 
                 ssize_t retsz = libssh2_channel_write_ex(m_sshChannel, 0, m_buffer + m_offset, static_cast<size_t>(m_dataInBuf - m_offset));
@@ -99,6 +115,8 @@ void SshScpSend::sshDataReceived()
                 {
                     return;
                 }
+                if(retsz == 0)
+                    return;
 
                 if(retsz < 0)
                 {

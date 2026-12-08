@@ -45,6 +45,7 @@ public:
         WaitingSocketConnection,
         Initialize,
         HandShake,
+        HostKeyVerification,
         GetAuthenticationMethodes,
         Authentication,
         Ready,
@@ -57,6 +58,7 @@ public:
 
 private:
     static int s_nbInstance;
+    static bool s_libssh2Initialized;
     LIBSSH2_SESSION    * m_session {nullptr};
     LIBSSH2_KNOWNHOSTS * m_knownHosts {nullptr};
     QList<SshChannel*> m_channels;
@@ -69,6 +71,7 @@ private:
     quint16 m_port {0};
     int m_errorcode {0};
     bool m_sshConnected {false};
+    bool m_errorNotified {false};
     int m_connTimeoutCnt;
 
     QString m_hostname;
@@ -126,6 +129,8 @@ public:
     }
     template<typename T>
     void startChannel(T *channel){
+        if(m_channels.contains(channel))
+            return;
         m_channels.append(channel);
         QObject::connect(channel, &SshChannel::stateChanged, this, &SshClient::_channel_free);
         emit channelsChanged(m_channels.count());
@@ -185,6 +190,7 @@ signals:
     void sshReady();
     void sshDisconnected();
     void sshError();
+    void hostKeyVerificationRequired(const QString &host, quint16 port, const QString &fingerprint, bool changed, bool *accepted);
 
     void sshDataReceived();
     void sshEvent();

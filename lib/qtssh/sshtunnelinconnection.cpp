@@ -19,6 +19,14 @@ SshTunnelInConnection::SshTunnelInConnection(const QString &name, SshClient *cli
     , m_connector(client, name)
 {
     QObject::connect(&m_sock, &QTcpSocket::connected, this, &SshTunnelInConnection::_socketConnected);
+    QObject::connect(&m_sock, &QTcpSocket::errorOccurred, this, [this](QAbstractSocket::SocketError) {
+        if(channelState() == ChannelState::Exec)
+        {
+            m_error = true;
+            setChannelState(ChannelState::Close);
+            emit sendEvent();
+        }
+    });
     QObject::connect(this, &SshTunnelInConnection::sendEvent, this, &SshTunnelInConnection::_eventLoop, Qt::QueuedConnection);
     QObject::connect(&m_connector, &SshTunnelDataConnector::sendEvent, this, &SshTunnelInConnection::sendEvent);
 }
@@ -27,6 +35,8 @@ void SshTunnelInConnection::configure(LIBSSH2_CHANNEL *channel, quint16 port, QS
 {
     DEBUGCH << "configure: " << hostname << ":" << port;
     m_sshChannel = channel;
+    m_connector.setChannel(channel);
+    m_connector.setSock(&m_sock);
     m_port = port;
     m_hostname = hostname;
     _eventLoop();
@@ -39,6 +49,13 @@ SshTunnelInConnection::~SshTunnelInConnection()
 
 void SshTunnelInConnection::close()
 {
+    if(channelState() != ChannelState::Free)
+    {
+        if(m_sock.state() != QAbstractSocket::ConnectedState)
+            m_sock.abort();
+        setChannelState(ChannelState::Close);
+        emit sendEvent();
+    }
 }
 
 void SshTunnelInConnection::_eventLoop()
@@ -48,8 +65,8 @@ void SshTunnelInConnection::_eventLoop()
         case Openning:
         {
             DEBUGCH << "Channel session opened:" << m_hostname << ":" << m_port;
-            m_sock.connectToHost(m_hostname, m_port);
             setChannelState(SshChannel::Exec);
+            m_sock.connectToHost(m_hostname, m_port);
             return;
         }
 
@@ -80,6 +97,11 @@ void SshTunnelInConnection::_eventLoop()
             {
                 setChannelState(ChannelState::Freeing);
             }
+            else
+            {
+                m_connector.process();
+                return;
+            }
         }
 
         SSH2FALLTHROUGH(); case Freeing:
@@ -101,14 +123,7 @@ void SshTunnelInConnection::_eventLoop()
                     qCWarning(logsshtunnelinconnection) << "Failed to free channel: " << errStr;
                 }
             }
-            if(m_error)
-            {
-                setChannelState(ChannelState::Error);
-            }
-            else
-            {
-                setChannelState(ChannelState::Free);
-            }
+            setChannelState(ChannelState::Free);
             m_sshChannel = nullptr;
             QObject::disconnect(m_sshClient, &SshClient::sshDataReceived, this, &SshTunnelInConnection::sshDataReceived);
             return;
@@ -142,9 +157,9 @@ void SshTunnelInConnection::flushTx()
 
 void SshTunnelInConnection::_socketConnected()
 {
+    if(channelState() != ChannelState::Exec)
+        return;
     DEBUGCH << "Socket connection established";
-    m_connector.setChannel(m_sshChannel);
-    m_connector.setSock(&m_sock);
     setChannelState(ChannelState::Ready);
     emit sendEvent();
 }

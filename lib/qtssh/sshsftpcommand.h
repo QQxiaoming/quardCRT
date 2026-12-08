@@ -5,7 +5,7 @@
 #include "sshsftp.h"
 
 
-#define SFTP_BUFFER_SIZE 4096
+#define SFTP_BUFFER_SIZE (32 * 1024)
 
 class SshSftpCommand : public QObject
 {

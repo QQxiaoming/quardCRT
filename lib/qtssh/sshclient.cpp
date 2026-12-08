@@ -5,6 +5,11 @@
 #include <QDateTime>
 #include <QCoreApplication>
 #include <QNetworkProxy>
+#include <QCryptographicHash>
+#include <QFileInfo>
+#include <QPointer>
+#include <QSaveFile>
+#include <QLockFile>
 #include "sshtunnelin.h"
 #include "sshtunnelout.h"
 #include "sshprocess.h"
@@ -24,8 +29,10 @@ Q_LOGGING_CATEGORY(sshclient, "ssh.client", QtWarningMsg)
  */
 #define MAX_LOST_KEEP_ALIVE 6
 #endif
+#define KEEP_ALIVE_INTERVAL 5
 
 int SshClient::s_nbInstance = 0;
+bool SshClient::s_libssh2Initialized = false;
 
 static ssize_t qt_callback_libssh_recv(int socket,void *buffer, size_t length,int flags, void **abstract)
 {
@@ -82,14 +89,22 @@ SshClient::SshClient(const QString &name, QObject * parent):
     QObject::connect(&m_socket, QOverload<QAbstractSocket::SocketError>::of(&QAbstractSocket::error),
                                                              this, &SshClient::_connection_socketError);
 #endif
-    QObject::connect(&m_socket, &QTcpSocket::readyRead,      this, &SshClient::_ssh_processEvent, Qt::QueuedConnection);
+    QObject::connect(&m_socket, &QTcpSocket::readyRead, this, [this]() {
+        if(m_sshState == SshState::Ready)
+            m_lastProofOfLive = QDateTime::currentMSecsSinceEpoch();
+        _ssh_processEvent();
+    }, Qt::QueuedConnection);
+    QObject::connect(&m_socket, &QTcpSocket::bytesWritten,   this, &SshClient::_ssh_processEvent, Qt::QueuedConnection);
     QObject::connect(&m_connectionTimeout, &QTimer::timeout, this, &SshClient::_connection_socketTimeout);
     QObject::connect(&m_keepalive,&QTimer::timeout,          this, &SshClient::_sendKeepAlive);
 
     if(s_nbInstance == 0)
     {
         qCDebug(sshclient) << m_name << ": libssh2_init()";
-        Q_ASSERT(libssh2_init(0) == 0);
+        const int ret = libssh2_init(0);
+        s_libssh2Initialized = (ret == 0);
+        if(!s_libssh2Initialized)
+            qCCritical(sshclient) << "libssh2_init failed:" << ret;
     }
     ++s_nbInstance;
 
@@ -105,7 +120,9 @@ SshClient::~SshClient()
     if(s_nbInstance == 0)
     {
         qCDebug(sshclient) << m_name << ": libssh2_exit()";
-        libssh2_exit();
+        if(s_libssh2Initialized)
+            libssh2_exit();
+        s_libssh2Initialized = false;
     }
     qCDebug(sshclient) << m_name << ": destroyed";
 }
@@ -146,14 +163,29 @@ LIBSSH2_SESSION *SshClient::session()
 
 int SshClient::connectToHost(const QString &user, const QString &host, quint16 port, QByteArrayList methodes, int connTimeoutMsec)
 {
+    if(!s_libssh2Initialized)
+    {
+        setSSHErrorString("Failed to initialize libssh2");
+        setSshState(SshState::Error);
+        emit sshEvent();
+        return -1;
+    }
     if(sshState() != SshState::Unconnected && sshState() != SshState::Error)
     {
         qCCritical(sshclient) << m_name << "Allready connected";
         return 0;
     }
+    if(m_session)
+    {
+        setSSHErrorString("Previous SSH session has not been released");
+        qCWarning(sshclient) << m_name << sshErrorString();
+        emit sshError();
+        return -1;
+    }
     qCDebug(sshclient) << m_name << "connectToHost:" << user << "@" << host << ":" << port;
 
     m_connTimeoutCnt = connTimeoutMsec;
+    m_errorNotified = false;
     m_authenticationMethodes = methodes;
     m_hostname = host;
     m_port = port;
@@ -227,8 +259,25 @@ void SshClient::setKeyFiles(const QString &publicKey, const QString &privateKey)
 
 bool SshClient::saveKnownHosts(const QString & file)
 {
-    bool res = (libssh2_knownhost_writefile(m_knownHosts, qPrintable(file), LIBSSH2_KNOWNHOST_FILE_OPENSSH) == 0);
-    return res;
+    QSaveFile output(file);
+    if(!output.open(QIODevice::WriteOnly))
+        return false;
+    libssh2_knownhost *previous = nullptr;
+    libssh2_knownhost *entry = nullptr;
+    int result;
+    while((result = libssh2_knownhost_get(m_knownHosts, &entry, previous)) == 0)
+    {
+        size_t size = 0;
+        int rc = libssh2_knownhost_writeline(m_knownHosts, entry, nullptr, 0, &size, LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+        if(rc != LIBSSH2_ERROR_BUFFER_TOO_SMALL)
+            return false;
+        QByteArray line(static_cast<qsizetype>(size + 1), Qt::Uninitialized);
+        rc = libssh2_knownhost_writeline(m_knownHosts, entry, line.data(), line.size(), &size, LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+        if(rc != 0 || output.write(line.constData(), static_cast<qint64>(size)) != static_cast<qint64>(size))
+            return false;
+        previous = entry;
+    }
+    return result == 1 && output.commit();
 }
 
 void SshClient::setKownHostFile(const QString &file)
@@ -251,7 +300,7 @@ bool SshClient::addKnownHost(const QString & hostname,const SshKey & key)
         case SshKey::UnknownType:
             return false;
     }
-    ret = (libssh2_knownhost_add(m_knownHosts, qPrintable(hostname), nullptr, key.key.data(), static_cast<size_t>(key.key.size()), typemask, nullptr));
+    ret = (libssh2_knownhost_add(m_knownHosts, qPrintable(hostname), nullptr, key.key.data(), static_cast<size_t>(key.key.size()), typemask, nullptr) == 0);
     return ret;
 }
 
@@ -272,7 +321,7 @@ void SshClient::_sendKeepAlive()
             setSSHErrorString("Connection I/O error !!!");
             m_socket.disconnectFromHost();
         }
-        else if(((QDateTime::currentMSecsSinceEpoch() - m_lastProofOfLive) / 1000) > (MAX_LOST_KEEP_ALIVE * keepalive))
+        else if(((QDateTime::currentMSecsSinceEpoch() - m_lastProofOfLive) / 1000) > (MAX_LOST_KEEP_ALIVE * KEEP_ALIVE_INTERVAL))
         {
             qCWarning(sshclient) << m_name << ": Connection lost !!!";
             setSshState(SshState::Error);
@@ -314,6 +363,7 @@ void SshClient::setName(const QString &name)
 void SshClient::_connection_socketTimeout()
 {
     m_connectionTimeout.stop();
+    m_lastProofOfLive = QDateTime::currentMSecsSinceEpoch();
     m_socket.disconnectFromHost();
     qCWarning(sshclient) << m_name << ": ssh socket connection timeout";
     setSSHErrorString("SSH socket connection timeout");
@@ -404,11 +454,25 @@ void SshClient::_ssh_processEvent()
             libssh2_session_set_blocking(m_session, 0);
 
             m_knownHosts = libssh2_knownhost_init(m_session);
-            Q_ASSERT(m_knownHosts);
-
-            if(m_knowhostFiles.size())
+            if(!m_knownHosts)
             {
-                libssh2_knownhost_readfile(m_knownHosts, qPrintable(m_knowhostFiles), LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+                setSSHErrorString("Failed to initialize known hosts");
+                setSshState(SshState::Error);
+                m_socket.disconnectFromHost();
+                emit sshEvent();
+                return;
+            }
+
+            if(!m_knowhostFiles.isEmpty() && QFileInfo::exists(m_knowhostFiles))
+            {
+                if(libssh2_knownhost_readfile(m_knownHosts, qPrintable(m_knowhostFiles), LIBSSH2_KNOWNHOST_FILE_OPENSSH) < 0)
+                {
+                    setSSHErrorString("Failed to read known hosts file");
+                    setSshState(SshState::Error);
+                    m_socket.disconnectFromHost();
+                    emit sshEvent();
+                    return;
+                }
             }
 
             setSshState(SshState::HandShake);
@@ -458,9 +522,109 @@ void SshClient::_ssh_processEvent()
             }
 
             m_hostKey.key = QByteArray(fingerprint, static_cast<int>(len));
-            struct libssh2_knownhost *khost;
-            libssh2_knownhost_check(m_knownHosts, m_hostname.toStdString().c_str(), fingerprint, len, LIBSSH2_KNOWNHOST_TYPE_PLAIN | LIBSSH2_KNOWNHOST_KEYENC_RAW, &khost);
+            int keyType = LIBSSH2_KNOWNHOST_KEY_UNKNOWN;
+            switch(type)
+            {
+                case LIBSSH2_HOSTKEY_TYPE_RSA: keyType = LIBSSH2_KNOWNHOST_KEY_SSHRSA; break;
+                case LIBSSH2_HOSTKEY_TYPE_DSS: keyType = LIBSSH2_KNOWNHOST_KEY_SSHDSS; break;
+                case LIBSSH2_HOSTKEY_TYPE_ECDSA_256: keyType = LIBSSH2_KNOWNHOST_KEY_ECDSA_256; break;
+                case LIBSSH2_HOSTKEY_TYPE_ECDSA_384: keyType = LIBSSH2_KNOWNHOST_KEY_ECDSA_384; break;
+                case LIBSSH2_HOSTKEY_TYPE_ECDSA_521: keyType = LIBSSH2_KNOWNHOST_KEY_ECDSA_521; break;
+                case LIBSSH2_HOSTKEY_TYPE_ED25519: keyType = LIBSSH2_KNOWNHOST_KEY_ED25519; break;
+            }
+            const int typeMask = LIBSSH2_KNOWNHOST_TYPE_PLAIN | LIBSSH2_KNOWNHOST_KEYENC_RAW | keyType;
+            const QByteArray host = m_hostname.toUtf8();
+            const QByteArray knownHost = m_port == 22 ? host : QByteArray("[") + host + "]:" + QByteArray::number(m_port);
+            struct libssh2_knownhost *khost = nullptr;
+            int check = libssh2_knownhost_check(m_knownHosts, knownHost.constData(), fingerprint, len,
+                                                LIBSSH2_KNOWNHOST_TYPE_PLAIN | LIBSSH2_KNOWNHOST_KEYENC_RAW, &khost);
+            const int initialCheck = check;
+            const QByteArray oldKey = check == LIBSSH2_KNOWNHOST_CHECK_MISMATCH && khost && khost->key
+                    ? QByteArray(khost->key) : QByteArray();
+            if((check == LIBSSH2_KNOWNHOST_CHECK_NOTFOUND || check == LIBSSH2_KNOWNHOST_CHECK_MISMATCH)
+                    && keyType != LIBSSH2_KNOWNHOST_KEY_UNKNOWN)
+            {
+                const QString digest = QString::fromLatin1(QCryptographicHash::hash(m_hostKey.key, QCryptographicHash::Sha256).toBase64(QByteArray::OmitTrailingEquals));
+                bool accepted = false;
+                setSshState(SshState::HostKeyVerification);
+                QPointer<SshClient> guard(this);
+                emit hostKeyVerificationRequired(m_hostname, m_port, "SHA256:" + digest,
+                                                 initialCheck == LIBSSH2_KNOWNHOST_CHECK_MISMATCH, &accepted);
+                if(!guard)
+                    return;
+                if(m_sshState != SshState::HostKeyVerification)
+                    return;
+                if(accepted && !m_knowhostFiles.isEmpty())
+                {
+                    QLockFile lock(m_knowhostFiles + ".lock");
+                    if(lock.tryLock(1000))
+                    {
+                        LIBSSH2_KNOWNHOSTS *latest = libssh2_knownhost_init(m_session);
+                        if(latest && (!QFileInfo::exists(m_knowhostFiles)
+                                      || libssh2_knownhost_readfile(latest, qPrintable(m_knowhostFiles), LIBSSH2_KNOWNHOST_FILE_OPENSSH) >= 0))
+                        {
+                            libssh2_knownhost_free(m_knownHosts);
+                            m_knownHosts = latest;
+                            check = libssh2_knownhost_check(m_knownHosts, knownHost.constData(), fingerprint, len,
+                                                           LIBSSH2_KNOWNHOST_TYPE_PLAIN | LIBSSH2_KNOWNHOST_KEYENC_RAW, &khost);
+                            if(check == LIBSSH2_KNOWNHOST_CHECK_MISMATCH
+                                    && initialCheck == LIBSSH2_KNOWNHOST_CHECK_MISMATCH
+                                    && khost && khost->key && QByteArray(khost->key) == oldKey)
+                            {
+                                do {
+                                    if(!khost || libssh2_knownhost_del(m_knownHosts, khost) != 0)
+                                    {
+                                        check = LIBSSH2_KNOWNHOST_CHECK_FAILURE;
+                                        break;
+                                    }
+                                    khost = nullptr;
+                                    check = libssh2_knownhost_check(m_knownHosts, knownHost.constData(), fingerprint, len,
+                                                                  LIBSSH2_KNOWNHOST_TYPE_PLAIN | LIBSSH2_KNOWNHOST_KEYENC_RAW, &khost);
+                                } while(check == LIBSSH2_KNOWNHOST_CHECK_MISMATCH);
+                            }
+                            if(check == LIBSSH2_KNOWNHOST_CHECK_NOTFOUND)
+                            {
+                                if(libssh2_knownhost_add(m_knownHosts, knownHost.constData(), nullptr, fingerprint, len, typeMask, nullptr) == 0
+                                        && saveKnownHosts(m_knowhostFiles))
+                                    check = LIBSSH2_KNOWNHOST_CHECK_MATCH;
+                                else
+                                    check = LIBSSH2_KNOWNHOST_CHECK_FAILURE;
+                            }
+                            else if(check == LIBSSH2_KNOWNHOST_CHECK_MATCH && initialCheck == LIBSSH2_KNOWNHOST_CHECK_MISMATCH)
+                            {
+                                if(!saveKnownHosts(m_knowhostFiles))
+                                    check = LIBSSH2_KNOWNHOST_CHECK_FAILURE;
+                            }
+                        }
+                        else if(latest)
+                            libssh2_knownhost_free(latest);
+                    }
+                    if(check == LIBSSH2_KNOWNHOST_CHECK_NOTFOUND)
+                        setSSHErrorString("Failed to save known hosts file");
+                }
+                else if(!accepted)
+                    setSSHErrorString("Host key was not accepted");
+                else
+                    setSSHErrorString("Known hosts file is not configured");
+            }
+            if(check != LIBSSH2_KNOWNHOST_CHECK_MATCH)
+            {
+                if(check != LIBSSH2_KNOWNHOST_CHECK_NOTFOUND)
+                    setSSHErrorString("Host key verification failed or host key changed");
+                else if(keyType == LIBSSH2_KNOWNHOST_KEY_UNKNOWN)
+                    setSSHErrorString("Unsupported host key type");
+                setSshState(SshState::Error);
+                m_socket.disconnectFromHost();
+                emit sshEvent();
+                return;
+            }
             setSshState(SshState::GetAuthenticationMethodes);
+        }
+
+        SSH2FALLTHROUGH(); case SshState::HostKeyVerification:
+        {
+            if(m_sshState == SshState::HostKeyVerification)
+                return;
         }
 
         SSH2FALLTHROUGH(); case SshState::GetAuthenticationMethodes:
@@ -538,6 +702,7 @@ void SshClient::_ssh_processEvent()
                         setSSHErrorString(errStr);
                         qCWarning(sshclient) << m_name << ": Authentication with publickey failed:" << errStr;
                         m_authenticationMethodes.removeFirst();
+                        continue;
                     }
                     if(ret == 0)
                     {
@@ -549,8 +714,8 @@ void SshClient::_ssh_processEvent()
 
                 if(m_authenticationMethodes.first() == "password")
                 {
-                    QByteArray username = m_username.toLatin1();
-                    QByteArray passphrase = m_passphrase.toLatin1();
+                    QByteArray username = m_username.toUtf8();
+                    QByteArray passphrase = m_passphrase.toUtf8();
 
                     int ret = libssh2_userauth_password_ex(m_session,
                                                              username.data(),
@@ -565,7 +730,7 @@ void SshClient::_ssh_processEvent()
                     {
                         qCWarning(sshclient) << m_name << ": Authentication with password failed";
                         m_authenticationMethodes.removeFirst();
-                        return;
+                        continue;
                     }
                     if(ret == 0)
                     {
@@ -584,7 +749,7 @@ void SshClient::_ssh_processEvent()
                 m_connectionTimeout.stop();
                 m_keepalive.setSingleShot(true);
                 m_keepalive.start(1000);
-                libssh2_keepalive_config(m_session, 1, 5);
+                libssh2_keepalive_config(m_session, 1, KEEP_ALIVE_INTERVAL);
                 setSshState(SshState::Ready);
                 emit sshReady();
             }
@@ -594,6 +759,7 @@ void SshClient::_ssh_processEvent()
                 m_socket.disconnectFromHost();
                 setSSHErrorString("Authentication failed");
                 setSshState(SshState::Error);
+                emit sshEvent();
                 return;
             }
             SSH2FALLTHROUGH();
@@ -610,7 +776,6 @@ void SshClient::_ssh_processEvent()
                     m_encryptionMethod.remove("@openssh.com");
                 }
             }
-            m_lastProofOfLive = QDateTime::currentMSecsSinceEpoch();
             emit sshDataReceived();
             return;
         }
@@ -695,13 +860,33 @@ void SshClient::_ssh_processEvent()
         case SshState::Error:
         {
             m_keepalive.stop();
+            m_connectionTimeout.stop();
             if(m_socket.state() != QAbstractSocket::UnconnectedState)
             {
-                m_socket.disconnectFromHost();
-                m_socket.waitForDisconnected(3000);
+                m_socket.abort();
+            }
+            if(m_channels.isEmpty())
+            {
+                if(m_knownHosts)
+                {
+                    libssh2_knownhost_free(m_knownHosts);
+                    m_knownHosts = nullptr;
+                }
+                if(m_session)
+                {
+                    const int ret = libssh2_session_free(m_session);
+                    if(ret == 0)
+                        m_session = nullptr;
+                    else
+                        qCWarning(sshclient) << m_name << "Failed to free SSH session:" << ret;
+                }
             }
             qCWarning(sshclient) << m_name << ": ssh socket connection error";
-            emit sshError();
+            if(!m_errorNotified)
+            {
+                m_errorNotified = true;
+                emit sshError();
+            }
             return;
         }
     }

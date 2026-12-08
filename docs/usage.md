@@ -31,6 +31,8 @@ Use `File > Quick Connect` when you want to open a one-off connection without cr
 
 Use the session manager in the left sidebar to browse saved sessions, reconnect to recent targets, and organize entries into folders. Saved sessions are the recommended way to manage frequently used SSH, serial, raw socket, or VNC targets.
 
+On the first SSH connection to a host and port, verify the displayed SHA-256 host-key fingerprint with the server administrator before accepting it. Accepted keys are stored in the application's data directory in `known_hosts`. If the key changes, the application warns you and asks before replacing it; verify the new fingerprint independently before accepting, as a change could indicate an attack.
+
 ### Local shell
 
 If you only need a local terminal, use `File > Connect Local Terminal`. This creates a terminal tab on the current machine without setting up a remote connection.
