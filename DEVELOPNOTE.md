@@ -30,6 +30,8 @@ To update translations, run `lupdate-pro ./quardCRT.pro` from the repository roo
 
 Translation extraction and compiled catalogs can be checked with the standalone Qt Test project `unit_tests/translations/translations_test.pro`; build it out of source with the same Qt kit and run `tst_translations`.
 
+Use `bash tools/check_ci.sh [commit]` to check GitHub Actions runs for a local commit (default: `HEAD`); this requires an authenticated `gh` CLI. It reports every run, including earlier runs for the same commit, and exits with 0 for all-success, 1 for any failure, or 2 for incomplete runs, no runs, or errors. For the latest fetched main-branch commit, use `bash tools/check_ci.sh origin/main`.
+
 If you choose to open the `quardCRT.pro` file through Qt Creator, please first select Tools--External--Linguist--lrelease, generate the localized translation files required for compilation, and then click the build button to compile and debug.
 
 You can also use the pre-set compilation scripts in the project to compile. Using the compilation scripts can directly compile and output the packaged installation package files.

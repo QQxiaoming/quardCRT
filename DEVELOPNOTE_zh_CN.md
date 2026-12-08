@@ -30,6 +30,8 @@
 
 可通过独立的 Qt Test 项目 `unit_tests/translations/translations_test.pro` 检查翻译提取和编译后的语言包；使用同一 Qt 套件在源码目录外构建并运行 `tst_translations`。
 
+使用 `bash tools/check_ci.sh [commit]` 检查本地提交对应的 GitHub Actions 运行记录（默认为 `HEAD`），需要已认证的 `gh` 命令。脚本报告该提交的全部运行记录，包括较早的运行；全部成功时退出码为 0，存在失败时为 1，未完成、无记录或出错时为 2。检查最近获取的主分支提交可使用 `bash tools/check_ci.sh origin/main`。
+
 如果您选择通过Qt Creator打开`quardCRT.pro`文件，请先选择Tools--External--Linguist--lrelease，生成编译所需的本地化翻译文件，然后点击构建按钮进行编译调试。
 
 您也可以使用项目中预置的编译脚本进行编译，使用编译脚本可以直接编译输出打包好的安装包文件。
