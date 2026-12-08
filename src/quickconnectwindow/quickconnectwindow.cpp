@@ -30,8 +30,10 @@ QuickConnectWindow::QuickConnectWindow(QWidget *parent) :
 {
     ui->setupUi(this);
     lineEditPassword = new PasswordEdit(true,this);
+    lineEditPassword->setObjectName("lineEditPassword");
     ui->horizontalLayout_5->addWidget(lineEditPassword);
     lineEditPassphrase = new PasswordEdit(true, this);
+    lineEditPassphrase->setObjectName("lineEditPassphrase");
     ui->horizontalLayoutSSHPassphrase->addWidget(lineEditPassphrase);
 
     setWindowModality(Qt::ApplicationModal);
