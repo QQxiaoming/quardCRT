@@ -87,6 +87,7 @@ private:
     QTimer m_connectionTimeout;
     QMutex channelCreationInProgress;
     void *currentLockerForChannelCreation {nullptr};
+    bool releaseSession();
 
 public:
     SshClient(const QString &name = "noname", QObject * parent = nullptr);

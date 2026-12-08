@@ -37,6 +37,10 @@ private:
     char m_buffer[PAGE_SIZE];
     qint64 m_dataInBuf {0};
     qint64 m_offset {0};
+    char m_status {0};
+    bool m_statusSent {false};
+    bool m_acknowledged {false};
+    void finishTransfer();
 
 signals:
     void finished();

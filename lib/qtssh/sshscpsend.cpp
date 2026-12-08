@@ -18,8 +18,23 @@ SshScpSend::~SshScpSend()
 
 void SshScpSend::close()
 {
-    setChannelState(ChannelState::Close);
+    if(channelState() == ChannelState::Free)
+        return;
+    if(channelState() < ChannelState::Close || channelState() == ChannelState::Error)
+        setChannelState(ChannelState::Close);
     sshDataReceived();
+}
+
+void SshScpSend::finishTransfer()
+{
+    m_file.close();
+    m_sshChannel = nullptr;
+    QObject::disconnect(m_sshClient, &SshClient::sshDataReceived, this, &SshScpSend::sshDataReceived);
+    setChannelState(ChannelState::Free);
+    if(m_error)
+        emit failed();
+    else
+        emit finished();
 }
 
 
@@ -38,13 +53,17 @@ void SshScpSend::sshDataReceived()
     {
         case Openning:
         {
-            if(stat(m_source.toStdString().c_str(), &m_fileinfo) != 0)
+            if(!m_file.isOpen())
             {
-                m_error = true;
-                emit failed();
-                setChannelState(ChannelState::Error);
-                qCWarning(logscpsend) << "Can't stat source file" << m_source;
-                return;
+                m_file.setFileName(m_source);
+                if(stat(m_source.toStdString().c_str(), &m_fileinfo) != 0
+                        || !m_file.open(QIODevice::ReadOnly))
+                {
+                    m_error = true;
+                    qCWarning(logscpsend) << "Can't open source file" << m_source << m_file.errorString();
+                    finishTransfer();
+                    return;
+                }
             }
             if ( ! m_sshClient->takeChannelCreationMutex(this) )
             {
@@ -62,10 +81,9 @@ void SshScpSend::sshDataReceived()
                 if(!m_error)
                 {
                     m_error = true;
-                    emit failed();
                 }
-                setChannelState(ChannelState::Error);
                 qCWarning(logscpsend) << "Channel session open failed";
+                finishTransfer();
                 return;
             }
             qCDebug(logscpsend) << "Channel session opened";
@@ -74,20 +92,6 @@ void SshScpSend::sshDataReceived()
 
         SSH2FALLTHROUGH(); case Exec:
         {
-            m_file.setFileName(m_source);
-            if(!m_file.open(QIODevice::ReadOnly))
-            {
-                if(!m_error)
-                {
-                    m_error = true;
-                    emit failed();
-                    qCWarning(logscpsend) << "Can't open source file";
-                }
-                setChannelState(ChannelState::Close);
-                sshDataReceived();
-                return;
-            }
-
             setChannelState(ChannelState::Ready);
             /* OK, next step */
         }
@@ -102,7 +106,6 @@ void SshScpSend::sshDataReceived()
                     if(m_dataInBuf <= 0)
                     {
                         m_error = true;
-                        emit failed();
                         qCWarning(logscpsend) << "Can't read source file" << m_file.errorString();
                         setChannelState(ChannelState::Close);
                         sshDataReceived();
@@ -125,7 +128,6 @@ void SshScpSend::sshDataReceived()
                         QString errStr(sshErrorToString(static_cast<int>(retsz)));
                         sshClient()->setSSHErrorString(errStr);
                         m_error = true;
-                        emit failed();
                         qCWarning(logscpsend) << "Can't write result (" << errStr << ")";
                     }
                     setChannelState(ChannelState::Close);
@@ -141,25 +143,48 @@ void SshScpSend::sshDataReceived()
                     m_offset = 0;
                 }
                 emit progress(m_sent, m_file.size());
+                if(channelState() != ChannelState::Ready)
+                    return;
             }
+            if(!m_statusSent)
+            {
+                const ssize_t ret = libssh2_channel_write_ex(m_sshChannel, 0, &m_status, 1);
+                if(ret == LIBSSH2_ERROR_EAGAIN || ret == 0)
+                    return;
+                if(ret != 1)
+                {
+                    m_error = true;
+                    qCWarning(logscpsend) << "Can't send SCP completion status:" << ret;
+                    close();
+                    return;
+                }
+                m_statusSent = true;
+            }
+            char acknowledgement = 0;
+            const ssize_t ret = libssh2_channel_read_ex(m_sshChannel, 0, &acknowledgement, 1);
+            if(ret == LIBSSH2_ERROR_EAGAIN || (ret == 0 && !libssh2_channel_eof(m_sshChannel)))
+                return;
+            if(ret != 1 || acknowledgement != 0)
+            {
+                m_error = true;
+                qCWarning(logscpsend) << "SCP completion was not acknowledged:" << ret << acknowledgement;
+            }
+            else
+                m_acknowledged = true;
             setChannelState(ChannelState::Close);
         }
 
         SSH2FALLTHROUGH(); case Close:
         {
             m_file.close();
-            if(m_sent != m_file.size())
+            if(m_sent != m_fileinfo.st_size || !m_acknowledged)
             {
-                qCDebug(logscpsend) << m_name << "Transfer not completed";
-                emit failed();
-            }
-            else
-            {
-                emit finished();
+                m_error = true;
+                qCWarning(logscpsend) << m_name << "Transfer not completed";
             }
 
             qCDebug(logscpsend) << m_name << "closeChannel";
-            int ret = libssh2_channel_close(m_sshChannel);
+            int ret = m_sshChannel ? libssh2_channel_close(m_sshChannel) : 0;
             if(ret == LIBSSH2_ERROR_EAGAIN)
             {
                 return;
@@ -171,32 +196,14 @@ void SshScpSend::sshDataReceived()
                     QString errStr(sshErrorToString(ret));
                     sshClient()->setSSHErrorString(errStr);
                     m_error = true;
-                    emit failed();
                     qCWarning(logscpsend) << "Failed to channel_close: " << errStr;
                 }
             }
-            setChannelState(ChannelState::WaitClose);
+            setChannelState(ChannelState::Freeing);
         }
 
         SSH2FALLTHROUGH(); case WaitClose:
         {
-            qCDebug(logscpsend) << "Wait close channel:" << m_name;
-            int ret = libssh2_channel_wait_closed(m_sshChannel);
-            if(ret == LIBSSH2_ERROR_EAGAIN)
-            {
-                return;
-            }
-            if(ret < 0)
-            {
-                if(!m_error)
-                {                    
-                    QString errStr(sshErrorToString(ret));
-                    sshClient()->setSSHErrorString(errStr);
-                    m_error = true;
-                    emit failed();
-                    qCWarning(logscpsend) << "Failed to channel_wait_close: " << errStr;
-                }
-            }
             setChannelState(ChannelState::Freeing);
         }
 
@@ -204,7 +211,7 @@ void SshScpSend::sshDataReceived()
         {
             qCDebug(logscpsend) << "free Channel:" << m_name;
 
-            int ret = libssh2_channel_free(m_sshChannel);
+            int ret = m_sshChannel ? libssh2_channel_free(m_sshChannel) : 0;
             if(ret == LIBSSH2_ERROR_EAGAIN)
             {
                 return;
@@ -216,20 +223,10 @@ void SshScpSend::sshDataReceived()
                     QString errStr(sshErrorToString(ret));
                     sshClient()->setSSHErrorString(errStr);
                     m_error = true;
-                    emit failed();
                     qCWarning(logscpsend) << "Failed to free channel: " << errStr;
                 }
             }
-            if(m_error)
-            {
-                setChannelState(ChannelState::Error);
-            }
-            else
-            {
-                setChannelState(ChannelState::Free);
-            }
-            m_sshChannel = nullptr;
-            QObject::disconnect(m_sshClient, &SshClient::sshDataReceived, this, &SshScpSend::sshDataReceived);
+            finishTransfer();
             return;
         }
 
@@ -241,8 +238,8 @@ void SshScpSend::sshDataReceived()
 
         case Error:
         {
-            emit failed();
-            qCDebug(logscpsend) << "Channel" << m_name << "is in error state";
+            m_error = true;
+            close();
             return;
         }
     }

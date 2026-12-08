@@ -4830,12 +4830,12 @@ If you need to use another shell, please create a session through [quick-connect
         <translation>串口%1已被移除。</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="62"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="63"/>
         <source>SSH host key</source>
         <translation>SSH 主機金鑰</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="64"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="65"/>
         <source>WARNING: The host key for %1:%2 has changed. This could indicate an attack.
 New fingerprint: %3
 
@@ -4846,29 +4846,29 @@ Verify the fingerprint independently before replacing the saved key. Replace it?
 取代已儲存的金鑰前，請透過其他途徑核實指紋。是否取代？</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="69"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="70"/>
         <source>Trust the host key for %1:%2?
 Fingerprint: %3</source>
         <translation>是否信任 %1:%2 的主機金鑰？
 指紋：%3</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="80"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="114"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="200"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="81"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="117"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="203"/>
         <source>SSH2 Error</source>
         <translation>SSH2錯誤</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="80"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="114"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="81"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="117"/>
         <source>SSH2 error:
 %1.</source>
         <translation>SSH2錯誤：
 %1。</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="200"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="203"/>
         <source>Private key is required for public key authentication.</source>
         <translation>公鑰認證需要私鑰。</translation>
     </message>

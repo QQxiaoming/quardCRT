@@ -40,12 +40,14 @@ static ssize_t qt_callback_libssh_recv(int socket,void *buffer, size_t length,in
     Q_UNUSED(flags)
 
     QTcpSocket * c = reinterpret_cast<QTcpSocket *>(* abstract);
+    if(c->bytesAvailable() == 0 && c->state() != QAbstractSocket::ConnectedState)
+        return 0;
     qint64 r = c->read(reinterpret_cast<char *>(buffer), static_cast<qint64>(length));
     if (r == 0)
     {
         return -EAGAIN;
     }
-    return static_cast<ssize_t>(r);
+    return r < 0 ? -EIO : static_cast<ssize_t>(r);
 }
 
 static ssize_t qt_callback_libssh_send(int socket,const void * buffer, size_t length,int flags, void ** abstract)
@@ -54,12 +56,14 @@ static ssize_t qt_callback_libssh_send(int socket,const void * buffer, size_t le
     Q_UNUSED(flags)
 
     QTcpSocket * c = reinterpret_cast<QTcpSocket *>(* abstract);
+    if(c->state() != QAbstractSocket::ConnectedState)
+        return -EPIPE;
     qint64 r = c->write(reinterpret_cast<const char *>(buffer), static_cast<qint64>(length));
     if (r == 0)
     {
         return -EAGAIN;
     }
-    return static_cast<ssize_t>(r);
+    return r < 0 ? -EIO : static_cast<ssize_t>(r);
 }
 
 void SshClient::setProxy(QNetworkProxy *proxy)
@@ -114,8 +118,12 @@ SshClient::SshClient(const QString &name, QObject * parent):
 SshClient::~SshClient()
 {
     qCDebug(sshclient) << m_name << ": SshClient::~SshClient() " << this;
-    disconnectFromHost();
-    waitForState(SshClient::SshState::Unconnected);
+    m_keepalive.stop();
+    m_connectionTimeout.stop();
+    QObject::disconnect(&m_socket, nullptr, this, nullptr);
+    m_socket.abort();
+    if(!releaseSession())
+        qCWarning(sshclient) << m_name << "SSH session cleanup did not complete during destruction";
     --s_nbInstance;
     if(s_nbInstance == 0)
     {
@@ -125,6 +133,39 @@ SshClient::~SshClient()
         s_libssh2Initialized = false;
     }
     qCDebug(sshclient) << m_name << ": destroyed";
+}
+
+bool SshClient::releaseSession()
+{
+    // Delete wrappers before libssh2 frees their native channels, including unstarted ones.
+    const auto channels = findChildren<SshChannel *>(QString(), Qt::FindDirectChildrenOnly);
+    for(SshChannel *channel : channels)
+    {
+        QObject::disconnect(channel, nullptr, this, nullptr);
+        delete channel;
+    }
+    if(!m_channels.isEmpty())
+    {
+        m_channels.clear();
+        emit channelsChanged(0);
+    }
+    if(m_knownHosts)
+    {
+        libssh2_knownhost_free(m_knownHosts);
+        m_knownHosts = nullptr;
+    }
+    if(m_session)
+    {
+        const int ret = libssh2_session_free(m_session);
+        if(ret != 0)
+        {
+            if(ret != LIBSSH2_ERROR_EAGAIN)
+                qCWarning(sshclient) << m_name << "Failed to free SSH session:" << ret;
+            return false;
+        }
+        m_session = nullptr;
+    }
+    return true;
 }
 
 QString SshClient::getName() const
@@ -216,8 +257,14 @@ void SshClient::disconnectFromHost()
     if(m_sshState == SshState::Unconnected)
         return;
 
-    if(m_sshState == SshState::Error)
+    if(m_sshState >= SshState::DisconnectingChannel && m_sshState <= SshState::FreeSession)
         return;
+    m_keepalive.stop();
+    if(m_sshState == SshState::Error)
+    {
+        emit sshEvent();
+        return;
+    }
 
     if(m_channels.size() == 0)
     {
@@ -312,21 +359,22 @@ QString SshClient::banner()
 void SshClient::_sendKeepAlive()
 {
     int keepalive = 0;
-    if(m_session)
+    if(m_session && m_sshState == SshState::Ready)
     {
         int ret = libssh2_keepalive_send(m_session, &keepalive);
-        if(ret == LIBSSH2_ERROR_SOCKET_SEND)
+        if(ret < 0 && ret != LIBSSH2_ERROR_EAGAIN)
         {
             qCWarning(sshclient) << m_name << ": Connection I/O error !!!";
             setSSHErrorString("Connection I/O error !!!");
-            m_socket.disconnectFromHost();
+            setSshState(SshState::Error);
+            emit sshEvent();
         }
         else if(((QDateTime::currentMSecsSinceEpoch() - m_lastProofOfLive) / 1000) > (MAX_LOST_KEEP_ALIVE * KEEP_ALIVE_INTERVAL))
         {
             qCWarning(sshclient) << m_name << ": Connection lost !!!";
             setSshState(SshState::Error);
             setSSHErrorString("Connection lost !!!");
-            m_socket.disconnectFromHost();
+            emit sshEvent();
         }
         else
         {
@@ -363,7 +411,6 @@ void SshClient::setName(const QString &name)
 void SshClient::_connection_socketTimeout()
 {
     m_connectionTimeout.stop();
-    m_lastProofOfLive = QDateTime::currentMSecsSinceEpoch();
     m_socket.disconnectFromHost();
     qCWarning(sshclient) << m_name << ": ssh socket connection timeout";
     setSSHErrorString("SSH socket connection timeout");
@@ -373,6 +420,9 @@ void SshClient::_connection_socketTimeout()
 
 void SshClient::_connection_socketError()
 {
+    if(m_socket.error() == QAbstractSocket::RemoteHostClosedError
+            && (m_sshState == SshState::DisconnectingSession || m_sshState == SshState::FreeSession))
+        return;
     qCWarning(sshclient) << m_name << ": ssh socket connection error:" << m_sshState;
     setSSHErrorString(QString("SSH socket connection error: %1").arg(m_sshState));
     setSshState(SshState::Error);
@@ -401,9 +451,14 @@ void SshClient::_connection_socketConnected()
 void SshClient::_connection_socketDisconnected()
 {
     qCDebug(sshclient) << m_name << ": ssh socket disconnected";
-    if(sshState() != Error)
+    if(sshState() == DisconnectingSession || sshState() == FreeSession)
     {
         setSshState(FreeSession);
+    }
+    else if(sshState() != Error && sshState() != Unconnected)
+    {
+        setSSHErrorString("SSH connection closed unexpectedly");
+        setSshState(Error);
     }
     emit sshEvent();
 }
@@ -747,6 +802,7 @@ void SshClient::_ssh_processEvent()
             {
                 qCDebug(sshclient) << m_name << ": Connected and authenticated";
                 m_connectionTimeout.stop();
+                m_lastProofOfLive = QDateTime::currentMSecsSinceEpoch();
                 m_keepalive.setSingleShot(true);
                 m_keepalive.start(1000);
                 libssh2_keepalive_config(m_session, 1, KEEP_ALIVE_INTERVAL);
@@ -786,7 +842,8 @@ void SshClient::_ssh_processEvent()
             if(m_channels.size() > 0)
             {
                 qCDebug(sshclient) << m_name << ": DisconnectingChannel, there is still " << m_channels.size() << "connections:";
-                for(SshChannel* ch: m_channels)
+                const auto channels = m_channels;
+                for(SshChannel* ch: channels)
                 {
                     qCDebug(sshclient) << m_name << "\t" << ch->name();
                     ch->close();
@@ -795,6 +852,7 @@ void SshClient::_ssh_processEvent()
             else
             {
                 setSshState(DisconnectingSession);
+                emit sshEvent();
             }
             break;
         }
@@ -835,23 +893,12 @@ void SshClient::_ssh_processEvent()
         SSH2FALLTHROUGH(); case SshState::FreeSession:
         {
             m_keepalive.stop();
-            if (m_knownHosts)
+            m_connectionTimeout.stop();
+            if(!releaseSession())
             {
-                libssh2_knownhost_free(m_knownHosts);
-                m_knownHosts = nullptr;
+                QTimer::singleShot(10, this, &SshClient::_ssh_processEvent);
+                return;
             }
-
-            if(m_session)
-            {
-                int ret = libssh2_session_free(m_session);
-                if(ret == LIBSSH2_ERROR_EAGAIN)
-                {
-                    emit sshEvent();
-                    return;
-                }
-            }
-
-            m_session = nullptr;
             setSshState(Unconnected);
             emit sshDisconnected();
             break;
@@ -865,21 +912,10 @@ void SshClient::_ssh_processEvent()
             {
                 m_socket.abort();
             }
-            if(m_channels.isEmpty())
+            if(!releaseSession())
             {
-                if(m_knownHosts)
-                {
-                    libssh2_knownhost_free(m_knownHosts);
-                    m_knownHosts = nullptr;
-                }
-                if(m_session)
-                {
-                    const int ret = libssh2_session_free(m_session);
-                    if(ret == 0)
-                        m_session = nullptr;
-                    else
-                        qCWarning(sshclient) << m_name << "Failed to free SSH session:" << ret;
-                }
+                QTimer::singleShot(10, this, &SshClient::_ssh_processEvent);
+                return;
             }
             qCWarning(sshclient) << m_name << ": ssh socket connection error";
             if(!m_errorNotified)

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sshchannel.h"
-#include <QFile>
+#include <QSaveFile>
 
 Q_DECLARE_LOGGING_CATEGORY(logscpget)
 
@@ -30,7 +30,11 @@ private:
     libssh2_struct_stat_size m_got = 0;
     LIBSSH2_CHANNEL *m_sshChannel {nullptr};
     bool m_error {false};
-    QFile m_file;
+    QSaveFile m_file;
+    char m_status {0};
+    bool m_statusReceived {false};
+    bool m_ackSent {false};
+    void finishTransfer();
 
 signals:
     void finished();

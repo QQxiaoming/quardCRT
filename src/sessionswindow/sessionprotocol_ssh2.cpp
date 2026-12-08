@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QDir>
 #include <QStandardPaths>
+#include <QPointer>
 
 #include "sessionswindow.h"
 
@@ -75,34 +76,36 @@ public:
         session->realtimespeed_timer = new QTimer(session);
 
         QObject::connect(ssh2Client, &SshClient::sshReady, session, [=](){
-            SshShell *shell = ssh2Client->getChannel<SshShell>("quardCRT.shell");
+            QPointer<SshShell> shell = ssh2Client->getChannel<SshShell>("quardCRT.shell");
             if(shell == nullptr) {
                 session->reportSessionError(SessionsWindow::tr("SSH2 Error"), SessionsWindow::tr("SSH2 error:\n%1.").arg(ssh2Client->sshErrorString()));
                 this->installReconnectOnEnterRequest(session);
                 return;
             }
             shell->initSize(session->term->columns(), session->term->lines());
-            ssh2Client->startChannel<SshShell>(shell);
-            QObject::connect(session->term, &QTermWidget::termSizeChange, session, [=](int lines, int columns){
+            ssh2Client->startChannel<SshShell>(shell.data());
+            QObject::connect(session->term, &QTermWidget::termSizeChange, shell.data(), [=](int lines, int columns){
                 shell->resize(columns, lines);
             });
-            QObject::connect(shell, &SshShell::readyRead, session, [=](const char *data, int size){
+            QObject::connect(shell.data(), &SshShell::readyRead, session, [=](const char *data, int size){
                 session->forwardReceivedData(QByteArray(data, size), true);
             });
             session->setupModemProxyForward([=]() {
-                return session->state == SessionsWindow::Connected;
+                return shell && session->state == SessionsWindow::Connected;
             }, [=](const QByteArray &data) {
-                shell->sendData(data.data(), data.size());
+                if(shell)
+                    shell->sendData(data.data(), data.size());
             });
             session->setupTerminalSendForward([=]() {
-                return session->state == SessionsWindow::Connected;
+                return shell && session->state == SessionsWindow::Connected;
             }, [=](const char *data, int size) {
-                shell->sendData(data, size);
+                if(shell)
+                    shell->sendData(data, size);
             }, true);
-            QObject::connect(shell, &SshShell::failed, session, [=](){
+            QObject::connect(shell.data(), &SshShell::failed, session, [=](){
                 session->disconnect();
             });
-            QObject::connect(shell, &SshShell::finished, session, [=](){
+            QObject::connect(shell.data(), &SshShell::finished, session, [=](){
                 session->disconnect();
             });
             session->updateConnectionState(true);

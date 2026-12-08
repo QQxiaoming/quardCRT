@@ -55,4 +55,20 @@ You can also use the pre-set compilation scripts in the project to compile. Usin
 - macos
 
     Modify the value of the QT_DIR variable in build_dmg.sh, and then run the build_dmg.sh script. The quardCRT.dmg installation package is output.
+
+## QtSSH regression tests
+
+Build the offline QtSSH suite with a Qt 6.9+ QMake kit:
+
+```sh
+mkdir -p build/unit_tests/qtssh
+cd build/unit_tests/qtssh
+qmake ../../../unit_tests/qtssh/qtssh_test.pro
+make
+./tst_qtssh
+```
+
+The offline suite injects libssh2 responses on Linux and needs no SSH server or credentials. It covers input queued before shell readiness, close/free retries without remote EOF, SCP completion acknowledgements, failed-download preservation, keepalive initialization, connection-loss cleanup and reconnection.
+
+Real-server tests are a separate, opt-in project: build `unit_tests/qtssh/qtssh_integration_test.pro` in another out-of-source directory and run `tst_qtssh_integration`. Set `QTSSH_TEST_HOST`, `QTSSH_TEST_USER`, `QTSSH_TEST_PASSWORD` and `QTSSH_TEST_FINGERPRINT` in the process environment; do not put credentials in source files. The fingerprint must be the independently verified `SHA256:...` fingerprint of the negotiated host key. The test uses SSH port 22, requires shell/SFTP/SCP support and a writable `/tmp`, and creates only randomly named `/tmp/quardcrt-test-*` files. It removes its files during cleanup and simulates connection loss by aborting only its own client socket. Do not run it against production systems.
     

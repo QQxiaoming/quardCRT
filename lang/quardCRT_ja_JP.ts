@@ -4830,12 +4830,12 @@ PowerShell 5以降を使用してください！
         <translation>シリアルポート %1 が削除されました。</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="62"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="63"/>
         <source>SSH host key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="64"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="65"/>
         <source>WARNING: The host key for %1:%2 has changed. This could indicate an attack.
 New fingerprint: %3
 
@@ -4843,28 +4843,28 @@ Verify the fingerprint independently before replacing the saved key. Replace it?
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="69"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="70"/>
         <source>Trust the host key for %1:%2?
 Fingerprint: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="80"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="114"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="200"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="81"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="117"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="203"/>
         <source>SSH2 Error</source>
         <translation>SSH2エラー</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="80"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="114"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="81"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="117"/>
         <source>SSH2 error:
 %1.</source>
         <translation>SSH2エラー:
 %1.</translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="200"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="203"/>
         <source>Private key is required for public key authentication.</source>
         <translation>公開鍵認証には秘密鍵が必要です。</translation>
     </message>

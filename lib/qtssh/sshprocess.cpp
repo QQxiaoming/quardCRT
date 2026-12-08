@@ -17,7 +17,10 @@ SshProcess::~SshProcess()
 
 void SshProcess::close()
 {
-    setChannelState(ChannelState::Close);
+    if(channelState() == ChannelState::Free)
+        return;
+    if(channelState() < ChannelState::Close || channelState() == ChannelState::Error)
+        setChannelState(ChannelState::Close);
     sshDataReceived();
 }
 
@@ -163,7 +166,7 @@ void SshProcess::sshDataReceived()
         SSH2FALLTHROUGH(); case Close:
         {
             qCDebug(logsshprocess) << "closeChannel:" << m_name;
-            int ret = libssh2_channel_close(m_sshChannel);
+            int ret = m_sshChannel ? libssh2_channel_close(m_sshChannel) : 0;
             if(ret == LIBSSH2_ERROR_EAGAIN)
             {
                 return;
@@ -180,29 +183,11 @@ void SshProcess::sshDataReceived()
                     qCWarning(logsshprocess) << "Failed to channel_close: " << errStr;
                 }
             }
-            setChannelState(ChannelState::WaitClose);
+            setChannelState(ChannelState::Freeing);
         }
 
         SSH2FALLTHROUGH(); case WaitClose:
         {
-            qCDebug(logsshprocess) << "Wait close channel:" << m_name;
-            int ret = libssh2_channel_wait_closed(m_sshChannel);
-            if(ret == LIBSSH2_ERROR_EAGAIN)
-            {
-                return;
-            }
-            if(ret < 0)
-            {
-                if(!m_error)
-                {
-                    QString errStr(sshErrorToString(ret));
-                    sshClient()->setSSHErrorString(errStr);
-                    m_error = true;
-                    m_errMsg << QString("Failed to channel_wait_close: %1").arg(errStr);
-                    emit failed();
-                    qCWarning(logsshprocess) << "Failed to channel_wait_close: " << errStr;
-                }
-            }
             setChannelState(ChannelState::Freeing);
         }
 
@@ -210,7 +195,7 @@ void SshProcess::sshDataReceived()
         {
             qCDebug(logsshprocess) << "free Channel:" << m_name;
 
-            int ret = libssh2_channel_free(m_sshChannel);
+            int ret = m_sshChannel ? libssh2_channel_free(m_sshChannel) : 0;
             if(ret == LIBSSH2_ERROR_EAGAIN)
             {
                 return;
@@ -227,16 +212,9 @@ void SshProcess::sshDataReceived()
                     qCWarning(logsshprocess) << "Failed to free channel: " << errStr;
                 }
             }
-            if(m_error)
-            {
-                setChannelState(ChannelState::Error);
-            }
-            else
-            {
-                setChannelState(ChannelState::Free);
-            }
             m_sshChannel = nullptr;
             QObject::disconnect(m_sshClient, &SshClient::sshDataReceived, this, &SshProcess::sshDataReceived);
+            setChannelState(ChannelState::Free);
             return;
         }
 
@@ -248,10 +226,8 @@ void SshProcess::sshDataReceived()
 
         case Error:
         {
-            emit failed();
             qCDebug(logsshprocess) << "Channel" << m_name << "is in error state";
-            setChannelState(ChannelState::Free);
-            sshDataReceived();
+            close();
             return;
         }
     }

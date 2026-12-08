@@ -35,6 +35,7 @@ private:
     QStringList m_errMsg;
     bool m_error {false};
     bool m_pty {false};
+    bool m_remoteFinished {false};
     int m_cols = 80;
     int m_rows = 24;
     QQueue<QByteArray> m_pendingData;
