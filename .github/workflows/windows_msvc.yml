@@ -108,8 +108,11 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "build failed for $suite" }
             windeployqt --release --compiler-runtime "./release/tst_$suite.exe"
             if ($LASTEXITCODE -ne 0) { throw "runtime deployment failed for $suite" }
-            & "./release/tst_$suite.exe"
-            if ($LASTEXITCODE -ne 0) { throw "tests failed for $suite (exit code $LASTEXITCODE)" }
+            & "./release/tst_$suite.exe" -o test-results.txt,txt
+            $testExitCode = $LASTEXITCODE
+            if (Test-Path test-results.txt) { Get-Content test-results.txt }
+            if ($testExitCode -ne 0) { throw "tests failed for $suite (exit code $testExitCode)" }
+            if (-not (Test-Path test-results.txt)) { throw "missing test results for $suite" }
             Pop-Location
           }
 
