@@ -55,7 +55,14 @@ bool writeFile(const QString &path, const QByteArray &data, QFile::Permissions p
                QString *error)
 {
     QFile file(path);
-    if(!file.open(QIODevice::WriteOnly | QIODevice::NewOnly, permissions)
+#ifdef Q_OS_WIN
+    // Inherit the protected temporary directory's ACL instead of synthesizing a POSIX-style ACL.
+    Q_UNUSED(permissions);
+    const bool opened = file.open(QIODevice::WriteOnly | QIODevice::NewOnly);
+#else
+    const bool opened = file.open(QIODevice::WriteOnly | QIODevice::NewOnly, permissions);
+#endif
+    if(!opened
        || file.write(data) != data.size() || !file.flush()) {
         *error = file.errorString();
         return false;
