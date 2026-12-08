@@ -334,10 +334,11 @@ LIBSSH2_SFTP_ATTRIBUTES SshSFtp::getFileInfo(const QString &path)
     {
         SshSftpCommandFileInfo cmd(path, *this);
         DEBUGCH << "fileinfo(" << path << ")";
-        processCmd(&cmd);
-        DEBUGCH << "fileinfo(" << path << ") = " << ((cmd.error())?("FAIL"):("OK"));
-        LIBSSH2_SFTP_ATTRIBUTES fileinfo = cmd.fileinfo();
-        m_fileinfo[path] = fileinfo;
+        const bool ok = processCmd(&cmd);
+        DEBUGCH << "fileinfo(" << path << ") = " << ((ok && !cmd.error())?("OK"):("FAIL"));
+        if (!ok || cmd.error())
+            return {};
+        m_fileinfo[path] = cmd.fileinfo();
     }
     return m_fileinfo[path];
 }

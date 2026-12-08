@@ -4909,6 +4909,9 @@ If you need to use another shell, please create a session through [quick-connect
     </message>
     <message>
         <location filename="../src/sftpwindow/sftpwindow.cpp" line="111"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
@@ -4916,6 +4919,17 @@ If you need to use another shell, please create a session through [quick-connect
         <location filename="../src/sftpwindow/sftpwindow.cpp" line="111"/>
         <source>Bookmark Name can not be empty!</source>
         <translation>书签名称不能为空！</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <source>The path is not a directory!</source>
+        <translation>该路径不是目录！</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <source>No SFTP channel!</source>
+        <translation>没有 SFTP 通道！</translation>
     </message>
     <message>
         <location filename="../src/sftpwindow/sftpwindow.cpp" line="198"/>
@@ -4933,66 +4947,66 @@ If you need to use another shell, please create a session through [quick-connect
         <translation>任务 %1/%2</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="225"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="237"/>
         <source>Open Directory</source>
         <translation>打开目录</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="248"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="260"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="442"/>
         <source>Show/Hide Files</source>
         <translation>显示/隐藏文件</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="252"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="264"/>
         <source>Upload</source>
         <translation>上传</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="303"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="485"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="315"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="506"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="307"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="319"/>
         <source>Open in System File Manager</source>
         <translation>在系统中打开</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="312"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="491"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="324"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="512"/>
         <source>refresh</source>
         <translation>刷新</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="317"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="329"/>
         <source>Upload All</source>
         <translation>上传所有</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="361"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="544"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="373"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="565"/>
         <source>Cancel Selection</source>
         <translation>取消选择</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="425"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="446"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="465"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
         <source>File exists</source>
         <translation>文件已存在</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="465"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
         <source>File %1 already exists. Do you want to overwrite it?</source>
         <translation>文件 %1 已存在。 您要覆盖它吗？</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="496"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="517"/>
         <source>Download All</source>
         <translation>下载所有</translation>
     </message>

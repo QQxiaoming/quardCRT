@@ -4909,6 +4909,9 @@ PowerShell 5以降を使用してください！
     </message>
     <message>
         <location filename="../src/sftpwindow/sftpwindow.cpp" line="111"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
@@ -4933,66 +4936,77 @@ PowerShell 5以降を使用してください！
         <translation>タスク %1/%2</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="225"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <source>The path is not a directory!</source>
+        <translation type="unfinished">パスはディレクトリではありません！</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="237"/>
         <source>Open Directory</source>
         <translation>ディレクトリを開く</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="248"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="260"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="442"/>
         <source>Show/Hide Files</source>
         <translation>ファイルを表示/非表示</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="252"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="264"/>
         <source>Upload</source>
         <translation>アップロード</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="303"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="485"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="315"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="506"/>
         <source>Open</source>
         <translation>開く</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="307"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="319"/>
         <source>Open in System File Manager</source>
         <translation>ファイルマネージャーで開く</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="312"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="491"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="324"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="512"/>
         <source>refresh</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="317"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="329"/>
         <source>Upload All</source>
         <translation>全てアップロード</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="361"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="544"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="373"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="565"/>
         <source>Cancel Selection</source>
         <translation>選択をキャンセル</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="425"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <source>No SFTP channel!</source>
+        <translation type="unfinished">SFTPチャンネルがありません！</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="446"/>
         <source>Download</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="465"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
         <source>File exists</source>
         <translation>ファイルが存在します</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="465"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
         <source>File %1 already exists. Do you want to overwrite it?</source>
         <translation>ファイル %1 は既に存在します。上書きしますか？</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="496"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="517"/>
         <source>Download All</source>
         <translation>全てダウンロード</translation>
     </message>

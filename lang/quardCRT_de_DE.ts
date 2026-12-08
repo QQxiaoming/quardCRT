@@ -4909,6 +4909,9 @@ Wenn Sie eine andere Shell verwenden müssen, erstellen Sie bitte eine Sitzung �
     </message>
     <message>
         <location filename="../src/sftpwindow/sftpwindow.cpp" line="111"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
         <source>Warning</source>
         <translation>Warnung</translation>
     </message>
@@ -4933,66 +4936,77 @@ Wenn Sie eine andere Shell verwenden müssen, erstellen Sie bitte eine Sitzung �
         <translation>Aufgabe %1/%2</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="225"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="229"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="418"/>
+        <source>The path is not a directory!</source>
+        <translation type="unfinished">Der Pfad ist kein Verzeichnis!</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="237"/>
         <source>Open Directory</source>
         <translation>Verzeichnis öffnen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="248"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="260"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="442"/>
         <source>Show/Hide Files</source>
         <translation>Dateien anzeigen/verbergen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="252"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="264"/>
         <source>Upload</source>
         <translation>Hochladen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="303"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="485"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="315"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="506"/>
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="307"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="319"/>
         <source>Open in System File Manager</source>
         <translation>In Systemdateimanager öffnen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="312"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="491"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="324"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="512"/>
         <source>refresh</source>
         <translation>aktualisieren</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="317"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="329"/>
         <source>Upload All</source>
         <translation>Alle hochladen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="361"/>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="544"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="373"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="565"/>
         <source>Cancel Selection</source>
         <translation>Auswahl abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="425"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="421"/>
+        <source>No SFTP channel!</source>
+        <translation type="unfinished">Kein SFTP-Kanal!</translation>
+    </message>
+    <message>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="446"/>
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="465"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
         <source>File exists</source>
         <translation>Datei existiert</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="465"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="486"/>
         <source>File %1 already exists. Do you want to overwrite it?</source>
         <translation>Datei %1 existiert bereits. Möchten Sie sie überschreiben?</translation>
     </message>
     <message>
-        <location filename="../src/sftpwindow/sftpwindow.cpp" line="496"/>
+        <location filename="../src/sftpwindow/sftpwindow.cpp" line="517"/>
         <source>Download All</source>
         <translation>Alle herunterladen</translation>
     </message>

@@ -221,6 +221,18 @@ SftpWindow::SftpWindow(QWidget *parent) :
 
     ui->lineEditPathLocal->setText(QDir::homePath());
     ui->treeViewLocal->setRootIndex(fileSystemModel->setRootPath(QDir::homePath()));
+    connect(ui->lineEditPathLocal, &QLineEdit::returnPressed, this, [=](){
+        const QString path = ui->lineEditPathLocal->text();
+        const QString absolutePath = QDir(fileSystemModel->rootPath()).absoluteFilePath(path);
+        if (path.isEmpty() || !QFileInfo(absolutePath).isDir()) {
+            ui->lineEditPathLocal->setText(fileSystemModel->rootPath());
+            QMessageBox::warning(this, tr("Warning"), tr("The path is not a directory!"));
+            return;
+        }
+        const QString directory = QDir::cleanPath(absolutePath);
+        ui->lineEditPathLocal->setText(directory);
+        ui->treeViewLocal->setRootIndex(fileSystemModel->setRootPath(directory));
+    });
     connect(ui->toolButtonPathLocal, &QToolButton::clicked, [=](){
         QString path = FileDialog::getExistingDirectory(this, tr("Open Directory"), ui->lineEditPathLocal->text());
         if (!path.isEmpty()) {
@@ -389,15 +401,24 @@ SftpWindow::SftpWindow(QWidget *parent) :
         ui->lineEditPathRemote->setText("/");
         ui->treeViewRemote->setRootIndex(sshFileSystemModel->setRootPath("/"));
     }
-    connect(ui->toolButtonPathRemote, &QToolButton::clicked, [=](){
+    connect(ui->lineEditPathRemote, &QLineEdit::returnPressed,
+            ui->toolButtonPathRemote, &QToolButton::click);
+    connect(ui->toolButtonPathRemote, &QToolButton::clicked, this, [=](){
         if(sftp) {
             QString path = ui->lineEditPathRemote->text();
-            LIBSSH2_SFTP_ATTRIBUTES fileinfo = sftp->getFileInfo(path);
-            if (fileinfo.flags & LIBSSH2_SFTP_ATTR_PERMISSIONS) {
-                if (fileinfo.permissions & LIBSSH2_SFTP_S_IFDIR) {
+            if (!path.isEmpty()) {
+                LIBSSH2_SFTP_ATTRIBUTES fileinfo = sftp->getFileInfo(path);
+                if ((fileinfo.flags & LIBSSH2_SFTP_ATTR_PERMISSIONS)
+                        && LIBSSH2_SFTP_S_ISDIR(fileinfo.permissions)) {
                     ui->treeViewRemote->setRootIndex(sshFileSystemModel->setRootPath(path));
+                    return;
                 }
             }
+            ui->lineEditPathRemote->setText(sshFileSystemModel->rootPath());
+            QMessageBox::warning(this, tr("Warning"), tr("The path is not a directory!"));
+        } else {
+            ui->lineEditPathRemote->setText(sshFileSystemModel->rootPath());
+            QMessageBox::warning(this, tr("Warning"), tr("No SFTP channel!"));
         }
     });
 

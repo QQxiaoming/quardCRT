@@ -5,6 +5,8 @@
 - Use Qt 6.9 or newer and QMake (`quardCRT.pro`), not CMake.
 - Keep this Qt Widgets application working on Windows, Linux, and macOS.
 - The application uses C++17. Follow the surrounding code's naming, formatting, Qt signal/slot, and translation patterns.
+- For UI changes, run `~/Qt/6.11.0/gcc_64/bin/lupdate-pro ./quardCRT.pro` from the repository root and complete missing translations at least for English and Chinese (`zh_CN` and `zh_HK`). In `quardCRT_en_US.ts`, remove the `unfinished` marker and leave the translation empty so the English source text is used.
+- After updating translations, run `python3 generate_report.py` from the `lang/` directory to refresh the translation progress reports.
 - Keep changes focused and preserve behavior on all supported platforms. Avoid platform-specific APIs unless guarded appropriately.
 - See [DEVELOPNOTE.md](./DEVELOPNOTE.md) for dependency and packaging build details.
 
