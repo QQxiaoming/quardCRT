@@ -6,30 +6,90 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>300</height>
+    <width>900</width>
+    <height>520</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>keyMapManager</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
-   <property name="spacing">
-    <number>4</number>
-   </property>
    <item>
-    <widget class="QLabel" name="label">
-     <property name="text">
-      <string>KeyBinding</string>
+    <layout class="QHBoxLayout" name="layoutKeyBinding">
+     <item>
+      <widget class="QLabel" name="label">
+       <property name="text">
+        <string>KeyBinding</string>
+       </property>
+       <property name="buddy">
+        <cstring>comboBoxKeyBinding</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboBoxKeyBinding"/>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelDescription">
+     <property name="wordWrap">
+      <bool>true</bool>
      </property>
     </widget>
    </item>
    <item>
-    <widget class="QComboBox" name="comboBoxKeyBinding"/>
+    <widget class="QLineEdit" name="lineEditFilter">
+     <property name="placeholderText">
+      <string>Filter mappings...</string>
+     </property>
+     <property name="clearButtonEnabled">
+      <bool>true</bool>
+     </property>
+    </widget>
    </item>
    <item>
-    <widget class="QPlainTextEdit" name="plainTextEditKeyBinding">
-     <property name="readOnly">
+    <widget class="QTableWidget" name="tableKeyBindings">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectRows</enum>
+     </property>
+     <property name="sortingEnabled">
+      <bool>true</bool>
+     </property>
+     <column>
+      <property name="text">
+       <string>Key</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Modifiers</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Terminal state</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Output or action</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelLegend">
+     <property name="text">
+      <string>Unspecified conditions may be active or inactive. Output: \E = Escape, \r = Return, \n = Newline, \t = Tab, \b = Backspace, \xHH = byte; * is replaced by the modifier value.</string>
+     </property>
+     <property name="wordWrap">
       <bool>true</bool>
      </property>
     </widget>
@@ -48,41 +108,10 @@
  </widget>
  <tabstops>
   <tabstop>comboBoxKeyBinding</tabstop>
-  <tabstop>plainTextEditKeyBinding</tabstop>
+  <tabstop>lineEditFilter</tabstop>
+  <tabstop>tableKeyBindings</tabstop>
+  <tabstop>buttonBox</tabstop>
  </tabstops>
  <resources/>
- <connections>
-  <connection>
-   <sender>buttonBox</sender>
-   <signal>accepted()</signal>
-   <receiver>keyMapManager</receiver>
-   <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>248</x>
-     <y>254</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>157</x>
-     <y>274</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonBox</sender>
-   <signal>rejected()</signal>
-   <receiver>keyMapManager</receiver>
-   <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
-  </connection>
- </connections>
+ <connections/>
 </ui>

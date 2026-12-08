@@ -4953,6 +4953,122 @@ If you need to use another shell, please create a session through [quick-connect
         <source>KeyBinding</source>
         <translation>键绑定</translation>
     </message>
+    <message>
+        <source>Filter mappings...</source>
+        <translation>筛选映射...</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>按键</translation>
+    </message>
+    <message>
+        <source>Modifiers</source>
+        <translation>修饰键</translation>
+    </message>
+    <message>
+        <source>Terminal state</source>
+        <translation>终端状态</translation>
+    </message>
+    <message>
+        <source>Output or action</source>
+        <translation>输出或操作</translation>
+    </message>
+    <message>
+        <source>Unspecified conditions may be active or inactive. Output: \E = Escape, \r = Return, \n = Newline, \t = Tab, \b = Backspace, \xHH = byte; * is replaced by the modifier value.</source>
+        <translation>未指定的条件可以启用或禁用。输出中：\E = 转义，\r = 回车，\n = 换行，\t = 制表符，\b = 退格，\xHH = 字节；* 会替换为修饰键值。</translation>
+    </message>
+    <message>
+        <source>Unable to load keyboard mapping: %1</source>
+        <translation>无法加载键盘映射：%1</translation>
+    </message>
+    <message>
+        <source>%1 pressed</source>
+        <translation>按下 %1</translation>
+    </message>
+    <message>
+        <source>%1 released</source>
+        <translation>未按下 %1</translation>
+    </message>
+    <message>
+        <source>%1 enabled</source>
+        <translation>启用 %1</translation>
+    </message>
+    <message>
+        <source>%1 disabled</source>
+        <translation>禁用 %1</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <source>Control</source>
+        <translation>Control</translation>
+    </message>
+    <message>
+        <source>Keypad</source>
+        <translation>数字键盘</translation>
+    </message>
+    <message>
+        <source>Newline mode</source>
+        <translation>换行模式</translation>
+    </message>
+    <message>
+        <source>ANSI mode</source>
+        <translation>ANSI 模式</translation>
+    </message>
+    <message>
+        <source>Application cursor keys</source>
+        <translation>应用程序光标键模式</translation>
+    </message>
+    <message>
+        <source>Alternate screen</source>
+        <translation>备用屏幕</translation>
+    </message>
+    <message>
+        <source>Any modifier</source>
+        <translation>任意修饰键</translation>
+    </message>
+    <message>
+        <source>Application keypad</source>
+        <translation>应用程序数字键盘模式</translation>
+    </message>
+    <message>
+        <source>Erase</source>
+        <translation>删除字符</translation>
+    </message>
+    <message>
+        <source>Scroll up one page</source>
+        <translation>向上滚动一页</translation>
+    </message>
+    <message>
+        <source>Scroll down one page</source>
+        <translation>向下滚动一页</translation>
+    </message>
+    <message>
+        <source>Scroll up one line</source>
+        <translation>向上滚动一行</translation>
+    </message>
+    <message>
+        <source>Scroll down one line</source>
+        <translation>向下滚动一行</translation>
+    </message>
+    <message>
+        <source>Toggle scroll lock</source>
+        <translation>切换滚动锁定</translation>
+    </message>
+    <message>
+        <source>Scroll to top</source>
+        <translation>滚动到顶部</translation>
+    </message>
+    <message>
+        <source>Scroll to bottom</source>
+        <translation>滚动到底部</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <translation>，</translation>
+    </message>
 </context>
 <context>
     <name>sessionprotocol::LocalShellProtocol</name>

@@ -49,8 +49,10 @@ protected:
     void showEvent(QShowEvent *event);
 
 private:
+    void updateKeyBindings(const QString &keyBinding);
+    void filterKeyBindings(const QString &filter);
+
     Ui::keyMapManager *ui;
-    QStringList availableKeyBindings;
 };
 
 #endif // KEYMAPMANAGER_H

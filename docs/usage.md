@@ -299,7 +299,9 @@ Scripting support is documented in the [scripts guide](./scripts.md). In release
 
 - Keymap Manager
 
-    Open the keyboard mapping settings window.
+    Choose a keyboard mapping and browse its keys, modifier and terminal-state
+    conditions, and output sequences or actions. Use the filter to find entries.
+    Press OK to apply the selected mapping; Cancel restores the saved selection.
 
 - Create Public Key...
 
