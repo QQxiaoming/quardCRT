@@ -4,6 +4,12 @@
 
 en-US:
 
+- Fix a ZMODEM path traversal vulnerability
+- Add SSH key authentication to Quick Connect
+- Improve SSH/SFTP file transfers and shell handling, with clearer error reporting
+- Add filtering and improve the layout of the keymap manager
+- Add an option to fill the terminal background
+- Improve Python scripting UI-thread communication and key mapping
 - Fix the problem of incorrect color of highlighted text
 - Fix the problem of program crash when the serial port is unplugged
 - Update pre-built plugin [timestamp](https://github.com/QuardCRT-platform/plugin-timestamp) to V0.0.5
@@ -12,6 +18,12 @@ en-US:
 
 zh-CN:
 
+- 修复ZMODEM路径遍历安全漏洞
+- 为快速连接增加SSH密钥认证
+- 改进SSH/SFTP文件传输和Shell处理，并提供更清晰的错误信息
+- 为按键映射管理器增加筛选功能并改进布局
+- 增加终端背景填充选项
+- 改进Python脚本的UI线程通信和按键映射
 - 修复高亮文本颜色错误问题
 - 修复串口拔出时程序崩溃
 - 更新预构建插件[timestamp](https://github.com/QuardCRT-platform/plugin-timestamp)到V0.0.5版本
