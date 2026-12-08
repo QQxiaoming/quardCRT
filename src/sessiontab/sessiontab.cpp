@@ -113,7 +113,11 @@ void EmptyTabWidget::focusOutEvent(QFocusEvent*) {
 SessionTabBarPreviewWidget::SessionTabBarPreviewWidget(QWidget *parent) 
     : QWidget(parent) {
     viewWidth = 200;
+#if defined(Q_OS_LINUX)
+    setWindowFlags(Qt::FramelessWindowHint|Qt::ToolTip);
+#else
     setWindowFlags(Qt::FramelessWindowHint|Qt::ToolTip|Qt::WindowStaysOnTopHint);
+#endif
     setWindowModality(Qt::NonModal);
 
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -148,9 +152,14 @@ SessionTabBar::SessionTabBar(QWidget *parent)
     tabBarInstances << this;
     setAttribute(Qt::WA_Hover, true);
     setExpanding(false);
+#if defined(Q_OS_LINUX)
+    preview = new SessionTabBarPreviewWidget(parent ? parent->window() : nullptr);
+    preview->hide();
+#else
     preview = new SessionTabBarPreviewWidget;
     preview->hide();
     preview->window()->lower();
+#endif
 }
 
 SessionTabBar::~SessionTabBar() {
@@ -173,13 +182,17 @@ bool SessionTabBar::event(QEvent * event) {
                 QPoint viewPos = mapToGlobal(QPoint(tabRect(index).center().x(),
                     tabRect(index).center().y() + tabRect(index).height()/2 + 5) - QPoint(preview->width()/2,0));
                 preview->move(viewPos);
+            #if !defined(Q_OS_LINUX)
                 preview->setParent(nullptr);
+            #endif
                 if(previewIndex != index) {
                     previewIndex = index;
                     preview->update();
                 }
                 preview->show();
+            #if !defined(Q_OS_LINUX)
                 preview->window()->lower();
+            #endif
                 emit tabPreviewShow(index);
             }
         } else {
