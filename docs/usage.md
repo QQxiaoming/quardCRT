@@ -59,7 +59,7 @@ The menu bar contains the full command surface of quardCRT: File, Edit, View, Op
 
     Pop up the quick connect dialog, add new connection information, and establish a session. Shortcut: `Alt + Q`
 
-- Connect in Tab/Tile...
+- Connect in Tab...
 
     Open the session manager, select the existing connection information, and establish a session. Shortcut: `Alt + B`
 
@@ -323,14 +323,6 @@ Scripting support is documented in the [scripts guide](./scripts.md). In release
 - Tab
 
     Sessions will be displayed in tab pages.
-
-- Tile
-
-    Sessions will be displayed in tile form.
-
-- Cascade
-
-    Sessions will be displayed in cascade form.
 
 ### Language
 

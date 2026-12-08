@@ -1150,9 +1150,6 @@ CentralWidget::CentralWidget(QString dir, StartupUIMode mode, QLocale lang, bool
         #endif
         }
     });
-
-    tileAction->setEnabled(false);
-    cascadeAction->setEnabled(false);
 }
 
 CentralWidget::~CentralWidget() {
@@ -1648,7 +1645,7 @@ void CentralWidget::menuAndToolBarRetranslateUi(void) {
     quickConnectAction->setIcon(QFontIcon::icon(QChar(0xf0e7)));
     quickConnectAction->setStatusTip(tr("Quick Connect to a host <Alt+Q>"));
     quickConnectAction->setShortcut(QKeySequence(Qt::ALT|Qt::Key_Q));
-    connectInTabAction->setText(tr("Connect in Tab/Tile..."));
+    connectInTabAction->setText(tr("Connect in Tab..."));
     connectInTabAction->setStatusTip(tr("Connect to a host in a new tab <Alt+B>"));
     connectInTabAction->setShortcut(QKeySequence(Qt::ALT|Qt::Key_B));
     connectLocalShellAction->setText(tr("Connect Local Shell"));
@@ -1868,10 +1865,6 @@ void CentralWidget::menuAndToolBarRetranslateUi(void) {
 
     tabAction->setText(tr("Tab"));
     tabAction->setStatusTip(tr("Arrange sessions in tabs"));
-    tileAction->setText(tr("Tile"));
-    tileAction->setStatusTip(tr("Arrange sessions in non-overlapping tiles"));
-    cascadeAction->setText(tr("Cascade"));
-    cascadeAction->setStatusTip(tr("Arrange sessions to overlap each other"));
 
     chineseAction->setText(tr("Simplified Chinese"));
     chineseAction->setStatusTip(tr("Switch to Simplified Chinese"));
@@ -2306,14 +2299,6 @@ void CentralWidget::menuAndToolBarInit(bool disable_plugin) {
     tabAction->setCheckable(true);
     tabAction->setChecked(true);
     windowMenu->addAction(tabAction);
-    tileAction = new QAction(this);
-    tileAction->setActionGroup(windowActionGroup);
-    tileAction->setCheckable(true);
-    windowMenu->addAction(tileAction);
-    cascadeAction = new QAction(this);
-    cascadeAction->setActionGroup(windowActionGroup);
-    cascadeAction->setCheckable(true);
-    windowMenu->addAction(cascadeAction);
 
     languageActionGroup = new QActionGroup(this);
     chineseAction = new QAction(this);

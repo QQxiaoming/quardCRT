@@ -446,8 +446,6 @@ private:
     QAction *pluginInfoAction;
     QActionGroup *windowActionGroup;
     QAction *tabAction;
-    QAction *tileAction;
-    QAction *cascadeAction;
     QActionGroup *languageActionGroup;
     QAction *chineseAction;
     QAction *chineseHKAction;
