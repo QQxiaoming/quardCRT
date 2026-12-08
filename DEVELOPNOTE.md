@@ -18,6 +18,8 @@ In addition to the above two types of dependencies, this project uses a dynamica
 
     Used for SSH sessions and in-process RSA key generation. Linux and macOS use `build_libssh2.sh`, Windows MinGW uses `build_libssh2_mingw.sh`, and Windows MSVC uses `build_libssh2_msvc.bat` (which requires Perl and MSVC build tools). Configure the installation directory as `LIBSSH2_DIR` in lib/qtssh/qtssh.pri before building. The matching OpenSSL crypto library must be included in the application package.
 
+    The MSVC dependency build disables OpenSSL's own test programs (`no-tests`), which use a `#warning` directive unsupported by this compiler. Windows CI deploys the Qt test executables' runtime dependencies with `windeployqt` before running the public key tool suites.
+
     RSA private keys use the traditional PEM format for compatibility with the libssh2 WinCNG backend. Its encrypted form uses the legacy PEM key derivation scheme; use a strong passphrase and protect the private key file.
 
 - winpty-0.4.3.tar.gz

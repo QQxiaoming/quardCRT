@@ -83,6 +83,7 @@ jobs:
         run: |
           cd depend
           ./build_libssh2_msvc.bat
+          if ($LASTEXITCODE -ne 0) { throw "libssh2 dependency build failed" }
           mkdir D:\\libssh2
           mkdir D:\\libssh2\\include
           mkdir D:\\libssh2\\lib

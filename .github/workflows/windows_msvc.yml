@@ -85,6 +85,7 @@ jobs:
         run: |
           cd depend
           ./build_libssh2_msvc.bat
+          if ($LASTEXITCODE -ne 0) { throw "libssh2 dependency build failed" }
           mkdir D:\\libssh2
           mkdir D:\\libssh2\\include
           mkdir D:\\libssh2\\lib
@@ -106,8 +107,10 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "qmake failed for $suite" }
             nmake
             if ($LASTEXITCODE -ne 0) { throw "build failed for $suite" }
+            windeployqt --release --compiler-runtime "./release/tst_$suite.exe"
+            if ($LASTEXITCODE -ne 0) { throw "runtime deployment failed for $suite" }
             & "./release/tst_$suite.exe"
-            if ($LASTEXITCODE -ne 0) { throw "tests failed for $suite" }
+            if ($LASTEXITCODE -ne 0) { throw "tests failed for $suite (exit code $LASTEXITCODE)" }
             Pop-Location
           }
 

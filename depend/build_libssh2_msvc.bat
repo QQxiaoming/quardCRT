@@ -11,7 +11,7 @@ if exist openssl-3.1.4 rmdir /s /q openssl-3.1.4
 tar -xzvf openssl-3.1.4.tar.gz
 if errorlevel 1 exit /b 1
 cd /d "%ROOT%\openssl-3.1.4"
-perl Configure VC-WIN64A no-asm shared --prefix="%ROOT%\output" --openssldir="%ROOT%\output" --libdir=lib
+perl Configure VC-WIN64A no-asm no-tests shared --prefix="%ROOT%\output" --openssldir="%ROOT%\output" --libdir=lib
 if errorlevel 1 exit /b 1
 nmake
 if errorlevel 1 exit /b 1

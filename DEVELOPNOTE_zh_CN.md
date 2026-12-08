@@ -18,6 +18,8 @@
 
     用于支持 SSH 会话和进程内生成 RSA 密钥。Linux 和 macOS 通过 `build_libssh2.sh` 编译，Windows MinGW 通过 `build_libssh2_mingw.sh` 编译，Windows MSVC 通过 `build_libssh2_msvc.bat` 编译（需要 Perl 和 MSVC 编译工具）。编译后将安装目录配置到 lib/qtssh/qtssh.pri 的 LIBSSH2_DIR 变量，并将相应的 OpenSSL 加密库打包到应用中。
 
+    MSVC 依赖构建通过 `no-tests` 禁用 OpenSSL 自带的测试程序，避免其中的 `#warning` 指令不被该编译器支持。Windows CI 在运行公钥工具测试前，使用 `windeployqt` 部署 Qt 测试程序的运行时依赖。
+
     为兼容 libssh2 WinCNG 后端，RSA 私钥使用传统 PEM 格式，其加密使用旧式 PEM 密钥派生方案；请使用强密码短语并保护私钥文件。
 
 - winpty-0.4.3.tar.gz

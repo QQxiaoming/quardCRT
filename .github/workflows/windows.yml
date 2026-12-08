@@ -126,8 +126,10 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "qmake failed for $suite" }
             mingw32-make -j2
             if ($LASTEXITCODE -ne 0) { throw "build failed for $suite" }
+            windeployqt --release --compiler-runtime "./release/tst_$suite.exe"
+            if ($LASTEXITCODE -ne 0) { throw "runtime deployment failed for $suite" }
             & "./release/tst_$suite.exe"
-            if ($LASTEXITCODE -ne 0) { throw "tests failed for $suite" }
+            if ($LASTEXITCODE -ne 0) { throw "tests failed for $suite (exit code $LASTEXITCODE)" }
             Pop-Location
           }
 
