@@ -220,8 +220,8 @@ public:
         if(!ret) {
             session->state = SessionsWindow::Error;
             emit session->stateChanged(session->state);
-            QMessageBox::warning(session->messageParentWidget, session->tr("Start Local Shell"),
-                                 session->getName() + "\n" + session->tr("Cannot start local shell:\n%1.").arg(localShell->lastError()));
+            QMessageBox::warning(session->messageParentWidget, SessionsWindow::tr("Start Local Shell"),
+                                 session->getName() + "\n" + SessionsWindow::tr("Cannot start local shell:\n%1.").arg(localShell->lastError()));
             return -1;
         }
 

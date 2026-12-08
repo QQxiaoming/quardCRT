@@ -13,2015 +13,2037 @@
     <name>CentralWidget</name>
     <message>
         <location filename="../src/mainwindow.ui" line="101"/>
-        <location filename="../src/mainwindow.cpp" line="1780"/>
+        <location filename="../src/mainwindow.cpp" line="1781"/>
         <source>Tool Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="289"/>
-        <location filename="../src/mainwindow.cpp" line="292"/>
-        <location filename="../src/mainwindow.cpp" line="295"/>
-        <location filename="../src/mainwindow.cpp" line="453"/>
-        <location filename="../src/mainwindow.cpp" line="467"/>
-        <location filename="../src/mainwindow.cpp" line="482"/>
-        <location filename="../src/mainwindow.cpp" line="494"/>
-        <location filename="../src/mainwindow.cpp" line="809"/>
-        <location filename="../src/mainwindow.cpp" line="3314"/>
-        <location filename="../src/mainwindow.cpp" line="3331"/>
-        <location filename="../src/mainwindow.cpp" line="3351"/>
-        <location filename="../src/mainwindow.cpp" line="3368"/>
-        <location filename="../src/mainwindow.cpp" line="3380"/>
-        <location filename="../src/mainwindow.cpp" line="3390"/>
-        <location filename="../src/mainwindow.cpp" line="3402"/>
-        <location filename="../src/mainwindow.cpp" line="3414"/>
-        <location filename="../src/mainwindow.cpp" line="3426"/>
-        <location filename="../src/mainwindow.cpp" line="3444"/>
-        <location filename="../src/mainwindow.cpp" line="3871"/>
-        <location filename="../src/mainwindow.cpp" line="4102"/>
-        <location filename="../src/mainwindow.cpp" line="4648"/>
-        <location filename="../src/mainwindow.cpp" line="5287"/>
-        <location filename="../src/mainwindow.cpp" line="5292"/>
+        <location filename="../src/mainwindow.cpp" line="290"/>
+        <location filename="../src/mainwindow.cpp" line="293"/>
+        <location filename="../src/mainwindow.cpp" line="296"/>
+        <location filename="../src/mainwindow.cpp" line="454"/>
+        <location filename="../src/mainwindow.cpp" line="468"/>
+        <location filename="../src/mainwindow.cpp" line="483"/>
+        <location filename="../src/mainwindow.cpp" line="495"/>
+        <location filename="../src/mainwindow.cpp" line="810"/>
+        <location filename="../src/mainwindow.cpp" line="3335"/>
+        <location filename="../src/mainwindow.cpp" line="3352"/>
+        <location filename="../src/mainwindow.cpp" line="3372"/>
+        <location filename="../src/mainwindow.cpp" line="3389"/>
+        <location filename="../src/mainwindow.cpp" line="3401"/>
+        <location filename="../src/mainwindow.cpp" line="3411"/>
+        <location filename="../src/mainwindow.cpp" line="3423"/>
+        <location filename="../src/mainwindow.cpp" line="3435"/>
+        <location filename="../src/mainwindow.cpp" line="3447"/>
+        <location filename="../src/mainwindow.cpp" line="3465"/>
+        <location filename="../src/mainwindow.cpp" line="3903"/>
+        <location filename="../src/mainwindow.cpp" line="4134"/>
+        <location filename="../src/mainwindow.cpp" line="4680"/>
+        <location filename="../src/mainwindow.cpp" line="5319"/>
+        <location filename="../src/mainwindow.cpp" line="5324"/>
         <source>Warning</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="289"/>
+        <location filename="../src/mainwindow.cpp" line="290"/>
         <source>TFTP server bind error!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="292"/>
+        <location filename="../src/mainwindow.cpp" line="293"/>
         <source>TFTP server file error!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="295"/>
+        <location filename="../src/mainwindow.cpp" line="296"/>
         <source>TFTP server network error!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="418"/>
+        <location filename="../src/mainwindow.cpp" line="419"/>
         <source>Unlock Session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="419"/>
+        <location filename="../src/mainwindow.cpp" line="420"/>
         <source>Unlock current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="426"/>
+        <location filename="../src/mainwindow.cpp" line="427"/>
         <source>Move to another Tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="427"/>
+        <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Move to current session to another tab group</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="433"/>
+        <location filename="../src/mainwindow.cpp" line="434"/>
         <source>Floating Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="434"/>
+        <location filename="../src/mainwindow.cpp" line="435"/>
         <source>Floating current session to a new window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="441"/>
+        <location filename="../src/mainwindow.cpp" line="442"/>
         <source>Copy Path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="442"/>
+        <location filename="../src/mainwindow.cpp" line="443"/>
         <source>Copy current session working folder path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="453"/>
-        <location filename="../src/mainwindow.cpp" line="467"/>
-        <location filename="../src/mainwindow.cpp" line="482"/>
+        <location filename="../src/mainwindow.cpp" line="454"/>
+        <location filename="../src/mainwindow.cpp" line="468"/>
+        <location filename="../src/mainwindow.cpp" line="483"/>
         <source>No working folder!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="455"/>
+        <location filename="../src/mainwindow.cpp" line="456"/>
         <source>Add Path to Bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="456"/>
+        <location filename="../src/mainwindow.cpp" line="457"/>
         <source>Add current session working folder path to bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="469"/>
+        <location filename="../src/mainwindow.cpp" line="470"/>
         <source>Open Working Folder</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="470"/>
+        <location filename="../src/mainwindow.cpp" line="471"/>
         <source>Open current session working folder in system file manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="487"/>
+        <location filename="../src/mainwindow.cpp" line="488"/>
         <source>Open SFTP</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="488"/>
+        <location filename="../src/mainwindow.cpp" line="489"/>
         <source>Open SFTP in a new window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="494"/>
+        <location filename="../src/mainwindow.cpp" line="495"/>
         <source>No SFTP channel!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="502"/>
+        <location filename="../src/mainwindow.cpp" line="503"/>
         <source>Add to BroadCast List</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="503"/>
+        <location filename="../src/mainwindow.cpp" line="504"/>
         <source>Add current session to broadcast list</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="507"/>
+        <location filename="../src/mainwindow.cpp" line="508"/>
         <source>Remove from BroadCast List</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="508"/>
+        <location filename="../src/mainwindow.cpp" line="509"/>
         <source>Remove current session from broadcast list</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1008"/>
+        <location filename="../src/mainwindow.cpp" line="1009"/>
         <source>End of line sequence</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1010"/>
+        <location filename="../src/mainwindow.cpp" line="1011"/>
         <source>Auto</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1011"/>
+        <location filename="../src/mainwindow.cpp" line="1012"/>
         <source>Auto detect end of line sequence</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1015"/>
+        <location filename="../src/mainwindow.cpp" line="1016"/>
         <source>Line Feed</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1019"/>
+        <location filename="../src/mainwindow.cpp" line="1020"/>
         <source>Carriage Return</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1023"/>
+        <location filename="../src/mainwindow.cpp" line="1024"/>
         <source>Double Line Feed</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1027"/>
+        <location filename="../src/mainwindow.cpp" line="1028"/>
         <source>Double Carriage Return</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="528"/>
+        <location filename="../src/mainwindow.cpp" line="529"/>
         <source>Save Session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="529"/>
+        <location filename="../src/mainwindow.cpp" line="530"/>
         <source>Save current session to session manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="537"/>
+        <location filename="../src/mainwindow.cpp" line="538"/>
         <source>Enter Session Name</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="538"/>
+        <location filename="../src/mainwindow.cpp" line="539"/>
         <source>The session already exists, please rename the new session or cancel saving.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="545"/>
+        <location filename="../src/mainwindow.cpp" line="546"/>
         <source>Tag</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="585"/>
+        <location filename="../src/mainwindow.cpp" line="586"/>
         <source>Customize</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="610"/>
+        <location filename="../src/mainwindow.cpp" line="611"/>
         <source>Properties</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="611"/>
+        <location filename="../src/mainwindow.cpp" line="612"/>
         <source>Show current session properties</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="630"/>
+        <location filename="../src/mainwindow.cpp" line="631"/>
         <source>Close</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="631"/>
+        <location filename="../src/mainwindow.cpp" line="632"/>
         <source>Close current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="636"/>
+        <location filename="../src/mainwindow.cpp" line="637"/>
         <source>Close Others</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="637"/>
+        <location filename="../src/mainwindow.cpp" line="638"/>
         <source>Close other sessions</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="649"/>
+        <location filename="../src/mainwindow.cpp" line="650"/>
         <source>Close to the Right</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="650"/>
+        <location filename="../src/mainwindow.cpp" line="651"/>
         <source>Close sessions to the right</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="660"/>
+        <location filename="../src/mainwindow.cpp" line="661"/>
         <source>Close All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="661"/>
+        <location filename="../src/mainwindow.cpp" line="662"/>
         <source>Close all sessions</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="809"/>
+        <location filename="../src/mainwindow.cpp" line="810"/>
         <source>Session properties error!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="842"/>
-        <location filename="../src/mainwindow.cpp" line="976"/>
-        <location filename="../src/mainwindow.cpp" line="1102"/>
-        <location filename="../src/mainwindow.cpp" line="3716"/>
+        <location filename="../src/mainwindow.cpp" line="843"/>
+        <location filename="../src/mainwindow.cpp" line="977"/>
+        <location filename="../src/mainwindow.cpp" line="1103"/>
+        <location filename="../src/mainwindow.cpp" line="3737"/>
         <source>Ready</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1042"/>
+        <location filename="../src/mainwindow.cpp" line="1043"/>
         <source>Logs</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1044"/>
+        <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>Open Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1045"/>
+        <location filename="../src/mainwindow.cpp" line="1046"/>
         <source>Open log file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1053"/>
+        <location filename="../src/mainwindow.cpp" line="1054"/>
         <source>Stop Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1054"/>
+        <location filename="../src/mainwindow.cpp" line="1055"/>
         <source>Stop log to file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1060"/>
+        <location filename="../src/mainwindow.cpp" line="1061"/>
         <source>Start Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1061"/>
+        <location filename="../src/mainwindow.cpp" line="1062"/>
         <source>Start log to file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1068"/>
+        <location filename="../src/mainwindow.cpp" line="1069"/>
         <source>Open Raw Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1069"/>
+        <location filename="../src/mainwindow.cpp" line="1070"/>
         <source>Open raw log file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1077"/>
+        <location filename="../src/mainwindow.cpp" line="1078"/>
         <source>Stop Raw Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1078"/>
+        <location filename="../src/mainwindow.cpp" line="1079"/>
         <source>Stop raw log to file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1084"/>
+        <location filename="../src/mainwindow.cpp" line="1085"/>
         <source>Start Raw Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1085"/>
+        <location filename="../src/mainwindow.cpp" line="1086"/>
         <source>Start raw log to file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1328"/>
+        <location filename="../src/mainwindow.cpp" line="1329"/>
         <source>Google Translate</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1329"/>
-        <location filename="../src/mainwindow.cpp" line="1342"/>
-        <location filename="../src/mainwindow.cpp" line="1354"/>
+        <location filename="../src/mainwindow.cpp" line="1330"/>
+        <location filename="../src/mainwindow.cpp" line="1343"/>
+        <location filename="../src/mainwindow.cpp" line="1355"/>
         <source>Translate selected text</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1341"/>
+        <location filename="../src/mainwindow.cpp" line="1342"/>
         <source>Baidu Translate</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1353"/>
+        <location filename="../src/mainwindow.cpp" line="1354"/>
         <source>Microsoft Translate</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1407"/>
+        <location filename="../src/mainwindow.cpp" line="1408"/>
         <source>Back to Main Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1499"/>
+        <location filename="../src/mainwindow.cpp" line="1500"/>
         <source>Raw Socket</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1506"/>
+        <location filename="../src/mainwindow.cpp" line="1507"/>
         <source>Name Pipe</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1534"/>
+        <location filename="../src/mainwindow.cpp" line="1535"/>
         <source>Unknown</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1619"/>
-        <location filename="../src/mainwindow.cpp" line="1643"/>
+        <location filename="../src/mainwindow.cpp" line="1620"/>
+        <location filename="../src/mainwindow.cpp" line="1644"/>
         <source>Session Manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1620"/>
+        <location filename="../src/mainwindow.cpp" line="1621"/>
         <source>Plugin</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1622"/>
+        <location filename="../src/mainwindow.cpp" line="1623"/>
         <source>File</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1623"/>
+        <location filename="../src/mainwindow.cpp" line="1624"/>
         <source>Edit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1624"/>
+        <location filename="../src/mainwindow.cpp" line="1625"/>
         <source>View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1625"/>
+        <location filename="../src/mainwindow.cpp" line="1626"/>
         <source>Options</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1626"/>
+        <location filename="../src/mainwindow.cpp" line="1627"/>
         <source>Transfer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1627"/>
+        <location filename="../src/mainwindow.cpp" line="1628"/>
         <source>Script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1628"/>
+        <location filename="../src/mainwindow.cpp" line="1629"/>
         <source>Bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1629"/>
+        <location filename="../src/mainwindow.cpp" line="1630"/>
         <source>Tools</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1630"/>
+        <location filename="../src/mainwindow.cpp" line="1631"/>
         <source>Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1631"/>
+        <location filename="../src/mainwindow.cpp" line="1632"/>
         <source>Language</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1632"/>
+        <location filename="../src/mainwindow.cpp" line="1633"/>
         <source>Theme</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1633"/>
-        <location filename="../src/mainwindow.cpp" line="1908"/>
+        <location filename="../src/mainwindow.cpp" line="1634"/>
+        <location filename="../src/mainwindow.cpp" line="1909"/>
         <source>Help</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1635"/>
+        <location filename="../src/mainwindow.cpp" line="1636"/>
         <source>New Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1637"/>
+        <location filename="../src/mainwindow.cpp" line="1638"/>
         <source>Open a new window &lt;Ctrl+Shift+N&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1639"/>
+        <location filename="../src/mainwindow.cpp" line="1640"/>
         <source>Connect...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1641"/>
+        <location filename="../src/mainwindow.cpp" line="1642"/>
         <source>Connect to a host &lt;Alt+C&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1645"/>
+        <location filename="../src/mainwindow.cpp" line="1646"/>
         <source>Go to the Session Manager &lt;Alt+M&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1647"/>
+        <location filename="../src/mainwindow.cpp" line="1648"/>
         <source>Quick Connect...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1649"/>
+        <location filename="../src/mainwindow.cpp" line="1650"/>
         <source>Quick Connect to a host &lt;Alt+Q&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1651"/>
+        <location filename="../src/mainwindow.cpp" line="1652"/>
         <source>Connect in Tab/Tile...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1652"/>
+        <location filename="../src/mainwindow.cpp" line="1653"/>
         <source>Connect to a host in a new tab &lt;Alt+B&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1654"/>
+        <location filename="../src/mainwindow.cpp" line="1655"/>
         <source>Connect Local Shell</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1656"/>
+        <location filename="../src/mainwindow.cpp" line="1657"/>
         <source>Connect to a local shell &lt;Alt+T&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1659"/>
+        <location filename="../src/mainwindow.cpp" line="1660"/>
         <source>Connect WSL</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1661"/>
+        <location filename="../src/mainwindow.cpp" line="1662"/>
         <source>Connect to a WSL shell</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1663"/>
+        <location filename="../src/mainwindow.cpp" line="1664"/>
         <source>Reconnect</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1665"/>
+        <location filename="../src/mainwindow.cpp" line="1666"/>
         <source>Reconnect current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1666"/>
+        <location filename="../src/mainwindow.cpp" line="1667"/>
         <source>Reconnect All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1667"/>
+        <location filename="../src/mainwindow.cpp" line="1668"/>
         <source>Reconnect all sessions &lt;Alt+A&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1669"/>
+        <location filename="../src/mainwindow.cpp" line="1670"/>
         <source>Disconnect</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1671"/>
+        <location filename="../src/mainwindow.cpp" line="1672"/>
         <source>Disconnect current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1672"/>
         <location filename="../src/mainwindow.cpp" line="1673"/>
         <location filename="../src/mainwindow.cpp" line="1674"/>
+        <location filename="../src/mainwindow.cpp" line="1675"/>
         <source>Enter host &lt;Alt+R&gt; to connect</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1675"/>
+        <location filename="../src/mainwindow.cpp" line="1676"/>
         <source>Disconnect All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1676"/>
+        <location filename="../src/mainwindow.cpp" line="1677"/>
         <source>Disconnect all sessions</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1677"/>
+        <location filename="../src/mainwindow.cpp" line="1678"/>
         <source>Clone Session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1678"/>
+        <location filename="../src/mainwindow.cpp" line="1679"/>
         <source>Clone current session &lt;Ctrl+Shift+T&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="521"/>
+        <location filename="../src/mainwindow.cpp" line="522"/>
         <source>Lock Session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1680"/>
+        <location filename="../src/mainwindow.cpp" line="1681"/>
         <source>Log Session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1681"/>
+        <location filename="../src/mainwindow.cpp" line="1682"/>
         <source>Create a log file for current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1682"/>
+        <location filename="../src/mainwindow.cpp" line="1683"/>
         <source>Raw Log Session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1683"/>
+        <location filename="../src/mainwindow.cpp" line="1684"/>
         <source>Create a raw log file for current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1790"/>
+        <location filename="../src/mainwindow.cpp" line="1791"/>
         <source>Hex View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1791"/>
+        <location filename="../src/mainwindow.cpp" line="1792"/>
         <source>Show/Hide Hex View for current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1684"/>
+        <location filename="../src/mainwindow.cpp" line="1685"/>
         <source>Exit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1685"/>
+        <location filename="../src/mainwindow.cpp" line="1686"/>
         <source>Quit the application</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1687"/>
+        <location filename="../src/mainwindow.cpp" line="1688"/>
         <source>Copy</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1690"/>
+        <location filename="../src/mainwindow.cpp" line="1691"/>
         <source>Copy the selected text to the clipboard &lt;Command+C&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1693"/>
+        <location filename="../src/mainwindow.cpp" line="1694"/>
         <source>Copy the selected text to the clipboard &lt;Ctrl+Ins&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1696"/>
+        <location filename="../src/mainwindow.cpp" line="1697"/>
         <source>Paste</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1699"/>
+        <location filename="../src/mainwindow.cpp" line="1700"/>
         <source>Paste the clipboard text to the current session &lt;Command+V&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1702"/>
+        <location filename="../src/mainwindow.cpp" line="1703"/>
         <source>Paste the clipboard text to the current session &lt;Shift+Ins&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1705"/>
+        <location filename="../src/mainwindow.cpp" line="1706"/>
         <source>Copy and Paste</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1706"/>
+        <location filename="../src/mainwindow.cpp" line="1707"/>
         <source>Copy the selected text to the clipboard and paste to the current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1707"/>
+        <location filename="../src/mainwindow.cpp" line="1708"/>
         <source>Select All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1709"/>
+        <location filename="../src/mainwindow.cpp" line="1710"/>
         <source>Select all text in the current session &lt;Ctrl+Shift+A&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1711"/>
+        <location filename="../src/mainwindow.cpp" line="1712"/>
         <source>Find...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1713"/>
+        <location filename="../src/mainwindow.cpp" line="1714"/>
         <source>Find text in the current session &lt;Ctrl+F&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1715"/>
+        <location filename="../src/mainwindow.cpp" line="1716"/>
         <source>Print Screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1717"/>
+        <location filename="../src/mainwindow.cpp" line="1718"/>
         <source>Print current screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1718"/>
+        <location filename="../src/mainwindow.cpp" line="1719"/>
         <source>Screen Shot</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1720"/>
+        <location filename="../src/mainwindow.cpp" line="1721"/>
         <source>Screen shot current screen &lt;Alt+P&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1725"/>
+        <location filename="../src/mainwindow.cpp" line="1726"/>
         <source>Session Export</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1727"/>
+        <location filename="../src/mainwindow.cpp" line="1728"/>
         <source>Export current session to a file &lt;Alt+O&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1729"/>
+        <location filename="../src/mainwindow.cpp" line="1730"/>
         <source>Clear Scrollback</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1730"/>
+        <location filename="../src/mainwindow.cpp" line="1731"/>
         <source>Clear the contents of the scrollback rows</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1731"/>
+        <location filename="../src/mainwindow.cpp" line="1732"/>
         <source>Clear Screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1732"/>
+        <location filename="../src/mainwindow.cpp" line="1733"/>
         <source>Clear the contents of the current screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1733"/>
+        <location filename="../src/mainwindow.cpp" line="1734"/>
         <source>Clear Screen and Scrollback</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1734"/>
+        <location filename="../src/mainwindow.cpp" line="1735"/>
         <source>Clear the contents of the screen and scrollback</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1735"/>
+        <location filename="../src/mainwindow.cpp" line="1736"/>
         <source>Reset</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1736"/>
+        <location filename="../src/mainwindow.cpp" line="1737"/>
         <source>Reset terminal emulator</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1738"/>
+        <location filename="../src/mainwindow.cpp" line="1739"/>
         <source>Zoom In</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1740"/>
+        <location filename="../src/mainwindow.cpp" line="1741"/>
         <source>Zoom In &lt;Ctrl+&quot;=&quot;&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1742"/>
+        <location filename="../src/mainwindow.cpp" line="1743"/>
         <source>Zoom Out</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1744"/>
+        <location filename="../src/mainwindow.cpp" line="1745"/>
         <source>Zoom Out &lt;Ctrl+&quot;-&quot;&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1746"/>
-        <location filename="../src/mainwindow.cpp" line="1748"/>
+        <location filename="../src/mainwindow.cpp" line="1747"/>
+        <location filename="../src/mainwindow.cpp" line="1749"/>
         <source>Zoom Reset</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1749"/>
+        <location filename="../src/mainwindow.cpp" line="1750"/>
         <source>Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1750"/>
+        <location filename="../src/mainwindow.cpp" line="1751"/>
         <source>Single Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1751"/>
+        <location filename="../src/mainwindow.cpp" line="1752"/>
         <source>Single layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1753"/>
+        <location filename="../src/mainwindow.cpp" line="1754"/>
         <source>Two Columns Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1754"/>
+        <location filename="../src/mainwindow.cpp" line="1755"/>
         <source>Two columns layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1756"/>
+        <location filename="../src/mainwindow.cpp" line="1757"/>
         <source>Three Columns Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1757"/>
+        <location filename="../src/mainwindow.cpp" line="1758"/>
         <source>Three columns layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1759"/>
+        <location filename="../src/mainwindow.cpp" line="1760"/>
         <source>Two Rows Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1760"/>
+        <location filename="../src/mainwindow.cpp" line="1761"/>
         <source>Two rows layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1762"/>
+        <location filename="../src/mainwindow.cpp" line="1763"/>
         <source>Three Rows Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1763"/>
+        <location filename="../src/mainwindow.cpp" line="1764"/>
         <source>Three rows layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1765"/>
+        <location filename="../src/mainwindow.cpp" line="1766"/>
         <source>Grid Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1766"/>
+        <location filename="../src/mainwindow.cpp" line="1767"/>
         <source>Grid layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1768"/>
+        <location filename="../src/mainwindow.cpp" line="1769"/>
         <source>Two Rows Right Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1769"/>
+        <location filename="../src/mainwindow.cpp" line="1770"/>
         <source>Two rows right layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1771"/>
+        <location filename="../src/mainwindow.cpp" line="1772"/>
         <source>Two Columns Bottom Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1772"/>
+        <location filename="../src/mainwindow.cpp" line="1773"/>
         <source>Two columns bottom layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1774"/>
+        <location filename="../src/mainwindow.cpp" line="1775"/>
         <source>Flip Layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1775"/>
+        <location filename="../src/mainwindow.cpp" line="1776"/>
         <source>Flip layout</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1777"/>
+        <location filename="../src/mainwindow.cpp" line="1778"/>
         <source>Menu Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1778"/>
+        <location filename="../src/mainwindow.cpp" line="1779"/>
         <source>Show/Hide Menu Bar &lt;Alt+U&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1781"/>
+        <location filename="../src/mainwindow.cpp" line="1782"/>
         <source>Show/Hide Tool Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1782"/>
+        <location filename="../src/mainwindow.cpp" line="1783"/>
         <source>Status Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1783"/>
+        <location filename="../src/mainwindow.cpp" line="1784"/>
         <source>Show/Hide Status Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1784"/>
+        <location filename="../src/mainwindow.cpp" line="1785"/>
         <source>Command Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1785"/>
+        <location filename="../src/mainwindow.cpp" line="1786"/>
         <source>Show/Hide Command Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1786"/>
+        <location filename="../src/mainwindow.cpp" line="1787"/>
         <source>Connect Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1787"/>
+        <location filename="../src/mainwindow.cpp" line="1788"/>
         <source>Show/Hide Connect Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1788"/>
+        <location filename="../src/mainwindow.cpp" line="1789"/>
         <source>Side Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1789"/>
+        <location filename="../src/mainwindow.cpp" line="1790"/>
         <source>Show/Hide Side Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1792"/>
+        <location filename="../src/mainwindow.cpp" line="1793"/>
         <source>Windows Transparency</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1793"/>
+        <location filename="../src/mainwindow.cpp" line="1794"/>
         <source>Enable/Disable alpha transparency</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1794"/>
+        <location filename="../src/mainwindow.cpp" line="1795"/>
         <source>Vertical Scroll Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1795"/>
+        <location filename="../src/mainwindow.cpp" line="1796"/>
         <source>Show/Hide Vertical Scroll Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1796"/>
+        <location filename="../src/mainwindow.cpp" line="1797"/>
         <source>Allways On Top</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1797"/>
+        <location filename="../src/mainwindow.cpp" line="1798"/>
         <source>Show window always on top</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1798"/>
+        <location filename="../src/mainwindow.cpp" line="1799"/>
         <source>Full Screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1799"/>
+        <location filename="../src/mainwindow.cpp" line="1800"/>
         <source>Toggle between full screen and normal mode &lt;Alt+Enter&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1802"/>
+        <location filename="../src/mainwindow.cpp" line="1803"/>
         <source>Session Options...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1804"/>
+        <location filename="../src/mainwindow.cpp" line="1805"/>
         <source>Configure session options</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1805"/>
+        <location filename="../src/mainwindow.cpp" line="1806"/>
         <source>Global Options...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1807"/>
+        <location filename="../src/mainwindow.cpp" line="1808"/>
         <source>Configure global options</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1808"/>
+        <location filename="../src/mainwindow.cpp" line="1809"/>
         <source>Real-time Save Options</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1809"/>
+        <location filename="../src/mainwindow.cpp" line="1810"/>
         <source>Real-time save session options and global options</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1810"/>
+        <location filename="../src/mainwindow.cpp" line="1811"/>
         <source>Save Settings Now</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1811"/>
+        <location filename="../src/mainwindow.cpp" line="1812"/>
         <source>Save options configuration now</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1813"/>
+        <location filename="../src/mainwindow.cpp" line="1814"/>
         <source>Send ASCII...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1814"/>
+        <location filename="../src/mainwindow.cpp" line="1815"/>
         <source>Send ASCII file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1815"/>
+        <location filename="../src/mainwindow.cpp" line="1816"/>
         <source>Receive ASCII...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1816"/>
+        <location filename="../src/mainwindow.cpp" line="1817"/>
         <source>Receive ASCII file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1817"/>
+        <location filename="../src/mainwindow.cpp" line="1818"/>
         <source>Send Binary...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1818"/>
+        <location filename="../src/mainwindow.cpp" line="1819"/>
         <source>Send Binary file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1819"/>
+        <location filename="../src/mainwindow.cpp" line="1820"/>
         <source>Send Kermit...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1820"/>
+        <location filename="../src/mainwindow.cpp" line="1821"/>
         <source>Send a file using Kermit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1821"/>
+        <location filename="../src/mainwindow.cpp" line="1822"/>
         <source>Receive Kermit...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1822"/>
+        <location filename="../src/mainwindow.cpp" line="1823"/>
         <source>Receive a file using Kermit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1823"/>
+        <location filename="../src/mainwindow.cpp" line="1824"/>
         <source>Send Xmodem...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1824"/>
+        <location filename="../src/mainwindow.cpp" line="1825"/>
         <source>Send a file using Xmodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1825"/>
+        <location filename="../src/mainwindow.cpp" line="1826"/>
         <source>Receive Xmodem...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1826"/>
+        <location filename="../src/mainwindow.cpp" line="1827"/>
         <source>Receive a file using Xmodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1827"/>
+        <location filename="../src/mainwindow.cpp" line="1828"/>
         <source>Send Ymodem...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1828"/>
+        <location filename="../src/mainwindow.cpp" line="1829"/>
         <source>Send a file using Ymodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1829"/>
+        <location filename="../src/mainwindow.cpp" line="1830"/>
         <source>Receive Ymodem...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1830"/>
+        <location filename="../src/mainwindow.cpp" line="1831"/>
         <source>Receive a file using Ymodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1831"/>
+        <location filename="../src/mainwindow.cpp" line="1832"/>
         <source>Zmodem Upload List...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1832"/>
+        <location filename="../src/mainwindow.cpp" line="1833"/>
         <source>Display Zmodem file upload list</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1833"/>
+        <location filename="../src/mainwindow.cpp" line="1834"/>
         <source>Start Zmodem Upload</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1834"/>
+        <location filename="../src/mainwindow.cpp" line="1835"/>
         <source>Start Zmodem file upload</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1835"/>
+        <location filename="../src/mainwindow.cpp" line="1836"/>
         <source>Start TFTP Server</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1836"/>
+        <location filename="../src/mainwindow.cpp" line="1837"/>
         <source>Start/Stop the TFTP server</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1838"/>
+        <location filename="../src/mainwindow.cpp" line="1839"/>
         <source>Run...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1839"/>
+        <location filename="../src/mainwindow.cpp" line="1840"/>
         <source>Run a script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="588"/>
-        <location filename="../src/mainwindow.cpp" line="1840"/>
+        <location filename="../src/mainwindow.cpp" line="589"/>
+        <location filename="../src/mainwindow.cpp" line="1841"/>
         <source>Cancel</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="522"/>
+        <location filename="../src/mainwindow.cpp" line="523"/>
         <source>Lock current session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1214"/>
-        <location filename="../src/mainwindow.cpp" line="1217"/>
+        <location filename="../src/mainwindow.cpp" line="1215"/>
+        <location filename="../src/mainwindow.cpp" line="1218"/>
         <source>Highlight</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1218"/>
+        <location filename="../src/mainwindow.cpp" line="1219"/>
         <source>Highlight selected text with random color</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1230"/>
+        <location filename="../src/mainwindow.cpp" line="1231"/>
         <source>Highlight (Custom)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1231"/>
+        <location filename="../src/mainwindow.cpp" line="1232"/>
         <source>Highlight selected text with custom color</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1243"/>
+        <location filename="../src/mainwindow.cpp" line="1244"/>
         <source>Unhighlight</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1244"/>
+        <location filename="../src/mainwindow.cpp" line="1245"/>
         <source>Unhighlight selected text</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1250"/>
+        <location filename="../src/mainwindow.cpp" line="1251"/>
         <source>Clear Highlights</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1251"/>
+        <location filename="../src/mainwindow.cpp" line="1252"/>
         <source>Clear all highlighted text</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1263"/>
+        <location filename="../src/mainwindow.cpp" line="1264"/>
         <source>Remove</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1268"/>
+        <location filename="../src/mainwindow.cpp" line="1269"/>
         <source>Change Color</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1722"/>
+        <location filename="../src/mainwindow.cpp" line="1723"/>
         <source>Screen Recording</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1723"/>
+        <location filename="../src/mainwindow.cpp" line="1724"/>
         <source>Screen recording current screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1841"/>
+        <location filename="../src/mainwindow.cpp" line="1842"/>
         <source>Cancel script execution</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1842"/>
+        <location filename="../src/mainwindow.cpp" line="1843"/>
         <source>Start Recording Script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1843"/>
+        <location filename="../src/mainwindow.cpp" line="1844"/>
         <source>Start recording script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1844"/>
+        <location filename="../src/mainwindow.cpp" line="1845"/>
         <source>Stop Recording Script...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1845"/>
+        <location filename="../src/mainwindow.cpp" line="1846"/>
         <source>Stop recording script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1846"/>
+        <location filename="../src/mainwindow.cpp" line="1847"/>
         <source>Cancel Recording Script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1847"/>
+        <location filename="../src/mainwindow.cpp" line="1848"/>
         <source>Cancel recording script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1848"/>
         <location filename="../src/mainwindow.cpp" line="1849"/>
+        <location filename="../src/mainwindow.cpp" line="1850"/>
         <source>Clean all recent script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1851"/>
+        <location filename="../src/mainwindow.cpp" line="1852"/>
         <source>Add Bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1852"/>
+        <location filename="../src/mainwindow.cpp" line="1853"/>
         <source>Add a bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1853"/>
-        <location filename="../src/mainwindow.cpp" line="3589"/>
+        <location filename="../src/mainwindow.cpp" line="1854"/>
+        <location filename="../src/mainwindow.cpp" line="3610"/>
         <source>Remove Bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1854"/>
+        <location filename="../src/mainwindow.cpp" line="1855"/>
         <source>Remove a bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1855"/>
-        <location filename="../src/mainwindow.cpp" line="3616"/>
+        <location filename="../src/mainwindow.cpp" line="1856"/>
+        <location filename="../src/mainwindow.cpp" line="3637"/>
         <source>Clean All Bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1856"/>
+        <location filename="../src/mainwindow.cpp" line="1857"/>
         <source>Clean all bookmark</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1858"/>
+        <location filename="../src/mainwindow.cpp" line="1859"/>
         <source>Keymap Manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1859"/>
+        <location filename="../src/mainwindow.cpp" line="1860"/>
         <source>Display keymap editor</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1860"/>
+        <location filename="../src/mainwindow.cpp" line="1861"/>
         <source>Create Public Key...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1861"/>
+        <location filename="../src/mainwindow.cpp" line="1862"/>
         <source>Create a public key</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1862"/>
+        <location filename="../src/mainwindow.cpp" line="1863"/>
         <source>Publickey Manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1863"/>
+        <location filename="../src/mainwindow.cpp" line="1864"/>
         <source>Display publickey manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1864"/>
+        <location filename="../src/mainwindow.cpp" line="1865"/>
         <source>Internal Command</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1865"/>
+        <location filename="../src/mainwindow.cpp" line="1866"/>
         <source>Display Internal Command window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1866"/>
+        <location filename="../src/mainwindow.cpp" line="1867"/>
         <source>Internal Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1867"/>
+        <location filename="../src/mainwindow.cpp" line="1868"/>
         <source>Display Internal Log window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1882"/>
+        <location filename="../src/mainwindow.cpp" line="1883"/>
         <source>Portuguese (Brazil)</source>
         <translation>Português (Brasil)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1883"/>
+        <location filename="../src/mainwindow.cpp" line="1884"/>
         <source>Switch to Portuguese (Brazil)</source>
         <translation>Mudar para Português (Brasil)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1894"/>
+        <location filename="../src/mainwindow.cpp" line="1895"/>
         <source>German</source>
         <translation>Deutsch</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1895"/>
+        <location filename="../src/mainwindow.cpp" line="1896"/>
         <source>Switch to German</source>
         <translation>Wechseln Sie zu Deutsch</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1896"/>
+        <location filename="../src/mainwindow.cpp" line="1897"/>
         <source>Czech</source>
         <translation>čeština</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1897"/>
+        <location filename="../src/mainwindow.cpp" line="1898"/>
         <source>Switch to Czech</source>
         <translation>Přepnout do češtiny</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1898"/>
+        <location filename="../src/mainwindow.cpp" line="1899"/>
         <source>Arabic</source>
         <translation>عربي</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1899"/>
+        <location filename="../src/mainwindow.cpp" line="1900"/>
         <source>Switch to Arabic</source>
         <translation>التبديل إلى العربية</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1905"/>
+        <location filename="../src/mainwindow.cpp" line="1906"/>
         <source>Theme Color</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1906"/>
+        <location filename="../src/mainwindow.cpp" line="1907"/>
         <source>Set theme color, cancel to use default</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1911"/>
-        <location filename="../src/mainwindow.cpp" line="5251"/>
+        <location filename="../src/mainwindow.cpp" line="1912"/>
+        <location filename="../src/mainwindow.cpp" line="5283"/>
         <source>Keyborad Shortcuts Reference</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1913"/>
+        <location filename="../src/mainwindow.cpp" line="1914"/>
         <source>Display keyborad shortcuts reference</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1917"/>
-        <location filename="../src/mainwindow.cpp" line="5200"/>
-        <source>Privacy Statement</source>
+        <location filename="../src/mainwindow.cpp" line="1918"/>
+        <source>Check Update (Microsoft Store)</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1919"/>
-        <source>Display privacy statement</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1927"/>
-        <location filename="../src/mainwindow.cpp" line="5243"/>
-        <source>About Python</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1929"/>
-        <source>Display about Python dialog</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1932"/>
-        <source>Laboratory</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
-        <location filename="../src/mainwindow.cpp" line="3640"/>
-        <source>SSH Scanning</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1936"/>
-        <source>Display SSH scanning dialog</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="2463"/>
-        <source>Plugin metaData not found!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="2469"/>
-        <source>Plugin api version not found!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="2475"/>
-        <source>Plugin api version not match!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="2532"/>
-        <source>Plugin menu not found!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="2537"/>
-        <source>Plugin init failed!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="2978"/>
-        <source>Video Files (*.mp4)</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3314"/>
-        <location filename="../src/mainwindow.cpp" line="3331"/>
-        <location filename="../src/mainwindow.cpp" line="3351"/>
-        <location filename="../src/mainwindow.cpp" line="3368"/>
-        <location filename="../src/mainwindow.cpp" line="3380"/>
-        <location filename="../src/mainwindow.cpp" line="3390"/>
-        <location filename="../src/mainwindow.cpp" line="3402"/>
-        <location filename="../src/mainwindow.cpp" line="3414"/>
-        <location filename="../src/mainwindow.cpp" line="3426"/>
-        <location filename="../src/mainwindow.cpp" line="3444"/>
-        <source>Broadcast session can&apos;t transfer file!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3317"/>
-        <source>Select Files to Send as ASCII</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3317"/>
-        <location filename="../src/mainwindow.cpp" line="3339"/>
-        <source>Text Files (*.txt);;All Files (*)</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3339"/>
-        <source>Save Received Data as ASCII</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3354"/>
-        <source>Select Files to Send as BINARY</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3354"/>
-        <location filename="../src/mainwindow.cpp" line="3371"/>
-        <location filename="../src/mainwindow.cpp" line="3393"/>
-        <location filename="../src/mainwindow.cpp" line="3405"/>
-        <location filename="../src/mainwindow.cpp" line="3417"/>
-        <location filename="../src/mainwindow.cpp" line="3433"/>
-        <source>All Files (*)</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3371"/>
-        <source>Select Files to Send using Kermit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3393"/>
-        <source>Select Files to Send using Xmodem</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3405"/>
-        <source>Save Received Files using Xmodem</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3417"/>
-        <source>Select Files to Send using Ymodem</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3433"/>
-        <source>Select Files to Send using Zmodem</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3465"/>
-        <source>Select a script file</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3465"/>
-        <source>Python Files (*.py);;All Files (*)</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3543"/>
-        <source>Clean All Recent script</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3543"/>
-        <source>Are you sure to clean all recent script?</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="3764"/>
-        <source>Select color</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="4648"/>
-        <source>Are you sure to disconnect &quot;</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="4648"/>
-        <source>&quot; session?</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5202"/>
-        <source>This software is a terminal emulator that provides a secure shell (SSH) connection, telnet connection, serial port connection, and other functions.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5204"/>
-        <source>This software does not collect any personal information, and does not send any information to the server.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5206"/>
-        <source>This software does not contain any malicious code, and does not contain any backdoors.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5208"/>
-        <source>This software is open source software, you can view the source code on the github website.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5210"/>
-        <source>This software is provided as is, without any warranty.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5212"/>
-        <source>If you have any questions or suggestions, please contact the author.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5227"/>
-        <source>Version</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5229"/>
-        <source>Commit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5231"/>
-        <source>Date</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5213"/>
-        <location filename="../src/mainwindow.cpp" line="5233"/>
-        <source>Author</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5235"/>
-        <source>Website</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1869"/>
-        <source>Tab</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1870"/>
-        <source>Arrange sessions in tabs</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1871"/>
-        <source>Tile</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1872"/>
-        <source>Arrange sessions in non-overlapping tiles</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1873"/>
-        <source>Cascade</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1874"/>
-        <source>Arrange sessions to overlap each other</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1876"/>
-        <source>Simplified Chinese</source>
-        <translation>简体中文</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1877"/>
-        <source>Switch to Simplified Chinese</source>
-        <translation>切换到简体中文</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1878"/>
-        <source>Traditional Chinese</source>
-        <translation>繁體中文</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1879"/>
-        <source>Switch to Traditional Chinese</source>
-        <translation>切換到繁體中文</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1880"/>
-        <source>Russian</source>
-        <translation>Русский</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1881"/>
-        <source>Switch to Russian</source>
-        <translation>Переключиться на русский</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1884"/>
-        <source>Korean</source>
-        <translation>한국어</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1885"/>
-        <source>Switch to Korean</source>
-        <translation>한국어로 전환</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1886"/>
-        <source>Japanese</source>
-        <translation>日本語</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1887"/>
-        <source>Switch to Japanese</source>
-        <translation>日本語に切り替える</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1888"/>
-        <source>French</source>
-        <translation>français</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1889"/>
-        <source>Switch to French</source>
-        <translation>Passer au français</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1890"/>
-        <source>Spanish</source>
-        <translation>español</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1891"/>
-        <source>Switch to Spanish</source>
-        <translation>Cambiar a español</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1892"/>
-        <source>English</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1893"/>
-        <source>Switch to English</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1901"/>
-        <source>Light</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1902"/>
-        <source>Switch to light theme</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1903"/>
-        <source>Dark</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1904"/>
-        <source>Switch to dark theme</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1910"/>
-        <source>Display help</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1914"/>
-        <source>Check Update</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1916"/>
-        <source>Check for updates</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1920"/>
-        <location filename="../src/mainwindow.cpp" line="5225"/>
-        <source>About</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1922"/>
-        <source>Display about dialog</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="1923"/>
-        <source>About Qt</source>
+        <source>Check for updates in Microsoft Store</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1925"/>
-        <source>Display about Qt dialog</source>
+        <source>Rate In Microsoft Store</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1937"/>
-        <source>Plugin Info</source>
+        <location filename="../src/mainwindow.cpp" line="1927"/>
+        <source>Open the review page in Microsoft Store</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1938"/>
-        <source>Display plugin information dialog</source>
+        <location filename="../src/mainwindow.cpp" line="1934"/>
+        <location filename="../src/mainwindow.cpp" line="5232"/>
+        <source>Privacy Statement</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2932"/>
-        <source>PrintScreen saved to %1</source>
+        <location filename="../src/mainwindow.cpp" line="1936"/>
+        <source>Display privacy statement</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2944"/>
-        <location filename="../src/mainwindow.cpp" line="2978"/>
-        <source>Save Screenshot</source>
+        <location filename="../src/mainwindow.cpp" line="1944"/>
+        <location filename="../src/mainwindow.cpp" line="5275"/>
+        <source>About Python</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2944"/>
-        <source>Image Files (*.jpg)</source>
+        <location filename="../src/mainwindow.cpp" line="1946"/>
+        <source>Display about Python dialog</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2949"/>
-        <location filename="../src/mainwindow.cpp" line="5983"/>
-        <source>Screenshot saved to %1</source>
+        <location filename="../src/mainwindow.cpp" line="1949"/>
+        <source>Laboratory</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2955"/>
-        <source>ScreenRecording stop.</source>
+        <location filename="../src/mainwindow.cpp" line="1952"/>
+        <location filename="../src/mainwindow.cpp" line="3661"/>
+        <source>SSH Scanning</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2990"/>
-        <source>ScreenRecording saved to %1</source>
+        <location filename="../src/mainwindow.cpp" line="1953"/>
+        <source>Display SSH scanning dialog</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3002"/>
-        <source>Save Session Export</source>
+        <location filename="../src/mainwindow.cpp" line="2484"/>
+        <source>Plugin metaData not found!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3002"/>
-        <source>Text Files (*.txt);;HTML Files (*.html)</source>
+        <location filename="../src/mainwindow.cpp" line="2490"/>
+        <source>Plugin api version not found!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3005"/>
-        <source>Text Files (*.txt)</source>
+        <location filename="../src/mainwindow.cpp" line="2496"/>
+        <source>Plugin api version not match!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3008"/>
-        <source>HTML Files (*.html)</source>
+        <location filename="../src/mainwindow.cpp" line="2553"/>
+        <source>Plugin menu not found!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3017"/>
-        <source>Session Export saved to %1</source>
+        <location filename="../src/mainwindow.cpp" line="2558"/>
+        <source>Plugin init failed!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3019"/>
-        <source>Session Export failed to save to %1</source>
+        <location filename="../src/mainwindow.cpp" line="2999"/>
+        <source>Video Files (*.mp4)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3562"/>
-        <source>Select a directory</source>
+        <location filename="../src/mainwindow.cpp" line="3335"/>
+        <location filename="../src/mainwindow.cpp" line="3352"/>
+        <location filename="../src/mainwindow.cpp" line="3372"/>
+        <location filename="../src/mainwindow.cpp" line="3389"/>
+        <location filename="../src/mainwindow.cpp" line="3401"/>
+        <location filename="../src/mainwindow.cpp" line="3411"/>
+        <location filename="../src/mainwindow.cpp" line="3423"/>
+        <location filename="../src/mainwindow.cpp" line="3435"/>
+        <location filename="../src/mainwindow.cpp" line="3447"/>
+        <location filename="../src/mainwindow.cpp" line="3465"/>
+        <source>Broadcast session can&apos;t transfer file!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3589"/>
-        <source>Select a bookmark</source>
+        <location filename="../src/mainwindow.cpp" line="3338"/>
+        <source>Select Files to Send as ASCII</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3616"/>
-        <source>Are you sure to clean all bookmark?</source>
+        <location filename="../src/mainwindow.cpp" line="3338"/>
+        <location filename="../src/mainwindow.cpp" line="3360"/>
+        <source>Text Files (*.txt);;All Files (*)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3640"/>
-        <source>Port</source>
+        <location filename="../src/mainwindow.cpp" line="3360"/>
+        <source>Save Received Data as ASCII</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="3871"/>
-        <source>Video background is enabled, please enable animation in global options (more system resources) or change background image.</source>
+        <location filename="../src/mainwindow.cpp" line="3375"/>
+        <source>Select Files to Send as BINARY</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4102"/>
-        <source>Session information get failed.</source>
+        <location filename="../src/mainwindow.cpp" line="3375"/>
+        <location filename="../src/mainwindow.cpp" line="3392"/>
+        <location filename="../src/mainwindow.cpp" line="3414"/>
+        <location filename="../src/mainwindow.cpp" line="3426"/>
+        <location filename="../src/mainwindow.cpp" line="3438"/>
+        <location filename="../src/mainwindow.cpp" line="3454"/>
+        <source>All Files (*)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4214"/>
-        <source>Telnet - </source>
+        <location filename="../src/mainwindow.cpp" line="3392"/>
+        <source>Select Files to Send using Kermit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4215"/>
-        <source>Telnet</source>
+        <location filename="../src/mainwindow.cpp" line="3414"/>
+        <source>Select Files to Send using Xmodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4234"/>
-        <source>Serial - </source>
+        <location filename="../src/mainwindow.cpp" line="3426"/>
+        <source>Save Received Files using Xmodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1520"/>
-        <location filename="../src/mainwindow.cpp" line="4235"/>
-        <source>Serial</source>
+        <location filename="../src/mainwindow.cpp" line="3438"/>
+        <source>Select Files to Send using Ymodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4256"/>
-        <source>Raw - </source>
+        <location filename="../src/mainwindow.cpp" line="3454"/>
+        <source>Select Files to Send using Zmodem</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4257"/>
-        <source>Raw</source>
+        <location filename="../src/mainwindow.cpp" line="3486"/>
+        <source>Select a script file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4275"/>
-        <source>NamePipe - </source>
+        <location filename="../src/mainwindow.cpp" line="3486"/>
+        <source>Python Files (*.py);;All Files (*)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4276"/>
-        <source>NamePipe</source>
+        <location filename="../src/mainwindow.cpp" line="3564"/>
+        <source>Clean All Recent script</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1485"/>
-        <location filename="../src/mainwindow.cpp" line="4355"/>
-        <location filename="../src/mainwindow.cpp" line="4356"/>
-        <location filename="../src/mainwindow.cpp" line="4390"/>
-        <location filename="../src/mainwindow.cpp" line="4391"/>
-        <source>Local Shell</source>
+        <location filename="../src/mainwindow.cpp" line="3564"/>
+        <source>Are you sure to clean all recent script?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="4355"/>
-        <location filename="../src/mainwindow.cpp" line="4390"/>
-        <source>Local Shell - </source>
+        <location filename="../src/mainwindow.cpp" line="3785"/>
+        <source>Select color</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="5253"/>
-        <source>Global Shortcuts:</source>
+        <location filename="../src/mainwindow.cpp" line="4680"/>
+        <source>Are you sure to disconnect &quot;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="5254"/>
-        <source>show/hide menu bar</source>
+        <location filename="../src/mainwindow.cpp" line="4680"/>
+        <source>&quot; session?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="5255"/>
-        <source>connect to LocalShell</source>
+        <location filename="../src/mainwindow.cpp" line="5234"/>
+        <source>This software is a terminal emulator that provides a secure shell (SSH) connection, telnet connection, serial port connection, and other functions.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="5256"/>
-        <source>clone current session</source>
+        <location filename="../src/mainwindow.cpp" line="5236"/>
+        <source>This software does not collect any personal information, and does not send any information to the server.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="5257"/>
-        <source>switch ui to STD mode</source>
+        <location filename="../src/mainwindow.cpp" line="5238"/>
+        <source>This software does not contain any malicious code, and does not contain any backdoors.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="5258"/>
-        <source>switch ui to MINI mode</source>
+        <location filename="../src/mainwindow.cpp" line="5240"/>
+        <source>This software is open source software, you can view the source code on the github website.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5242"/>
+        <source>This software is provided as is, without any warranty.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5244"/>
+        <source>If you have any questions or suggestions, please contact the author.</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="5259"/>
-        <source>switch to previous session</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5260"/>
-        <source>switch to next session</source>
+        <source>Version</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="5261"/>
-        <source>switch to session [num]</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cpp" line="5262"/>
-        <source>Go to line start</source>
+        <source>Commit</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="5263"/>
-        <source>Go to line end</source>
+        <source>Date</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5245"/>
+        <location filename="../src/mainwindow.cpp" line="5265"/>
+        <source>Author</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5267"/>
+        <source>Website</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1870"/>
+        <source>Tab</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1871"/>
+        <source>Arrange sessions in tabs</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1872"/>
+        <source>Tile</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1873"/>
+        <source>Arrange sessions in non-overlapping tiles</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1874"/>
+        <source>Cascade</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1875"/>
+        <source>Arrange sessions to overlap each other</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1877"/>
+        <source>Simplified Chinese</source>
+        <translation>简体中文</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1878"/>
+        <source>Switch to Simplified Chinese</source>
+        <translation>切换到简体中文</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1879"/>
+        <source>Traditional Chinese</source>
+        <translation>繁體中文</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1880"/>
+        <source>Switch to Traditional Chinese</source>
+        <translation>切換到繁體中文</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1881"/>
+        <source>Russian</source>
+        <translation>Русский</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1882"/>
+        <source>Switch to Russian</source>
+        <translation>Переключиться на русский</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1885"/>
+        <source>Korean</source>
+        <translation>한국어</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1886"/>
+        <source>Switch to Korean</source>
+        <translation>한국어로 전환</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1887"/>
+        <source>Japanese</source>
+        <translation>日本語</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1888"/>
+        <source>Switch to Japanese</source>
+        <translation>日本語に切り替える</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1889"/>
+        <source>French</source>
+        <translation>français</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1890"/>
+        <source>Switch to French</source>
+        <translation>Passer au français</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1891"/>
+        <source>Spanish</source>
+        <translation>español</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1892"/>
+        <source>Switch to Spanish</source>
+        <translation>Cambiar a español</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1893"/>
+        <source>English</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1894"/>
+        <source>Switch to English</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1902"/>
+        <source>Light</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1903"/>
+        <source>Switch to light theme</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1904"/>
+        <source>Dark</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1905"/>
+        <source>Switch to dark theme</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1911"/>
+        <source>Display help</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1922"/>
+        <location filename="../src/mainwindow.cpp" line="1931"/>
+        <source>Check Update</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1923"/>
+        <location filename="../src/mainwindow.cpp" line="1932"/>
+        <source>Check for updates</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1937"/>
+        <location filename="../src/mainwindow.cpp" line="5257"/>
+        <source>About</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1939"/>
+        <source>Display about dialog</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1940"/>
+        <source>About Qt</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1942"/>
+        <source>Display about Qt dialog</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1954"/>
+        <source>Plugin Info</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1955"/>
+        <source>Display plugin information dialog</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2953"/>
+        <source>PrintScreen saved to %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2965"/>
+        <location filename="../src/mainwindow.cpp" line="2999"/>
+        <source>Save Screenshot</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2965"/>
+        <source>Image Files (*.jpg)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2970"/>
+        <location filename="../src/mainwindow.cpp" line="6015"/>
+        <source>Screenshot saved to %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2976"/>
+        <source>ScreenRecording stop.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3011"/>
+        <source>ScreenRecording saved to %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3023"/>
+        <source>Save Session Export</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3023"/>
+        <source>Text Files (*.txt);;HTML Files (*.html)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3026"/>
+        <source>Text Files (*.txt)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3029"/>
+        <source>HTML Files (*.html)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3038"/>
+        <source>Session Export saved to %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3040"/>
+        <source>Session Export failed to save to %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3583"/>
+        <source>Select a directory</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3610"/>
+        <source>Select a bookmark</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3637"/>
+        <source>Are you sure to clean all bookmark?</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3661"/>
+        <source>Port</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="3903"/>
+        <source>Video background is enabled, please enable animation in global options (more system resources) or change background image.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4134"/>
+        <source>Session information get failed.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4246"/>
+        <source>Telnet - </source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4247"/>
+        <source>Telnet</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4266"/>
+        <source>Serial - </source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1521"/>
+        <location filename="../src/mainwindow.cpp" line="4267"/>
+        <source>Serial</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4288"/>
+        <source>Raw - </source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4289"/>
+        <source>Raw</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4307"/>
+        <source>NamePipe - </source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4308"/>
+        <source>NamePipe</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1486"/>
+        <location filename="../src/mainwindow.cpp" line="4387"/>
+        <location filename="../src/mainwindow.cpp" line="4388"/>
+        <location filename="../src/mainwindow.cpp" line="4422"/>
+        <location filename="../src/mainwindow.cpp" line="4423"/>
+        <source>Local Shell</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="4387"/>
+        <location filename="../src/mainwindow.cpp" line="4422"/>
+        <source>Local Shell - </source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5285"/>
+        <source>Global Shortcuts:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5286"/>
+        <source>show/hide menu bar</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="5287"/>
-        <source>There are sessions that have not yet been unlocked, please unlock them first.</source>
+        <source>connect to LocalShell</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5288"/>
+        <source>clone current session</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5289"/>
+        <source>switch ui to STD mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5290"/>
+        <source>switch ui to MINI mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5291"/>
+        <source>switch to previous session</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="5292"/>
+        <source>switch to next session</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5293"/>
+        <source>switch to session [num]</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5294"/>
+        <source>Go to line start</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5295"/>
+        <source>Go to line end</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5319"/>
+        <source>There are sessions that have not yet been unlocked, please unlock them first.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="5324"/>
         <source>Are you sure to quit?</source>
         <translation></translation>
     </message>
@@ -2125,7 +2147,7 @@
 <context>
     <name>EmptyTabWidget</name>
     <message>
-        <location filename="../src/sessiontab/sessiontab.cpp" line="69"/>
+        <location filename="../src/sessiontab/sessiontab.cpp" line="70"/>
         <source>No session</source>
         <translation></translation>
     </message>
@@ -2425,12 +2447,17 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionsappearancewidget.ui" line="704"/>
+        <location filename="../src/globaloptions/globaloptionsappearancewidget.ui" line="695"/>
+        <source>Fill</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/globaloptions/globaloptionsappearancewidget.ui" line="709"/>
         <source>Background opacity</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionsappearancewidget.ui" line="711"/>
+        <location filename="../src/globaloptions/globaloptionsappearancewidget.ui" line="716"/>
         <source>Background Image Opacity</source>
         <translation></translation>
     </message>
@@ -2813,53 +2840,53 @@
 <context>
     <name>GlobalOptionsWindow</name>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="318"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="319"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.gif);;Video Files (*.mp4 *.avi *.mkv *.mov)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="361"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="366"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="362"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="367"/>
         <source>Information</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="361"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="362"/>
         <source>This feature needs more system resources, please use it carefully!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="366"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="367"/>
         <source>This feature is not implemented yet!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="374"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="375"/>
         <source>Select User Plugins Path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="378"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="413"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="419"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="437"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="839"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="861"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="379"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="414"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="420"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="438"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="840"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="862"/>
         <source>Warning</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="378"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="379"/>
         <source>The path is not a directory!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="389"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="390"/>
         <source>Select color</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="413"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="414"/>
         <source>This feature is used to set the default PowerShell version.
 Please use the PowerShell 5 or later!
 And do not support other shells!
@@ -2867,78 +2894,78 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="415"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="416"/>
         <source>Select Default Local Shell</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="415"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="416"/>
         <source>Executable Files (*)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="419"/>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="861"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="420"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="862"/>
         <source>The Default Local Shell is not a valid file!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="433"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="434"/>
         <source>Select PowerShell Profile</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="433"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="434"/>
         <source>PowerShell Files (*.ps1)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="437"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="438"/>
         <source>The PowerShell Profile is not a valid file!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="503"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="504"/>
         <source>General</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="504"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="505"/>
         <source>Appearance</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="505"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="506"/>
         <source>Terminal</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="506"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="507"/>
         <source>Log File</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="507"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="508"/>
         <source>Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="509"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="510"/>
         <source>Advanced</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="508"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="509"/>
         <source>Transfer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="839"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="840"/>
         <source>The User Plugins Path is not a directory!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="318"/>
+        <location filename="../src/globaloptions/globaloptionswindow.cpp" line="319"/>
         <source>Select Background Image</source>
         <translation></translation>
     </message>
@@ -2969,42 +2996,42 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="86"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="87"/>
         <source>Copy</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="94"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="95"/>
         <source>Copy Hex</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="102"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="103"/>
         <source>Dump</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="106"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="107"/>
         <source>Save As</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="106"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="107"/>
         <source>Binary File (*.bin)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="114"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="115"/>
         <source>Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="114"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="115"/>
         <source>Failed to save file!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="119"/>
+        <location filename="../src/hexviewwindow/hexviewwindow.cpp" line="120"/>
         <source>Clear</source>
         <translation></translation>
     </message>
@@ -3017,32 +3044,32 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="196"/>
+        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="197"/>
         <source>Copy</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="202"/>
+        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="203"/>
         <source>Paste</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="208"/>
+        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="209"/>
         <source>Select All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="214"/>
+        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="215"/>
         <source>Find</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="221"/>
+        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="222"/>
         <source>Zoom In</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="229"/>
+        <location filename="../src/internalcommandwindow/internalcommandwindow.cpp" line="230"/>
         <source>Zoom Out</source>
         <translation></translation>
     </message>
@@ -3070,24 +3097,24 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internallogwindow/internallogwindow.cpp" line="46"/>
-        <location filename="../src/internallogwindow/internallogwindow.cpp" line="54"/>
-        <location filename="../src/internallogwindow/internallogwindow.cpp" line="56"/>
+        <location filename="../src/internallogwindow/internallogwindow.cpp" line="47"/>
+        <location filename="../src/internallogwindow/internallogwindow.cpp" line="55"/>
+        <location filename="../src/internallogwindow/internallogwindow.cpp" line="57"/>
         <source>Save Log</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internallogwindow/internallogwindow.cpp" line="46"/>
+        <location filename="../src/internallogwindow/internallogwindow.cpp" line="47"/>
         <source>Text Files (*.txt)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internallogwindow/internallogwindow.cpp" line="54"/>
+        <location filename="../src/internallogwindow/internallogwindow.cpp" line="55"/>
         <source>Save Log File Success!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/internallogwindow/internallogwindow.cpp" line="56"/>
+        <location filename="../src/internallogwindow/internallogwindow.cpp" line="57"/>
         <source>Save Log File Failed!</source>
         <translation></translation>
     </message>
@@ -3205,42 +3232,42 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="51"/>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="113"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="52"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="114"/>
         <source>Name</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="51"/>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="113"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="52"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="114"/>
         <source>Version</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="51"/>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="113"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="52"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="114"/>
         <source>API Version</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="51"/>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="113"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="52"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="114"/>
         <source>Enable</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="51"/>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="113"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="52"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="114"/>
         <source>Check Update</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="96"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="97"/>
         <source>Website</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="107"/>
+        <location filename="../src/plugininfowindow/plugininfowindow.cpp" line="108"/>
         <source>Unknown</source>
         <translation></translation>
     </message>
@@ -3269,8 +3296,8 @@ If you need to use another shell, please create a session through [quick-connect
 <context>
     <name>PyRun</name>
     <message>
-        <location filename="../src/scriptengine/pyrun.cpp" line="482"/>
-        <location filename="../src/scriptengine/pyrun.cpp" line="511"/>
+        <location filename="../src/scriptengine/pyrun.cpp" line="214"/>
+        <location filename="../src/scriptengine/pyrun.cpp" line="243"/>
         <source>Script finished with return code: </source>
         <translation></translation>
     </message>
@@ -3624,13 +3651,13 @@ If you need to use another shell, please create a session through [quick-connect
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../lib/qtermwidget/util/ColorScheme.cpp" line="268"/>
-        <location filename="../lib/qtermwidget/util/ColorScheme.cpp" line="282"/>
+        <location filename="../lib/qtermwidget/util/ColorScheme.cpp" line="267"/>
+        <location filename="../lib/qtermwidget/util/ColorScheme.cpp" line="281"/>
         <source>Un-named Color Scheme</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/util/ColorScheme.cpp" line="441"/>
+        <location filename="../lib/qtermwidget/util/ColorScheme.cpp" line="440"/>
         <source>Accessible Color Scheme</source>
         <translation></translation>
     </message>
@@ -3722,6 +3749,85 @@ If you need to use another shell, please create a session through [quick-connect
     <message>
         <location filename="../lib/qtkeychain/libsecret.cpp" line="120"/>
         <source>Entry not found</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="69"/>
+        <source>Never</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="143"/>
+        <source>Microsoft Store</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="144"/>
+        <source>This feature requires the packaged MSIX application with package identity. Please install and launch the Microsoft Store build.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="153"/>
+        <location filename="../src/util/microsoft_store.cpp" line="192"/>
+        <source>Microsoft Store APIs are only enabled in the dedicated Store build.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="157"/>
+        <source>The current process has no package identity. Launch the installed MSIX package to query Microsoft Store license information.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="169"/>
+        <source>License Active: %0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="169"/>
+        <location filename="../src/util/microsoft_store.cpp" line="170"/>
+        <source>Yes</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="169"/>
+        <location filename="../src/util/microsoft_store.cpp" line="170"/>
+        <source>No</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="170"/>
+        <source>Trial License: %0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="171"/>
+        <source>Expiration Date: %0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="175"/>
+        <source>SKU Store ID: %0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="178"/>
+        <source>Add-on Licenses: %0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="182"/>
+        <source>Extended Data Available: Yes</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="187"/>
+        <location filename="../src/util/microsoft_store.cpp" line="189"/>
+        <source>Failed to query Microsoft Store license information: %0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/util/microsoft_store.cpp" line="209"/>
+        <source>Microsoft Store License</source>
         <translation></translation>
     </message>
 </context>
@@ -3860,10 +3966,10 @@ If you need to use another shell, please create a session through [quick-connect
     </message>
     <message>
         <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="98"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="80"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="184"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="248"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="279"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="122"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="226"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="290"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="320"/>
         <source>Hostname</source>
         <translation></translation>
     </message>
@@ -3874,22 +3980,22 @@ If you need to use another shell, please create a session through [quick-connect
     </message>
     <message>
         <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="137"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="81"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="185"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="249"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="280"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="123"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="227"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="291"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="321"/>
         <source>Port</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="153"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="82"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="124"/>
         <source>WebSocket</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="161"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="291"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="405"/>
         <source>None</source>
         <translation></translation>
     </message>
@@ -3930,69 +4036,105 @@ If you need to use another shell, please create a session through [quick-connect
     </message>
     <message>
         <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="226"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="254"/>
         <source>Password</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="246"/>
+        <source>Auth Method</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="259"/>
+        <source>Public key</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="280"/>
+        <source>Private Key</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="310"/>
+        <source>Public Key</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="340"/>
+        <source>Passphrase</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="360"/>
         <source>DataBits</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="283"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="397"/>
         <source>Parity</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="296"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="410"/>
         <source>Odd</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="301"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="415"/>
         <source>Even</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="322"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="436"/>
         <source>StopBits</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="377"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="491"/>
         <source>Save session</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="387"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.ui" line="501"/>
         <source>Open in tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="460"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="519"/>
         <source>Quick Connect</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="105"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="209"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="272"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="303"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="147"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="251"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="312"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="344"/>
         <source>e.g. 127.0.0.1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="113"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="54"/>
+        <source>Select Private Key</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="60"/>
+        <source>Select Public Key</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="155"/>
         <source>Port Name</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="114"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="156"/>
         <source>Baud Rate</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="124"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="166"/>
         <source>e.g. 110, 300, 600, 1200, 2400, 
 4800, 9600, 14400, 19200, 38400, 
 56000, 57600, 115200, 128000, 256000, 
@@ -4000,51 +4142,61 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="157"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="199"/>
         <source>Command</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="180"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="222"/>
         <source>e.g. /bin/bash</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="186"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="228"/>
         <source>Mode</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="217"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="259"/>
         <source>Pipe Name</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="241"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="283"/>
         <source>e.g. \\\.\pipe\namedpipe</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="243"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="285"/>
         <source>e.g. /tmp/socket</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="358"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="362"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="377"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="400"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="405"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="430"/>
         <source>Warning</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="358"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="400"/>
         <source>Username can not be empty!</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="362"/>
-        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="377"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="405"/>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="430"/>
         <source>Password can not be empty!</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="409"/>
+        <source>SSH2 Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/quickconnectwindow/quickconnectwindow.cpp" line="409"/>
+        <source>Private key is required for public key authentication.</source>
         <translation></translation>
     </message>
 </context>
@@ -4079,20 +4231,20 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="41"/>
-        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="122"/>
+        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="40"/>
+        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="121"/>
         <source>Match case</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="46"/>
-        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="123"/>
+        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="45"/>
+        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="122"/>
         <source>Regular expression</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="50"/>
-        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="124"/>
+        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="49"/>
+        <location filename="../lib/qtermwidget/util/SearchBar.cpp" line="123"/>
         <source>Highlight all matches</source>
         <translation></translation>
     </message>
@@ -4610,6 +4762,87 @@ If you need to use another shell, please create a session through [quick-connect
         <source>Receive ASCII File</source>
         <translation></translation>
     </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_localshell.cpp" line="223"/>
+        <source>Start Local Shell</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_localshell.cpp" line="224"/>
+        <source>Cannot start local shell:
+%1.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_namepipe.cpp" line="53"/>
+        <source>Name Pipe Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_namepipe.cpp" line="53"/>
+        <source>Name Pipe error:
+%1.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_rawsocket.cpp" line="59"/>
+        <source>Raw Socket Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_rawsocket.cpp" line="59"/>
+        <source>Raw Socket error:
+%1.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="65"/>
+        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="161"/>
+        <source>Serial Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="65"/>
+        <source>Serial error:
+%0
+%1.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="162"/>
+        <source>Serial port %1 has been removed.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="60"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="94"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="180"/>
+        <source>SSH2 Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="60"/>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="94"/>
+        <source>SSH2 error:
+%1.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="180"/>
+        <source>Private key is required for public key authentication.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_telnet.cpp" line="58"/>
+        <source>Telnet Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/sessionswindow/sessionprotocol_telnet.cpp" line="58"/>
+        <source>Telnet error:
+%1.</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>SftpWindow</name>
@@ -4866,27 +5099,27 @@ If you need to use another shell, please create a session through [quick-connect
 <context>
     <name>TerminalDisplay</name>
     <message>
-        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="1478"/>
+        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="1398"/>
         <source>Size: XXX x XXX</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="1493"/>
+        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="1412"/>
         <source>Size: %1 x %2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="3157"/>
+        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="3118"/>
         <source>Paste multiline text</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="3158"/>
+        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="3119"/>
         <source>Are you sure you want to paste this text?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="3569"/>
+        <location filename="../lib/qtermwidget/TerminalDisplay.cpp" line="3526"/>
         <source>&lt;qt&gt;Output has been &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;suspended&lt;/a&gt; by pressing Ctrl+S.  Press &lt;b&gt;Ctrl+Q&lt;/b&gt; to resume.&lt;/qt&gt;</source>
         <translation></translation>
     </message>
@@ -4925,7 +5158,7 @@ If you need to use another shell, please create a session through [quick-connect
 <context>
     <name>Vt102Emulation</name>
     <message>
-        <location filename="../lib/qtermwidget/Vt102Emulation.cpp" line="1837"/>
+        <location filename="../lib/qtermwidget/Vt102Emulation.cpp" line="1948"/>
         <source>No keyboard translator available.  The information needed to convert key presses into characters to send to the terminal is missing.</source>
         <translation></translation>
     </message>
@@ -4938,107 +5171,154 @@ If you need to use another shell, please create a session through [quick-connect
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/keymapmanager/keymapmanager.ui" line="23"/>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="22"/>
         <source>KeyBinding</source>
         <translation></translation>
     </message>
-</context>
-<context>
-    <name>sessionprotocol::LocalShellProtocol</name>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_localshell.cpp" line="223"/>
-        <source>Start Local Shell</source>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="44"/>
+        <source>Filter mappings...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_localshell.cpp" line="224"/>
-        <source>Cannot start local shell:
-%1.</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>sessionprotocol::NamePipeProtocol</name>
-    <message>
-        <location filename="../src/sessionswindow/sessionprotocol_namepipe.cpp" line="53"/>
-        <source>Name Pipe Error</source>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="67"/>
+        <source>Key</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_namepipe.cpp" line="53"/>
-        <source>Name Pipe error:
-%1.</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>sessionprotocol::RawSocketProtocol</name>
-    <message>
-        <location filename="../src/sessionswindow/sessionprotocol_rawsocket.cpp" line="59"/>
-        <source>Raw Socket Error</source>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="72"/>
+        <source>Modifiers</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_rawsocket.cpp" line="59"/>
-        <source>Raw Socket error:
-%1.</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>sessionprotocol::SSH2Protocol</name>
-    <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="60"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="94"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="180"/>
-        <source>SSH2 Error</source>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="77"/>
+        <source>Terminal state</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="60"/>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="94"/>
-        <source>SSH2 error:
-%1.</source>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="82"/>
+        <source>Output or action</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_ssh2.cpp" line="180"/>
-        <source>Private key is required for public key authentication.</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>sessionprotocol::SerialProtocol</name>
-    <message>
-        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="65"/>
-        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="160"/>
-        <source>Serial Error</source>
+        <location filename="../src/keymapmanager/keymapmanager.ui" line="90"/>
+        <source>Unspecified conditions may be active or inactive. Output: \E = Escape, \r = Return, \n = Newline, \t = Tab, \b = Backspace, \xHH = byte; * is replaced by the modifier value.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="65"/>
-        <source>Serial error:
-%0
-%1.</source>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="75"/>
+        <source>Unable to load keyboard mapping: %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_serial.cpp" line="161"/>
-        <source>Serial port %1 has been removed.</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>sessionprotocol::TelnetProtocol</name>
-    <message>
-        <location filename="../src/sessionswindow/sessionprotocol_telnet.cpp" line="58"/>
-        <source>Telnet Error</source>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="89"/>
+        <source>%1 pressed</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/sessionswindow/sessionprotocol_telnet.cpp" line="58"/>
-        <source>Telnet error:
-%1.</source>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="89"/>
+        <source>%1 released</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="94"/>
+        <source>Command</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="95"/>
+        <source>Control</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="101"/>
+        <source>Keypad</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="106"/>
+        <source>%1 enabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="106"/>
+        <source>%1 disabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="109"/>
+        <source>Newline mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="110"/>
+        <source>ANSI mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="111"/>
+        <source>Application cursor keys</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="112"/>
+        <source>Alternate screen</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="113"/>
+        <source>Any modifier</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="114"/>
+        <source>Application keypad</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="118"/>
+        <source>Erase</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="119"/>
+        <source>Scroll up one page</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="120"/>
+        <source>Scroll down one page</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="121"/>
+        <source>Scroll up one line</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="122"/>
+        <source>Scroll down one line</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="123"/>
+        <source>Toggle scroll lock</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="124"/>
+        <source>Scroll to top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="125"/>
+        <source>Scroll to bottom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="151"/>
+        <location filename="../src/keymapmanager/keymapmanager.cpp" line="152"/>
+        <source>, </source>
         <translation></translation>
     </message>
 </context>

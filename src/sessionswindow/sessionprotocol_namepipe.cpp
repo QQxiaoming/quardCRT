@@ -50,7 +50,7 @@ public:
             }
         });
         QObject::connect(namePipe, &QLocalSocket::errorOccurred, session, [=](QLocalSocket::LocalSocketError socketError){
-            session->reportSessionError(session->tr("Name Pipe Error"), session->tr("Name Pipe error:\n%1.").arg(namePipe->errorString()));
+            session->reportSessionError(SessionsWindow::tr("Name Pipe Error"), SessionsWindow::tr("Name Pipe error:\n%1.").arg(namePipe->errorString()));
             Q_UNUSED(socketError);
         });
     }

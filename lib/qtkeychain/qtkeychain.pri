@@ -22,6 +22,9 @@ HEADERS += \
 SOURCES += \
     $$QTKEYCHAIN_PWD/keychain.cpp
 
+# lupdate-pro does not scan OBJECTIVE_SOURCES.
+lupdate_run:SOURCES += $$QTKEYCHAIN_PWD/keychain_apple.mm
+
 unix:!android:!macx:!ios {
     # Remove the following LIBSECRET_SUPPORT line
     # to build without libsecret support.
@@ -59,7 +62,9 @@ unix:!android:!macx:!ios {
 
 android {
     lessThan(QT_MAJOR_VERSION, 6) {
-        QT += androidextras
+        # lupdate-pro evaluates inactive branches, so select the module by version.
+        QTKEYCHAIN_QT5 = $$find(QT_MAJOR_VERSION, ^5$)
+        QT += $$replace(QTKEYCHAIN_QT5, ^5$, androidextras)
     }
 
     HEADERS += \

@@ -57,7 +57,7 @@ public:
         QObject::connect(ssh2Client, &SshClient::sshReady, session, [=](){
             SshShell *shell = ssh2Client->getChannel<SshShell>("quardCRT.shell");
             if(shell == nullptr) {
-                session->reportSessionError(session->tr("SSH2 Error"), session->tr("SSH2 error:\n%1.").arg(ssh2Client->sshErrorString()));
+                session->reportSessionError(SessionsWindow::tr("SSH2 Error"), SessionsWindow::tr("SSH2 error:\n%1.").arg(ssh2Client->sshErrorString()));
                 this->installReconnectOnEnterRequest(session);
                 return;
             }
@@ -91,7 +91,7 @@ public:
             session->updateConnectionState(false);
         });
         QObject::connect(ssh2Client, &SshClient::sshError, session, [=](){
-            session->reportSessionError(session->tr("SSH2 Error"), session->tr("SSH2 error:\n%1.").arg(ssh2Client->sshErrorString()));
+            session->reportSessionError(SessionsWindow::tr("SSH2 Error"), SessionsWindow::tr("SSH2 error:\n%1.").arg(ssh2Client->sshErrorString()));
             this->installReconnectOnEnterRequest(session);
         });
 #else
@@ -177,7 +177,7 @@ public:
         QByteArrayList methodes;
         if(authType == SessionsWindow::SshAuthPublicKey) {
             if(privateKeyPath.isEmpty()) {
-                QMessageBox::warning(session->messageParentWidget, session->tr("SSH2 Error"), session->tr("Private key is required for public key authentication."));
+                QMessageBox::warning(session->messageParentWidget, SessionsWindow::tr("SSH2 Error"), SessionsWindow::tr("Private key is required for public key authentication."));
                 return -1;
             }
             methodes.append("publickey");

@@ -22,8 +22,11 @@
 
 QT += core gui widgets
 
+# lupdate-pro evaluates inactive branches, so select Qt 5 modules by version.
+QGOODWINDOW_QT5 = $$find(QT_MAJOR_VERSION, ^5$)
+
 win32:equals(QT_MAJOR_VERSION, 5){
-QT += winextras
+QT += $$replace(QGOODWINDOW_QT5, ^5$, winextras)
 }
 
 CONFIG += c++11
@@ -72,7 +75,7 @@ unix:!mac:!android { #Linux
 QT += testlib
 
 equals(QT_MAJOR_VERSION, 5){
-QT += x11extras
+QT += $$replace(QGOODWINDOW_QT5, ^5$, x11extras)
 }
 
 equals(QT_MAJOR_VERSION, 6){

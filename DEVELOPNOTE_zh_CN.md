@@ -26,6 +26,10 @@
 
 完成上游依赖的编译后，即可编译本项目。
 
+更新翻译时，在仓库根目录使用所选 Qt 套件执行 `lupdate-pro ./quardCRT.pro`。翻译提取会在所有平台包含 macOS Keychain 源文件，但非 Apple 平台不会编译该文件。
+
+可通过独立的 Qt Test 项目 `unit_tests/translations/translations_test.pro` 检查翻译提取和编译后的语言包；使用同一 Qt 套件在源码目录外构建并运行 `tst_translations`。
+
 如果您选择通过Qt Creator打开`quardCRT.pro`文件，请先选择Tools--External--Linguist--lrelease，生成编译所需的本地化翻译文件，然后点击构建按钮进行编译调试。
 
 您也可以使用项目中预置的编译脚本进行编译，使用编译脚本可以直接编译输出打包好的安装包文件。

@@ -55,7 +55,7 @@ public:
             }
         });
         QObject::connect(telnet, &QTelnet::error, session, [=](QAbstractSocket::SocketError socketError){
-            session->reportSessionError(session->tr("Telnet Error"), session->tr("Telnet error:\n%1.").arg(telnet->errorString()));
+            session->reportSessionError(SessionsWindow::tr("Telnet Error"), SessionsWindow::tr("Telnet error:\n%1.").arg(telnet->errorString()));
             Q_UNUSED(socketError);
         });
     }

@@ -62,7 +62,7 @@ public:
         QObject::connect(serialPort, &QSerialPort::errorOccurred, session, [=](QSerialPort::SerialPortError serialPortError){
             if(serialPort->error() == QSerialPort::NoError) return;
             if(session->state == SessionsWindow::Error || session->state == SessionsWindow::Disconnected) return;
-            session->reportSessionError(session->tr("Serial Error"), session->tr("Serial error:\n%0\n%1.").arg(serialPort->portName()).arg(serialPort->errorString()));
+            session->reportSessionError(SessionsWindow::tr("Serial Error"), SessionsWindow::tr("Serial error:\n%0\n%1.").arg(serialPort->portName()).arg(serialPort->errorString()));
             serialPort->close();
             Q_UNUSED(serialPortError);
         });
@@ -158,8 +158,8 @@ public:
                 if(monitorPortName == info.portName) {
                     if(activeSerialPort->isOpen()) {
                         activeSerialPort->close();
-                        QMessageBox::warning(session->messageParentWidget, session->tr("Serial Error"),
-                                             session->getName() + "\n" + session->tr("Serial port %1 has been removed.").arg(info.portName));
+                        QMessageBox::warning(session->messageParentWidget, SessionsWindow::tr("Serial Error"),
+                                             session->getName() + "\n" + SessionsWindow::tr("Serial port %1 has been removed.").arg(info.portName));
                         session->state = SessionsWindow::Error;
                         emit session->stateChanged(session->state);
                     }

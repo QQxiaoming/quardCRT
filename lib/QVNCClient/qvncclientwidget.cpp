@@ -715,7 +715,7 @@ quint32 QVNCClientWidget::translateRfbKey(int key, bool modifier)
         break; //
     case Qt::Key_Equal:
         k = XK_equal;
-        break; //=
+        break;
 
     case Qt::Key_Colon:
         k = XK_colon;

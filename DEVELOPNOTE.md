@@ -26,6 +26,10 @@ In addition to the above two types of dependencies, this project uses a dynamica
 
 After completing the compilation of the upstream dependencies, you can compile this project.
 
+To update translations, run `lupdate-pro ./quardCRT.pro` from the repository root using the selected Qt kit. The translation update includes the macOS Keychain source on every platform, without compiling it on non-Apple platforms.
+
+Translation extraction and compiled catalogs can be checked with the standalone Qt Test project `unit_tests/translations/translations_test.pro`; build it out of source with the same Qt kit and run `tst_translations`.
+
 If you choose to open the `quardCRT.pro` file through Qt Creator, please first select Tools--External--Linguist--lrelease, generate the localized translation files required for compilation, and then click the build button to compile and debug.
 
 You can also use the pre-set compilation scripts in the project to compile. Using the compilation scripts can directly compile and output the packaged installation package files.

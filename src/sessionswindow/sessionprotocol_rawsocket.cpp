@@ -56,7 +56,7 @@ public:
             }
         });
         QObject::connect(rawSocket, &QRawSocket::errorOccurred, session, [=](QAbstractSocket::SocketError socketError){
-            session->reportSessionError(session->tr("Raw Socket Error"), session->tr("Raw Socket error:\n%1.").arg(rawSocket->errorString()));
+            session->reportSessionError(SessionsWindow::tr("Raw Socket Error"), SessionsWindow::tr("Raw Socket error:\n%1.").arg(rawSocket->errorString()));
             Q_UNUSED(socketError);
         });
     }
