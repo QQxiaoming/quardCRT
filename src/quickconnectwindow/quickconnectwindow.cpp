@@ -18,6 +18,7 @@
  * along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
 #include <QSerialPortInfo>
+#include <QFileDialog>
 #include <QMessageBox>
 
 #include "quickconnectwindow.h"
@@ -30,6 +31,8 @@ QuickConnectWindow::QuickConnectWindow(QWidget *parent) :
     ui->setupUi(this);
     lineEditPassword = new PasswordEdit(true,this);
     ui->horizontalLayout_5->addWidget(lineEditPassword);
+    lineEditPassphrase = new PasswordEdit(true, this);
+    ui->horizontalLayoutSSHPassphrase->addWidget(lineEditPassphrase);
 
     setWindowModality(Qt::ApplicationModal);
     setWindowFlags(Qt::Tool);
@@ -40,6 +43,23 @@ QuickConnectWindow::QuickConnectWindow(QWidget *parent) :
     comboBoxProtocolChanged(0);
 
     connect(ui->comboBoxProtocol, &QComboBox::currentIndexChanged, this, &QuickConnectWindow::comboBoxProtocolChanged);
+    connect(ui->comboBoxAuthMethod, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, [this](int) {
+        updateSshAuthFields();
+        adjustSize();
+    });
+    connect(ui->toolButtonBrowsePrivateKey, &QToolButton::clicked, this, [this]() {
+        const QString path = QFileDialog::getOpenFileName(this, tr("Select Private Key"), ui->lineEditPrivateKey->text());
+        if(!path.isEmpty()) {
+            ui->lineEditPrivateKey->setText(path);
+        }
+    });
+    connect(ui->toolButtonBrowsePublicKey, &QToolButton::clicked, this, [this]() {
+        const QString path = QFileDialog::getOpenFileName(this, tr("Select Public Key"), ui->lineEditPublicKey->text());
+        if(!path.isEmpty()) {
+            ui->lineEditPublicKey->setText(path);
+        }
+    });
     connect(ui->pushButtonRefresh, &QPushButton::clicked, this, [this](){
         ui->comboBoxHostname->clear();
         QSerialPortInfo serialPortInfo;
@@ -53,6 +73,24 @@ QuickConnectWindow::QuickConnectWindow(QWidget *parent) :
     });
 
     retranslateUi();
+}
+
+void QuickConnectWindow::updateSshAuthFields()
+{
+    const bool isSsh = ui->comboBoxProtocol->currentIndex() == SSH2;
+    const bool usePublicKey = isSsh && ui->comboBoxAuthMethod->currentIndex() == SshAuthPublicKey;
+    ui->labelAuthMethod->setVisible(isSsh);
+    ui->comboBoxAuthMethod->setVisible(isSsh);
+    ui->labelPassword->setVisible(isSsh && !usePublicKey);
+    lineEditPassword->setVisible(isSsh && !usePublicKey);
+    ui->labelPrivateKey->setVisible(usePublicKey);
+    ui->lineEditPrivateKey->setVisible(usePublicKey);
+    ui->toolButtonBrowsePrivateKey->setVisible(usePublicKey);
+    ui->labelPublicKey->setVisible(usePublicKey);
+    ui->lineEditPublicKey->setVisible(usePublicKey);
+    ui->toolButtonBrowsePublicKey->setVisible(usePublicKey);
+    ui->labelPassphrase->setVisible(usePublicKey);
+    lineEditPassphrase->setVisible(usePublicKey);
 }
 
 QuickConnectWindow::~QuickConnectWindow()
@@ -75,6 +113,8 @@ void QuickConnectWindow::setOpenInTab(bool enable) {
 void QuickConnectWindow::comboBoxProtocolChanged(int index)
 {
     lineEditPassword->setPasswordShown(false);
+    lineEditPassphrase->setPasswordShown(false);
+    updateSshAuthFields();
     switch(index) {
         case Telnet: {
             ui->labelHostname->setText(tr("Hostname"));
@@ -252,8 +292,6 @@ void QuickConnectWindow::comboBoxProtocolChanged(int index)
             ui->lineEditHostname->setVisible(true);
             ui->labelUsername->setVisible(true);
             ui->lineEditUsername->setVisible(true);
-            ui->labelPassword->setVisible(true);
-            lineEditPassword->setVisible(true);
             ui->labelPort->setVisible(true);
             ui->spinBoxPort->setVisible(true);
             ui->spinBoxPort->setToolTip("");
@@ -273,6 +311,7 @@ void QuickConnectWindow::comboBoxProtocolChanged(int index)
             ui->spinBoxPort->setMinimum(0);
             ui->spinBoxPort->setMaximum(65535);
             ui->spinBoxPort->setValue(22);
+            updateSshAuthFields();
             break;
         }
         case VNC: {
@@ -309,6 +348,7 @@ void QuickConnectWindow::comboBoxProtocolChanged(int index)
         default:
             break;
     }
+    adjustSize();
 }
 
 void QuickConnectWindow::buttonBoxAccepted(void)
@@ -358,18 +398,29 @@ void QuickConnectWindow::accept()
                 QMessageBox::warning(this, tr("Warning"), tr("Username can not be empty!"), QMessageBox::Ok);
                 return;
             }
-            if(lineEditPassword->text().isEmpty()) {
+            data.SSH2Data.authType = ui->comboBoxAuthMethod->currentIndex();
+            if(data.SSH2Data.authType == SshAuthPassword && lineEditPassword->text().isEmpty()) {
                 QMessageBox::warning(this, tr("Warning"), tr("Password can not be empty!"), QMessageBox::Ok);
+                return;
+            }
+            if(data.SSH2Data.authType == SshAuthPublicKey && ui->lineEditPrivateKey->text().isEmpty()) {
+                QMessageBox::warning(this, tr("SSH2 Error"), tr("Private key is required for public key authentication."));
                 return;
             }
             data.SSH2Data.hostname = ui->lineEditHostname->text();
             data.SSH2Data.port = ui->spinBoxPort->value();
             data.SSH2Data.username = ui->lineEditUsername->text();
-            data.SSH2Data.password = lineEditPassword->text();
-            data.SSH2Data.authType = SshAuthPassword;
-            data.SSH2Data.publicKey.clear();
-            data.SSH2Data.privateKey.clear();
-            data.SSH2Data.passphrase.clear();
+            if(data.SSH2Data.authType == SshAuthPassword) {
+                data.SSH2Data.password = lineEditPassword->text();
+                data.SSH2Data.publicKey.clear();
+                data.SSH2Data.privateKey.clear();
+                data.SSH2Data.passphrase.clear();
+            } else {
+                data.SSH2Data.password.clear();
+                data.SSH2Data.privateKey = ui->lineEditPrivateKey->text();
+                data.SSH2Data.publicKey = ui->lineEditPublicKey->text();
+                data.SSH2Data.passphrase = lineEditPassphrase->text();
+            }
             emit this->sendQuickConnectData(data);
             break;
         case VNC:
@@ -439,11 +490,17 @@ void QuickConnectWindow::setQuickConnectData(QuickConnectData data)
             ui->lineEditHostname->setText(data.SSH2Data.hostname);
             ui->spinBoxPort->setValue(data.SSH2Data.port);
             ui->lineEditUsername->setText(data.SSH2Data.username);
+            ui->comboBoxAuthMethod->setCurrentIndex(data.SSH2Data.authType);
+            ui->lineEditPrivateKey->setText(data.SSH2Data.privateKey);
+            ui->lineEditPublicKey->setText(data.SSH2Data.publicKey);
+            lineEditPassphrase->setText(data.SSH2Data.passphrase);
+            lineEditPassphrase->setPasswordShown(false);
             if(data.SSH2Data.authType == SshAuthPassword) {
                 lineEditPassword->setText(data.SSH2Data.password);
             } else {
                 lineEditPassword->clear();
             }
+            updateSshAuthFields();
             break;
         case VNC:
             ui->lineEditHostname->setText(data.VNCData.hostname);

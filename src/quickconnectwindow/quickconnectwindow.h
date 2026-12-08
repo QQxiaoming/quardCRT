@@ -114,8 +114,11 @@ protected:
     void accept() override;
 
 private:
+    void updateSshAuthFields();
+
     Ui::QuickConnectWindow *ui;
     PasswordEdit *lineEditPassword;
+    PasswordEdit *lineEditPassphrase;
 };
 
 #endif // QUICKCONNECTWINDOW_H
