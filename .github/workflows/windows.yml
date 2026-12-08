@@ -56,9 +56,8 @@ jobs:
           modules: 'qtwebsockets qtserialport qtmultimedia'
           # Includes support for the Qt 6.11+ Windows repository layout.
           aqtsource: 'git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7'
-          py7zrversion: '==1.1.3'
-          # Avoid py7zr rejecting Qt's WebSockets archive on Windows.
-          extra: '--external 7z'
+          # Includes the upstream Windows path normalization fix.
+          py7zrversion: '==1.1.4'
 
       - name: Install MinGW 15.1.0
         shell: pwsh
